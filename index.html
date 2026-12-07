@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BODY ENGINEERS FITCLUB — NGGO Colony & Saravanampatti | Coimbatore</title>
-  <meta name="description" content="5.0★ Rated Fitness Club in NGGO Colony & Saravanampatti, Coimbatore. Interactive 3D Training Studio, Strength, Mobility, Member Program & Diet Portal." />
+  <meta name="description" content="5.0★ Rated Fitness Club in NGGO Colony & Saravanampatti, Coimbatore. Interactive Anatomical Muscle Lab, Strength, Mobility, Member Program & Diet Portal." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-dark: #0b0b0b;
       --bg-surface: #131313;
-      --bg-card: #181818;
+      --bg-card: #191919;
       --yellow: #f7c200;
-      --yellow-hover: #ffd426;
+      --yellow-hover: #ffd633;
       --text-light: #f5f5f0;
       --text-muted: #9e9e96;
-      --border-dark: rgba(255, 255, 255, 0.14);
-      --border-yellow: rgba(247, 194, 0, 0.42);
+      --border-dark: rgba(255, 255, 255, 0.13);
+      --border-yellow: rgba(247, 194, 0, 0.45);
       --font-display: 'Archivo Black', Impact, sans-serif;
       --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -39,7 +39,7 @@
     }
 
     body {
-      padding-bottom: 86px;
+      padding-bottom: 90px;
     }
 
     ::selection {
@@ -54,7 +54,19 @@
       line-height: 0.94;
     }
 
-    /* ================= TOP FIXED HEADER ================= */
+    /* ================= TOP SCROLL PROGRESS BAR ================= */
+    .scroll-progress {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--yellow);
+      z-index: 210;
+      transition: width 0.08s linear;
+    }
+
+    /* ================= FIXED TOP HEADER (LA HUELLA EXACT ARCHITECTURE) ================= */
     .navbar {
       position: fixed;
       top: 0;
@@ -66,21 +78,21 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(11, 11, 11, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 11, 11, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: clamp(12px, 2vw, 24px);
+      gap: clamp(10px, 1.8vw, 22px);
     }
 
     .nav-link {
       font-family: var(--font-display);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 0.04em;
       color: var(--yellow);
       text-decoration: none;
@@ -90,12 +102,12 @@
       border: none;
       padding: 6px 2px;
       position: relative;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-link:hover, .nav-link.active-nav {
-      opacity: 1;
+    .nav-link:hover {
+      opacity: 0.85;
     }
 
     .nav-link.active-nav::after {
@@ -104,13 +116,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2px;
+      height: 2.5px;
       background: var(--yellow);
     }
 
     .nav-brand {
       font-family: var(--font-display);
-      font-size: clamp(1rem, 2vw, 1.42rem);
+      font-size: clamp(1rem, 2vw, 1.44rem);
       color: var(--yellow);
       text-decoration: none;
       letter-spacing: -0.02em;
@@ -124,7 +136,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: clamp(10px, 1.6vw, 20px);
+      gap: clamp(8px, 1.4vw, 18px);
     }
 
     .clubs-dropdown-wrapper {
@@ -134,7 +146,7 @@
     .clubs-dropdown {
       position: absolute;
       top: calc(100% + 18px);
-      right: 0;
+      left: 0;
       background: #0b0b0b;
       border: 1px solid var(--border-yellow);
       padding: 18px 22px;
@@ -142,13 +154,13 @@
       display: none;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.92);
       z-index: 250;
     }
 
     .clubs-dropdown.open {
       display: flex;
-      animation: dropIn 0.2s ease forwards;
+      animation: dropIn 0.22s var(--ease-out-expo) forwards;
     }
 
     @keyframes dropIn {
@@ -158,7 +170,7 @@
 
     .clubs-dropdown button {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--yellow);
       background: none;
       border: none;
@@ -175,12 +187,12 @@
 
     .clubs-dropdown button:hover {
       border-bottom-color: var(--yellow);
-      transform: translateX(4px);
+      transform: translateX(5px);
     }
 
     .portal-pill-btn {
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       padding: 7px 12px;
       border-radius: 3px;
@@ -233,16 +245,28 @@
       display: none;
       padding-top: 68px;
       min-height: 100vh;
-      animation: pageFade 0.35s ease;
     }
 
     .page-view.active-page {
       display: block;
+      animation: pageSlideIn 0.42s var(--ease-out-expo);
     }
 
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= PERSISTENT BOTTOM FLOATING CTA BAR ================= */
@@ -252,9 +276,6 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 180;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .sticky-cta-btn {
@@ -275,10 +296,10 @@
 
     .sticky-cta-btn:hover {
       background: var(--yellow-hover);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
-    /* ================= HERO WITH VIDEO + INTERACTIVE 3D CANVAS ================= */
+    /* ================= CINEMATIC HERO WITH HIGH-IMPACT VIDEO + PHOTO STAGE ================= */
     .hero {
       position: relative;
       height: calc(100vh - 68px);
@@ -291,63 +312,57 @@
       overflow: hidden;
     }
 
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45) contrast(1.15);
+      z-index: 0;
+    }
+
     .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.4) contrast(1.18) saturate(0.85);
+      filter: brightness(0.46) contrast(1.18) saturate(0.9);
       z-index: 1;
-    }
-
-    #hero3dCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      cursor: grab;
-    }
-
-    #hero3dCanvas:active {
-      cursor: grabbing;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at center, rgba(11, 11, 11, 0.18) 0%, rgba(11, 11, 11, 0.86) 100%),
-        linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.1) 50%, rgba(11, 11, 11, 0.96) 100%);
-      z-index: 3;
-      pointer-events: none;
+        radial-gradient(circle at center, rgba(11, 11, 11, 0.16) 0%, rgba(11, 11, 11, 0.86) 100%),
+        linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.12) 50%, rgba(11, 11, 11, 0.96) 100%);
+      z-index: 2;
     }
 
     .hero-content {
       position: relative;
-      z-index: 4;
+      z-index: 3;
       text-align: center;
       padding: 0 20px;
       max-width: 1200px;
-      pointer-events: none;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(11, 11, 11, 0.78);
+      background: rgba(11, 11, 11, 0.82);
       border: 1px solid var(--border-yellow);
       color: var(--yellow);
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 6px 15px;
+      padding: 7px 16px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      pointer-events: auto;
+      margin-bottom: 20px;
     }
 
     .hero-title {
@@ -381,36 +396,26 @@
       color: var(--yellow);
     }
 
-    .hero-3d-controls {
-      position: absolute;
-      top: 20px;
-      right: clamp(16px, 3vw, 44px);
-      z-index: 5;
-      display: flex;
+    .hero-metrics-strip {
+      margin-top: 28px;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
+      gap: 18px;
+      background: rgba(11, 11, 11, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
-    .chip-3d {
-      background: rgba(11, 11, 11, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-yellow);
+    .hero-metrics-strip span strong {
       color: var(--yellow);
-      font-family: var(--font-display);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      padding: 6px 11px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .chip-3d:hover, .chip-3d.active {
-      background: var(--yellow);
-      color: var(--bg-dark);
-    }
-
-    /* ================= FULL-BLEED YELLOW MANIFESTO WITH INLINE VIDEO PILLS ================= */
+    /* ================= FULL-BLEED YELLOW MANIFESTO WITH INLINE MEDIA PILLS ================= */
     .manifesto-section {
       background: var(--yellow);
       color: var(--bg-dark);
@@ -436,17 +441,17 @@
     .inline-media-pill {
       display: inline-block;
       vertical-align: middle;
-      width: clamp(72px, 8.5vw, 132px);
-      height: clamp(40px, 4.8vw, 70px);
+      width: clamp(74px, 8.8vw, 136px);
+      height: clamp(42px, 5vw, 72px);
       border-radius: 6px;
       overflow: hidden;
-      margin: 0 5px;
+      margin: 0 6px;
       border: 2px solid var(--bg-dark);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       transform: translateY(-4px);
+      background: #111;
     }
 
-    .inline-media-pill video,
     .inline-media-pill img {
       width: 100%;
       height: 100%;
@@ -454,7 +459,7 @@
       display: block;
     }
 
-    /* ================= SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO ================= */
+    /* ================= SPLIT KINETIC STATEMENT + OVERLAPPING MEDIA FRAME ================= */
     .split-mark-section {
       background: var(--bg-dark);
       padding: clamp(72px, 9.5vw, 125px) clamp(20px, 5vw, 64px);
@@ -479,7 +484,7 @@
     }
 
     .split-video-frame {
-      width: min(680px, 88%);
+      width: min(700px, 90%);
       aspect-ratio: 16 / 10;
       margin: -24px auto;
       border-radius: 12px;
@@ -488,13 +493,16 @@
       z-index: 2;
       border: 1px solid var(--border-yellow);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+      background: #141414;
     }
 
+    .split-video-frame img,
     .split-video-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.12) brightness(0.8);
+      filter: contrast(1.1) brightness(0.84);
+      display: block;
     }
 
     .split-bottom {
@@ -508,10 +516,10 @@
       z-index: 3;
     }
 
-    /* ================= 3D BIOMECHANICS & MUSCLE TARGET LAB ================= */
-    .lab3d-section {
+    /* ================= INTERACTIVE ANATOMICAL VECTOR MUSCLE IDENTIFICATION ================= */
+    .anatomy-section {
       background: #0e0e0d;
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
+      padding: clamp(68px, 8.5vw, 115px) clamp(20px, 5vw, 64px);
       border-top: 1px solid var(--border-dark);
       border-bottom: 1px solid var(--border-dark);
     }
@@ -527,103 +535,239 @@
       color: var(--yellow);
       text-transform: uppercase;
       line-height: 0.94;
-      margin-bottom: clamp(28px, 4.5vw, 50px);
+      margin-bottom: clamp(24px, 4vw, 44px);
     }
 
-    .lab3d-grid {
+    .anatomy-workspace {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 32px;
-      align-items: center;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
     }
 
-    .lab3d-viewport {
-      position: relative;
-      width: 100%;
-      height: 460px;
-      background: radial-gradient(circle at center, #1b190f 0%, #090909 100%);
+    .vector-stage-card {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(247, 194, 0, 0.1) 0%, transparent 62%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #111110;
+      background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
       border: 1.5px solid var(--border-yellow);
       border-radius: 14px;
-      overflow: hidden;
-      cursor: grab;
-    }
-
-    #biomech3dCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .lab3d-hud {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
+      padding: 24px;
+      position: relative;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      background: rgba(11, 11, 11, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+    }
+
+    .view-switch-bar {
+      display: inline-flex;
+      background: #191918;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+      z-index: 5;
+    }
+
+    .view-switch-btn {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .view-switch-btn.active {
+      background: var(--yellow);
+      color: var(--bg-dark);
+    }
+
+    .anatomy-svg-wrap {
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+    }
+
+    .anatomy-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .body-silhouette {
+      fill: #1b1b19;
+      stroke: rgba(255, 255, 255, 0.18);
+      stroke-width: 1.6;
+    }
+
+    .muscle-path {
+      fill: #2c2c28;
+      stroke: rgba(247, 194, 0, 0.38);
+      stroke-width: 1.4;
+      cursor: pointer;
+      transition: fill 0.22s ease, stroke 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+    }
+
+    .muscle-path:hover {
+      fill: rgba(247, 194, 0, 0.65);
+      stroke: #fff;
+      stroke-width: 2;
+    }
+
+    .muscle-path.active-muscle {
+      fill: var(--yellow);
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 14px rgba(247, 194, 0, 0.75));
+    }
+
+    .svg-callout-line {
+      stroke: var(--yellow);
+      stroke-width: 1.8;
+      stroke-dasharray: 4 3;
+      fill: none;
       pointer-events: none;
     }
 
-    .muscle-buttons {
+    .svg-callout-dot {
+      fill: var(--yellow);
+      stroke: #0b0b0b;
+      stroke-width: 2;
+      pointer-events: none;
+    }
+
+    .hover-anatomy-badge {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      color: var(--yellow);
+      background: rgba(11, 11, 11, 0.88);
+      border: 1px solid var(--border-yellow);
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Right Column: Muscle Selector Pills + Detailed Biomechanics & Photo Card */
+    .muscle-pill-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 20px;
     }
 
-    .muscle-btn {
-      padding: 16px;
+    .muscle-select-pill {
+      padding: 13px 15px;
       background: var(--bg-surface);
       border: 1px solid var(--border-dark);
-      border-radius: 8px;
+      border-radius: 7px;
       text-align: left;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .muscle-btn strong {
-      display: block;
+    .muscle-select-pill strong {
       font-family: var(--font-display);
+      font-size: 0.84rem;
       color: var(--yellow);
-      font-size: 0.95rem;
       text-transform: uppercase;
-      margin-bottom: 4px;
     }
 
-    .muscle-btn span {
+    .muscle-select-pill span {
+      font-size: 0.72rem;
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .muscle-btn.active {
+    .muscle-select-pill:hover {
+      border-color: var(--yellow);
+    }
+
+    .muscle-select-pill.active {
       background: var(--yellow);
       border-color: var(--yellow);
     }
 
-    .muscle-btn.active strong,
-    .muscle-btn.active span {
+    .muscle-select-pill.active strong,
+    .muscle-select-pill.active span {
       color: var(--bg-dark);
     }
 
-    .biomech-readout {
+    .muscle-detail-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-yellow);
-      border-radius: 10px;
-      padding: 22px;
+      border: 1.5px solid var(--border-yellow);
+      border-radius: 12px;
+      overflow: hidden;
     }
 
-    .biomech-readout h4 {
+    .muscle-detail-media {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .muscle-detail-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .muscle-detail-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--yellow);
+      color: var(--bg-dark);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .muscle-detail-body {
+      padding: 24px;
+    }
+
+    .muscle-detail-body h3 {
       font-family: var(--font-display);
       color: var(--yellow);
-      font-size: 1.2rem;
-      text-transform: uppercase;
+      font-size: 1.45rem;
       margin-bottom: 8px;
+    }
+
+    .exercise-drill-list {
+      list-style: none;
+      margin: 14px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exercise-drill-list li {
+      background: #1c1c1a;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border-left: 3px solid var(--yellow);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     /* ================= OUR WORKOUTS ACCORDION + PREVIEW ================= */
@@ -649,11 +793,12 @@
       border: 1px solid var(--border-dark);
     }
 
-    .workout-preview-card video {
+    .workout-preview-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.5s ease, opacity 0.3s ease;
     }
 
     .workout-preview-caption {
@@ -739,6 +884,106 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 3px;
+    }
+
+    /* ================= INTERACTIVE FACILITY & TRANSFORMATION PORTFOLIO ================= */
+    .portfolio-section {
+      background: #10100f;
+      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .portfolio-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pill {
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      background: var(--bg-surface);
+      color: var(--text-light);
+      border: 1px solid var(--border-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--yellow);
+      color: var(--bg-dark);
+      border-color: var(--yellow);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .portfolio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--yellow);
+    }
+
+    .portfolio-card-img {
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portfolio-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-card:hover .portfolio-card-img img {
+      transform: scale(1.06);
+    }
+
+    .portfolio-tag-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 11, 11, 0.88);
+      border: 1px solid var(--border-yellow);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .portfolio-card-info {
+      padding: 20px;
+    }
+
+    .portfolio-card-info h4 {
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-card-info p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
     }
 
     /* ================= OUR CLUBS RADAR MAP ================= */
@@ -1025,7 +1270,7 @@
       overflow: hidden;
     }
 
-    .club-hero-banner video {
+    .club-hero-banner img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1044,7 +1289,6 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      perspective: 1000px;
     }
 
     .class-box {
@@ -1055,8 +1299,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
+      transition: transform 0.25s ease;
+    }
+
+    .class-box:hover {
+      transform: translateY(-5px);
     }
 
     .class-box h3 {
@@ -1325,9 +1572,9 @@
       background: var(--yellow);
       color: var(--bg-dark);
       font-family: var(--font-display);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
-      padding: 13px 22px;
+      padding: 13px 20px;
       border: none;
       border-radius: 5px;
       cursor: pointer;
@@ -1347,7 +1594,7 @@
       background: transparent;
       color: var(--yellow);
       font-family: var(--font-display);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       padding: 11px 18px;
       border: 1.5px solid var(--yellow);
@@ -1400,11 +1647,11 @@
       gap: 20px;
     }
 
-    /* ================= TRIAL MODAL & AI CONCIERGE ================= */
+    /* ================= LIGHTBOX, TRIAL MODAL & AI CONCIERGE ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.86);
+      background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(8px);
       z-index: 300;
       display: none;
@@ -1422,7 +1669,7 @@
       border: 2px solid var(--yellow);
       border-radius: 10px;
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       padding: 28px;
       position: relative;
     }
@@ -1546,8 +1793,9 @@
     }
 
     @media (max-width: 980px) {
-      .lab3d-grid,
+      .anatomy-workspace,
       .workouts-grid,
+      .portfolio-grid,
       .radar-map-wrapper,
       .faq-layout,
       .footer-top-grid,
@@ -1617,6 +1865,8 @@
     </div>
   </header>
 
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- ================= PERSISTENT BOTTOM FLOATING CTA ================= -->
   <div class="sticky-cta-bar">
     <button class="sticky-cta-btn" onclick="openTrialModal()" data-i18n="cta_trial">BOOK YOUR TRIAL CLASS</button>
@@ -1626,25 +1876,16 @@
        PAGE 1: HOME (#page-home)
   ========================================================================= -->
   <main id="page-home" class="page-view active-page">
-    <!-- HERO WITH VIDEO + INTERACTIVE 3D OLYMPIC DUMBBELL & PLATE STAGE -->
+    <!-- CINEMATIC HERO -->
     <section class="hero">
-      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80">
+      <img class="hero-bg-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" alt="Body Engineers Fitclub Floor" />
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85">
         <source src="https://assets.mixkit.co/videos/52317/52317-720.mp4" type="video/mp4" />
       </video>
-
-      <!-- Real-time Three.js 3D WebGL Canvas -->
-      <canvas id="hero3dCanvas" title="Drag to rotate 3D Olympic Dumbbell & Calibrated Plates"></canvas>
-
-      <div class="hero-3d-controls">
-        <button class="chip-3d active" id="btn3dStandard" onclick="setHero3dMode('standard')">3D GOLD EDITION</button>
-        <button class="chip-3d" id="btn3dExplode" onclick="setHero3dMode('explode')">EXPLODE PLATES</button>
-        <button class="chip-3d" id="btn3dWire" onclick="setHero3dMode('wireframe')">CAD BLUEPRINT</button>
-      </div>
-
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
-        <div class="hero-badge">★ 5.0 RATED • NGGO COLONY &amp; SARAVANAMPATTI • DRAG 3D MODEL</div>
+        <div class="hero-badge">★ 5.0 RATED (73+ REVIEWS) • NGGO COLONY &amp; SARAVANAMPATTI</div>
         <h1 class="hero-title">
           <span>BODY ENGINEERS</span>
           <span class="kinetic-roller">
@@ -1657,96 +1898,208 @@
           </span>
           <span data-i18n="hero_loc">NGGO COLONY</span>
         </h1>
+        <div class="hero-metrics-strip">
+          <span><strong>5.0★</strong> Google Rated</span>
+          <span>•</span>
+          <span><strong>2</strong> Coimbatore Clubs</span>
+          <span>•</span>
+          <span><strong>100%</strong> Spotless Hygiene &amp; New Gear</span>
+        </div>
       </div>
     </section>
 
-    <!-- FULL-BLEED YELLOW MANIFESTO WITH INLINE VIDEO PILLS -->
-    <section class="manifesto-section">
+    <!-- FULL-BLEED YELLOW MANIFESTO WITH INLINE GYM PHOTO PILLS -->
+    <section class="manifesto-section reveal">
       <div class="manifesto-inner">
         <h2 class="manifesto-text">
           PERSONALIZED COACHING
           <span class="inline-media-pill">
-            <video autoplay muted loop playsinline><source src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" /></video>
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Strength Training" />
           </span>
           COACHES THAT ADAPT TO YOUR NEEDS
           <span class="inline-media-pill">
-            <video autoplay muted loop playsinline><source src="https://assets.mixkit.co/videos/4506/4506-720.mp4" type="video/mp4" /></video>
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80" alt="Mobility Coaching" />
           </span>
           DIFFERENT WORKOUTS, ONE 5.0★ CLUB.
         </h2>
       </div>
     </section>
 
-    <!-- SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO FRAME -->
-    <section class="split-mark-section">
+    <!-- SPLIT KINETIC STATEMENT + OVERLAPPING MEDIA FRAME -->
+    <section class="split-mark-section reveal">
       <div class="split-mark-container">
         <div class="split-top">FOLLOW<br>THE MARK</div>
         <div class="split-video-frame">
-          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=80">
-            <source src="https://assets.mixkit.co/videos/4855/4855-720.mp4" type="video/mp4" />
-          </video>
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85" alt="Body Engineers Strength Session" />
         </div>
         <div class="split-bottom">LEAVE<br>YOURS</div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 3D BIOMECHANICS & MUSCLE TARGET LAB -->
-    <section class="lab3d-section">
+    <!-- =====================================================================
+         INTERACTIVE ANATOMICAL VECTOR MUSCLE IDENTIFICATION SYSTEM (SVG)
+    ===================================================================== -->
+    <section class="anatomy-section reveal" id="anatomy-lab">
       <div class="section-container">
-        <h2 class="section-mega-title">3D BIOMECHANICS<br>ENGINE</h2>
-        <div class="lab3d-grid">
-          <div class="lab3d-viewport">
-            <canvas id="biomech3dCanvas"></canvas>
-            <div class="lab3d-hud">
-              <span style="color:var(--yellow);font-weight:700;">INTERACTIVE 3D ANATOMY RIG</span>
-              <span style="color:var(--text-muted);">Drag to Orbit • Click Muscle Zone</span>
+        <h2 class="section-mega-title">TARGET MUSCLE<br>VECTOR MAP</h2>
+        <p style="color:var(--text-muted);max-width:680px;margin-bottom:32px;font-size:1.02rem;">
+          Hover or click any anatomical muscle group on the front or rear vector diagram to inspect Body Engineers' form cues, prescribed gym exercises, and add drills directly to your Member Portal.
+        </p>
+
+        <div class="anatomy-workspace">
+          <!-- Left: Crisp Interactive Front & Back Vector Anatomy Diagram -->
+          <div class="vector-stage-card">
+            <div class="view-switch-bar">
+              <button class="view-switch-btn active" id="btnViewFront" onclick="setAnatomySide('front')">ANTERIOR (FRONT)</button>
+              <button class="view-switch-btn" id="btnViewBack" onclick="setAnatomySide('back')">POSTERIOR (BACK)</button>
             </div>
+
+            <div class="anatomy-svg-wrap">
+              <!-- FRONT VIEW ANATOMICAL SVG -->
+              <svg id="svgFront" class="anatomy-svg" viewBox="0 0 320 530" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base Human Silhouette -->
+                <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
+
+                <!-- SHOULDERS (DELTOIDS) -->
+                <path class="muscle-path" data-muscle="shoulders" d="M98,112 C78,117 70,135 74,158 C85,155 95,144 99,128 Z" />
+                <path class="muscle-path" data-muscle="shoulders" d="M222,112 C242,117 250,135 246,158 C235,155 225,144 221,128 Z" />
+
+                <!-- CHEST (PECTORALS) -->
+                <path class="muscle-path active-muscle" data-muscle="chest" d="M103,118 Q131,113 157,124 L157,165 Q126,172 101,155 Z" />
+                <path class="muscle-path active-muscle" data-muscle="chest" d="M217,118 Q189,113 163,124 L163,165 Q194,172 219,155 Z" />
+
+                <!-- ARMS (BICEPS & FOREARMS) -->
+                <path class="muscle-path" data-muscle="arms" d="M74,162 C65,184 66,208 76,224 L90,218 C95,196 95,176 90,158 Z" />
+                <path class="muscle-path" data-muscle="arms" d="M246,162 C255,184 254,208 244,224 L230,218 C225,196 225,176 230,158 Z" />
+                <path class="muscle-path" data-muscle="arms" d="M73,228 C66,252 65,276 70,295 L82,293 C88,272 89,248 87,225 Z" />
+                <path class="muscle-path" data-muscle="arms" d="M247,228 C254,252 255,276 250,295 L238,293 C232,272 231,248 233,225 Z" />
+
+                <!-- CORE & ABS (RECTUS ABDOMINIS + OBLIQUES) -->
+                <path class="muscle-path" data-muscle="core" d="M135,172 L157,172 L157,196 L136,196 Z" />
+                <path class="muscle-path" data-muscle="core" d="M163,172 L185,172 L184,196 L163,196 Z" />
+                <path class="muscle-path" data-muscle="core" d="M136,200 L157,200 L157,224 L137,224 Z" />
+                <path class="muscle-path" data-muscle="core" d="M163,200 L184,200 L183,224 L163,224 Z" />
+                <path class="muscle-path" data-muscle="core" d="M138,228 L157,228 L157,262 L140,262 Z" />
+                <path class="muscle-path" data-muscle="core" d="M163,228 L182,228 L180,262 L163,262 Z" />
+                <path class="muscle-path" data-muscle="core" d="M105,166 L131,175 L134,254 L112,244 Z" />
+                <path class="muscle-path" data-muscle="core" d="M215,166 L189,175 L186,254 L208,244 Z" />
+
+                <!-- QUADRICEPS -->
+                <path class="muscle-path" data-muscle="quads" d="M111,270 Q133,266 154,282 L148,382 Q128,388 112,376 Q103,324 111,270 Z" />
+                <path class="muscle-path" data-muscle="quads" d="M209,270 Q187,266 166,282 L172,382 Q192,388 208,376 Q217,324 209,270 Z" />
+
+                <!-- CALVES -->
+                <path class="muscle-path" data-muscle="calves" d="M113,402 Q129,396 144,404 L139,486 L118,486 Q109,444 113,402 Z" />
+                <path class="muscle-path" data-muscle="calves" d="M207,402 Q191,396 176,404 L181,486 L202,486 Q211,444 207,402 Z" />
+
+                <!-- Dynamic Pointer Indicator -->
+                <circle id="frontTargetDot" class="svg-callout-dot" cx="192" cy="142" r="5" />
+                <polyline id="frontTargetLine" class="svg-callout-line" points="192,142 265,112 308,112" />
+              </svg>
+
+              <!-- BACK VIEW ANATOMICAL SVG -->
+              <svg id="svgBack" class="anatomy-svg" viewBox="0 0 320 530" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base Posterior Silhouette -->
+                <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
+
+                <!-- TRAPS & REAR DELTS -->
+                <path class="muscle-path" data-muscle="traps" d="M160,92 L198,114 L184,166 L160,182 L136,166 L122,114 Z" />
+                <path class="muscle-path" data-muscle="traps" d="M98,112 C78,117 70,135 74,156 L95,146 L116,116 Z" />
+                <path class="muscle-path" data-muscle="traps" d="M222,112 C242,117 250,135 246,156 L225,146 L204,116 Z" />
+
+                <!-- LATS & UPPER BACK -->
+                <path class="muscle-path" data-muscle="lats" d="M102,148 L133,170 L155,232 L123,228 Q104,188 102,148 Z" />
+                <path class="muscle-path" data-muscle="lats" d="M218,148 L187,170 L165,232 L197,228 Q216,188 218,148 Z" />
+
+                <!-- TRICEPS -->
+                <path class="muscle-path" data-muscle="triceps" d="M74,160 C65,182 66,208 76,224 L91,218 C95,196 94,174 89,156 Z" />
+                <path class="muscle-path" data-muscle="triceps" d="M246,160 C255,182 254,208 244,224 L229,218 C225,196 226,174 231,156 Z" />
+
+                <!-- GLUTES & HAMSTRINGS -->
+                <path class="muscle-path" data-muscle="glutes" d="M111,254 Q136,248 158,262 L156,308 Q130,314 110,298 Z" />
+                <path class="muscle-path" data-muscle="glutes" d="M209,254 Q184,248 162,262 L164,308 Q190,314 210,298 Z" />
+                <path class="muscle-path" data-muscle="glutes" d="M112,314 L153,314 L147,384 L114,382 Z" />
+                <path class="muscle-path" data-muscle="glutes" d="M208,314 L167,314 L173,384 L206,382 Z" />
+
+                <!-- CALVES (GASTROCNEMIUS) -->
+                <path class="muscle-path" data-muscle="calves" d="M112,402 Q130,395 145,404 L140,486 L118,486 Q108,442 112,402 Z" />
+                <path class="muscle-path" data-muscle="calves" d="M208,402 Q190,395 175,404 L180,486 L202,486 Q212,442 208,402 Z" />
+
+                <circle id="backTargetDot" class="svg-callout-dot" cx="195" cy="188" r="5" />
+                <polyline id="backTargetLine" class="svg-callout-line" points="195,188 265,158 308,158" />
+              </svg>
+            </div>
+
+            <div class="hover-anatomy-badge" id="anatomyHoverLabel">SELECTED: PECTORALS (CHEST) — ANTERIOR</div>
           </div>
 
+          <!-- Right: Muscle Selector Pills + Detailed Protocol Card -->
           <div>
-            <p style="color:var(--text-muted);margin-bottom:18px;font-size:1rem;">
-              Select a training focus below to inspect targeted muscle activation in 3D and preview the coaching protocol used by Body Engineers Fitclub trainers:
-            </p>
-            <div class="muscle-buttons">
-              <button class="muscle-btn active" id="mBtnUpper" onclick="selectMuscleZone('upper')">
-                <strong>UPPER PUSH &amp; CHEST</strong>
-                <span>Pectorals • Anterior Delts • Triceps</span>
+            <div class="muscle-pill-grid">
+              <button class="muscle-select-pill active" data-target="chest" onclick="selectMuscle('chest')">
+                <strong>CHEST / PECS</strong><span>FRONT</span>
               </button>
-              <button class="muscle-btn" id="mBtnBack" onclick="selectMuscleZone('back')">
-                <strong>BACK &amp; POSTURE</strong>
-                <span>Lats • Rhomboids • Rear Deltoids</span>
+              <button class="muscle-select-pill" data-target="shoulders" onclick="selectMuscle('shoulders')">
+                <strong>SHOULDERS</strong><span>FRONT</span>
               </button>
-              <button class="muscle-btn" id="mBtnCore" onclick="selectMuscleZone('core')">
-                <strong>CORE &amp; MOBILITY</strong>
-                <span>Thoracic Spine • Obliques • Hip Flexors</span>
+              <button class="muscle-select-pill" data-target="arms" onclick="selectMuscle('arms')">
+                <strong>BICEPS &amp; ARMS</strong><span>FRONT</span>
               </button>
-              <button class="muscle-btn" id="mBtnLegs" onclick="selectMuscleZone('legs')">
-                <strong>LOWER BODY POWER</strong>
-                <span>Quads • Hamstrings • Glutes &amp; Calves</span>
+              <button class="muscle-select-pill" data-target="core" onclick="selectMuscle('core')">
+                <strong>CORE &amp; ABS</strong><span>FRONT</span>
+              </button>
+              <button class="muscle-select-pill" data-target="quads" onclick="selectMuscle('quads')">
+                <strong>QUADRICEPS</strong><span>FRONT</span>
+              </button>
+              <button class="muscle-select-pill" data-target="traps" onclick="selectMuscle('traps')">
+                <strong>TRAPS &amp; REAR DELTS</strong><span>BACK</span>
+              </button>
+              <button class="muscle-select-pill" data-target="lats" onclick="selectMuscle('lats')">
+                <strong>LATS &amp; MID-BACK</strong><span>BACK</span>
+              </button>
+              <button class="muscle-select-pill" data-target="glutes" onclick="selectMuscle('glutes')">
+                <strong>GLUTES &amp; HAMSTRINGS</strong><span>BACK</span>
               </button>
             </div>
 
-            <div class="biomech-readout" id="biomechReadout">
-              <h4>UPPER PUSH &amp; HYPERTROPHY PROTOCOL</h4>
-              <p style="color:var(--text-light);font-size:0.94rem;margin-bottom:14px;">
-                Scapular retraction setup + controlled 3-second eccentric pressing on calibrated plates to maximize chest recruitment while protecting shoulder joints.
-              </p>
-              <button class="btn-primary-yellow" onclick="navigateTo('workouts')">VIEW THIS WEEK'S WOD ↗</button>
+            <div class="muscle-detail-card" id="muscleDetailCard">
+              <div class="muscle-detail-media">
+                <img id="muscleCardImg" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" alt="Target Muscle Training" />
+                <span class="muscle-detail-badge" id="muscleCardZone">ANTERIOR • UPPER PUSH</span>
+              </div>
+              <div class="muscle-detail-body">
+                <h3 id="muscleCardTitle">PECTORALIS MAJOR &amp; UPPER CHEST</h3>
+                <p id="muscleCardCue" style="color:var(--text-muted);font-size:0.92rem;">
+                  Coach Cue: Retract shoulder blades into the bench, maintain a 45° elbow tuck, and control a 3-second eccentric lower for maximum chest fiber recruitment.
+                </p>
+
+                <ul class="exercise-drill-list" id="muscleExerciseList">
+                  <li><span>Incline Dumbbell Press (30° Bench)</span><strong style="color:var(--yellow);">4 × 8–10</strong></li>
+                  <li><span>Flat Barbell / Machine Chest Press</span><strong style="color:var(--yellow);">3 × 10</strong></li>
+                  <li><span>High-to-Low Cable Flyes + Mobility Stretch</span><strong style="color:var(--yellow);">3 × 15</strong></li>
+                </ul>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button class="btn-primary-yellow" onclick="addMuscleExercisesToPortal()">+ ADD DRILLS TO MY MEMBER PLAN</button>
+                  <button class="btn-outline-yellow" onclick="openTrialModal()">BOOK COACHED TRIAL ↗</button>
+                </div>
+                <p id="muscleSyncToast" style="color:#4ade80;font-weight:700;font-size:0.84rem;margin-top:10px;display:none;">
+                  ✓ Added to Lakshmi K.P.'s Member Workout Portal! Click MEMBER LOGIN to view.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- OUR WORKOUTS INTERACTIVE ACCORDION + PREVIEW -->
-    <section class="workouts-section" id="workouts">
+    <!-- OUR WORKOUTS INTERACTIVE ACCORDION + PHOTO PREVIEW -->
+    <section class="workouts-section reveal">
       <div class="section-container">
         <h2 class="section-mega-title">OUR WORKOUTS</h2>
         <div class="workouts-grid">
           <div class="workout-preview-card">
-            <video id="workoutPreviewVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80">
-              <source id="workoutPreviewSrc" src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" />
-            </video>
+            <img id="workoutPreviewImg" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85" alt="Body Engineers Workout" />
             <div class="workout-preview-caption">
               <span id="workoutPreviewLabel">HYBRID [50/50]</span>
               <small id="workoutPreviewMeta">60 MIN • ALL LEVELS</small>
@@ -1760,7 +2113,7 @@
                 <span class="display-font">01</span>
               </div>
               <div class="workout-item-body">
-                50% progressive strength and 50% metabolic endurance in a single coached session—engineered for fat loss, stamina, and lean athletic muscle without burnout.
+                50% progressive strength and 50% metabolic conditioning in one coached hour—engineered for fat loss, stamina, and lean athletic muscle.
                 <div class="workout-tags">
                   <span class="workout-tag">Strength + Cardio</span>
                   <span class="workout-tag">60 Mins</span>
@@ -1775,7 +2128,7 @@
                 <span class="display-font">02</span>
               </div>
               <div class="workout-item-body">
-                Compound barbell &amp; dumbbell programming with hands-on form correction from NGGO Colony's floor coaches for clean weight gain and structural strength.
+                Compound barbell and dumbbell training with hands-on form coaching from NGGO Colony's trainers for clean weight gain and structural power.
                 <div class="workout-tags">
                   <span class="workout-tag">Muscle Gain</span>
                   <span class="workout-tag">Progressive Overload</span>
@@ -1789,7 +2142,7 @@
                 <span class="display-font">03</span>
               </div>
               <div class="workout-item-body">
-                Dedicated thoracic, hip, and shoulder mobility drills paired with kettlebell control—praised in 5.0★ reviews for fixing stiffness and posture.
+                Dedicated thoracic, hip, and shoulder mobility drills paired with kettlebell control—praised across our 5.0★ reviews for pain-free movement.
                 <div class="workout-tags">
                   <span class="workout-tag">Joint Health</span>
                   <span class="workout-tag">Injury Prevention</span>
@@ -1803,7 +2156,7 @@
                 <span class="display-font">04</span>
               </div>
               <div class="workout-item-body">
-                Custom workout program + Indian macro diet chart managed inside your Member Portal with weekly body-composition check-ins.
+                Custom workout program + Indian macro diet chart managed directly inside your Member Portal with weekly progress check-ins.
                 <div class="workout-tags">
                   <span class="workout-tag">Custom Program</span>
                   <span class="workout-tag">Diet Plan Included</span>
@@ -1815,8 +2168,93 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE CLUB PORTFOLIO & TRANSFORMATIONS SHOWCASE -->
+    <section class="portfolio-section reveal" id="portfolio">
+      <div class="section-container">
+        <h2 class="section-mega-title" style="margin-bottom:16px;">CLUB PORTFOLIO &amp;<br>TRANSFORMATIONS</h2>
+        <p style="color:var(--text-muted);margin-bottom:24px;max-width:650px;">
+          Explore our spotless training zones, calibrated strength equipment, mobility turf, and real member milestones across Coimbatore.
+        </p>
+
+        <div class="portfolio-filter-bar">
+          <button class="filter-pill active" onclick="filterPortfolio('all', this)">ALL HIGHLIGHTS</button>
+          <button class="filter-pill" onclick="filterPortfolio('facility', this)">FACILITY &amp; HYGIENE</button>
+          <button class="filter-pill" onclick="filterPortfolio('coaching', this)">MOBILITY &amp; COACHING</button>
+          <button class="filter-pill" onclick="filterPortfolio('results', this)">MEMBER RESULTS</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <div class="portfolio-card" data-cat="facility" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85', 'NGGO COLONY FLAGSHIP FLOOR', 'Sanitized daily with commercial biomechanics, calibrated plates, and spacious lifting racks.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="NGGO Colony Flagship Floor" />
+              <span class="portfolio-tag-chip">FACILITY • NGGO COLONY</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>FLAGSHIP STRENGTH FLOOR</h4>
+              <p>Spotless hygiene, brand-new biomechanics, and zero overcrowding across morning &amp; evening shifts.</p>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-cat="coaching" onclick="openLightbox('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=85', 'MOBILITY & JOINT LONGEVITY ZONE', 'Dedicated functional turf for thoracic mobility, core stability, and injury-free lifting.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Mobility Coaching" />
+              <span class="portfolio-tag-chip">COACHING • MOBILITY</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>MOBILITY &amp; FORM LAB</h4>
+              <p>Hands-on coach supervision ensuring beginners and lifters move pain-free from Day 1.</p>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-cat="results" onclick="openLightbox('https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=1400&q=85', 'LAKSHMI K.P. — 12-WEEK WEIGHT GAIN', 'Gained +3 kg of lean muscle in 3 months with structured progressive overload and Indian macro nutrition.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=900&q=80" alt="Member Transformation" />
+              <span class="portfolio-tag-chip">RESULT • +3 KG LEAN GAIN</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>LAKSHMI K.P. • 3-MONTH MILESTONE</h4>
+              <p>"Great atmosphere and very supportive trainers. Worked out here for 3 months and gained 3 kg."</p>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-cat="facility" onclick="openLightbox('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85', 'FREE-WEIGHT & DUMBBELL ARENA', 'Full heavy dumbbell rack and Olympic lifting stations at Mayura Complex, NGGO Colony.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80" alt="Free Weight Arena" />
+              <span class="portfolio-tag-chip">EQUIPMENT • FREE WEIGHTS</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>HEAVY DUMBBELL &amp; RACK ZONE</h4>
+              <p>Precision-balanced dumbbells and power cages built for serious strength progression.</p>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-cat="coaching" onclick="openLightbox('https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1400&q=85', 'HYBRID METCON & CONDITIONING', 'High-energy battle ropes, sleds, and kettlebell circuits for rapid fat loss and stamina.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80" alt="Hybrid Conditioning" />
+              <span class="portfolio-tag-chip">COACHING • HYBRID 50/50</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>METCON &amp; ENDURANCE DECK</h4>
+              <p>Coached metabolic finishers that torch calories while preserving hard-earned muscle.</p>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-cat="results" onclick="openLightbox('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=85', 'ARJUN V. — SARAVANAMPATTI ATHLETE', 'Dropped 6.5 kg body fat while increasing deadlift & squat numbers through 1-on-1 coaching.')">
+            <div class="portfolio-card-img">
+              <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Arjun V Result" />
+              <span class="portfolio-tag-chip">RESULT • -6.5 KG FAT LOSS</span>
+            </div>
+            <div class="portfolio-card-info">
+              <h4>ARJUN V. • HYBRID RECOMP</h4>
+              <p>Combined evening strength sessions with custom South Indian macro tracking in our Member Portal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- OUR CLUBS COIMBATORE INTERACTIVE MAP -->
-    <section class="clubs-section" id="clubs">
+    <section class="clubs-section reveal" id="clubs">
       <div class="section-container">
         <h2 class="section-mega-title" style="margin-bottom:8px;">OUR CLUBS<br>COIMBATORE</h2>
         <p class="display-font" style="color:var(--yellow);font-size:1.25rem;margin-bottom:32px;">JOIN ONE, TRAIN AT BOTH.</p>
@@ -1870,7 +2308,7 @@
     </section>
 
     <!-- FULL-BLEED YELLOW FAQS -->
-    <section class="faq-section">
+    <section class="faq-section reveal">
       <div class="faq-layout">
         <div><h2 class="faq-title">FAQS</h2></div>
         <div>
@@ -1899,7 +2337,7 @@
     </section>
 
     <!-- CLUB CULTURE COLLAGE -->
-    <section class="culture-section">
+    <section class="culture-section reveal">
       <div class="section-container">
         <h2 class="culture-statement">
           WE BELIEVE IN TRAINING WELL, RESPECTING THE PROCESS, AND IMPROVING LIVES THROUGH SPORT. THAT'S CLUB CULTURE: LEAVING A MARK WITH REAL TRAINING, REAL HYGIENE, AND REAL PROGRESS.
@@ -1953,9 +2391,7 @@
   ========================================================================= -->
   <section id="page-club" class="page-view">
     <div class="club-hero-banner">
-      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80">
-        <source src="https://assets.mixkit.co/videos/52317/52317-720.mp4" type="video/mp4" />
-      </video>
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" alt="Body Engineers Club Banner" />
       <div class="content">
         <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.75rem;padding:5px 14px;border-radius:999px;">★ 5.0 RATED COIMBATORE</span>
         <h1 class="hero-title" id="clubPageHeroTitle" style="margin-top:14px;">NGGO COLONY</h1>
@@ -1981,7 +2417,7 @@
 
       <h3 class="display-font" style="color:var(--yellow);font-size:2rem;margin-bottom:24px;">CLASSES AND SCHEDULE</h3>
       <div class="classes-carousel-grid">
-        <div class="class-box tilt-card">
+        <div class="class-box">
           <div>
             <h3>STRENGTH [ST]</h3>
             <div class="class-meta-item"><small>OBJECTIVE</small><strong>MUSCLE GAIN &amp; STRUCTURAL POWER</strong></div>
@@ -1991,7 +2427,7 @@
           <p style="font-size:0.88rem;font-weight:600;margin-top:12px;">Morning: 6:00 AM, 8:00 AM, 10:00 AM • Evening: 5:00 PM, 6:30 PM, 8:00 PM</p>
         </div>
 
-        <div class="class-box tilt-card">
+        <div class="class-box">
           <div>
             <h3>MOBILITY [MB]</h3>
             <div class="class-meta-item"><small>OBJECTIVE</small><strong>JOINT FLEXIBILITY &amp; PAIN-FREE MOVEMENT</strong></div>
@@ -2001,7 +2437,7 @@
           <p style="font-size:0.88rem;font-weight:600;margin-top:12px;">Morning: 7:00 AM, 10:30 AM • Evening: 5:30 PM, 7:30 PM</p>
         </div>
 
-        <div class="class-box tilt-card">
+        <div class="class-box">
           <div>
             <h3>HYBRID [HB]</h3>
             <div class="class-meta-item"><small>OBJECTIVE</small><strong>FAT LOSS &amp; CARDIOVASCULAR ENGINE</strong></div>
@@ -2054,7 +2490,6 @@
   ========================================================================= -->
   <section id="page-member" class="page-view">
     <div class="portal-shell">
-      <!-- Member Login Screen -->
       <div id="memberLoginView" class="login-card-center">
         <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">MEMBER PORTAL</span>
         <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">ATHLETE SIGN IN</h2>
@@ -2078,7 +2513,6 @@
         </form>
       </div>
 
-      <!-- Logged-In Member Dashboard -->
       <div id="memberDashboardView" style="display:none;">
         <div class="portal-header-bar">
           <div>
@@ -2095,7 +2529,6 @@
         <div class="macro-bar-grid" id="mDashMacros"></div>
 
         <div class="dashboard-grid-2">
-          <!-- Assigned Workout Program Plan -->
           <div class="dash-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
               <h3 style="margin-bottom:0;">MY WORKOUT PROGRAM</h3>
@@ -2105,7 +2538,6 @@
             <div id="mDashExercisesList"></div>
           </div>
 
-          <!-- Assigned Personalized Diet Plan -->
           <div class="dash-panel">
             <h3>MY PERSONALIZED DIET PLAN</h3>
             <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:16px;">
@@ -2123,7 +2555,6 @@
   ========================================================================= -->
   <section id="page-owner" class="page-view">
     <div class="portal-shell">
-      <!-- Owner Login Screen -->
       <div id="ownerLoginView" class="login-card-center">
         <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">OWNER &amp; HEAD COACH STUDIO</span>
         <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">OWNER LOGIN</h2>
@@ -2144,7 +2575,6 @@
         </form>
       </div>
 
-      <!-- Logged-In Owner Dashboard -->
       <div id="ownerDashboardView" style="display:none;">
         <div class="portal-header-bar">
           <div>
@@ -2159,7 +2589,6 @@
         </div>
 
         <div class="dashboard-grid-2">
-          <!-- Left: Program & Diet Editor for Selected Member -->
           <div class="dash-panel">
             <h3>ASSIGN WORKOUT &amp; DIET PLAN</h3>
             <div class="form-group">
@@ -2201,7 +2630,6 @@
             </p>
           </div>
 
-          <!-- Right: Add New Member + Live Trial Leads -->
           <div style="display:flex;flex-direction:column;gap:24px;">
             <div class="dash-panel">
               <h3>ADD NEW MEMBER</h3>
@@ -2275,6 +2703,16 @@
     </div>
   </footer>
 
+  <!-- ================= PORTFOLIO LIGHTBOX MODAL ================= -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box" style="max-width:740px;padding:18px;">
+      <button class="modal-close" onclick="document.getElementById('lightboxModal').classList.remove('open')" style="background:#0b0b0b;z-index:10;">×</button>
+      <img id="lightboxImg" src="" alt="Club Showcase" style="width:100%;max-height:62vh;object-fit:cover;border-radius:6px;margin-bottom:14px;" />
+      <h3 class="display-font" id="lightboxTitle" style="color:var(--yellow);font-size:1.45rem;margin-bottom:6px;"></h3>
+      <p id="lightboxDesc" style="color:var(--text-muted);font-size:0.92rem;"></p>
+    </div>
+  </div>
+
   <!-- ================= TRIAL BOOKING MODAL ================= -->
   <div class="modal-backdrop" id="trialModal" onclick="if(event.target===this) closeTrialModal()">
     <div class="modal-box">
@@ -2328,7 +2766,27 @@
 
   <script>
     /* =========================================================================
-       1. MULTI-PAGE ROUTER
+       1. SCROLL PROGRESS & REVEAL OBSERVER
+    ========================================================================= */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${pct}%`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* =========================================================================
+       2. MULTI-PAGE ROUTER
     ========================================================================= */
     function navigateTo(pageKey) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
@@ -2337,10 +2795,7 @@
       const target = document.getElementById(`page-${pageKey}`);
       if (target) target.classList.add('active-page');
 
-      if (pageKey === 'home') {
-        document.getElementById('navHome').classList.add('active-nav');
-        setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
-      }
+      if (pageKey === 'home') document.getElementById('navHome').classList.add('active-nav');
       if (pageKey === 'workouts') document.getElementById('navWorkouts').classList.add('active-nav');
 
       document.getElementById('clubsDropdown').classList.remove('open');
@@ -2348,276 +2803,218 @@
     }
 
     /* =========================================================================
-       2. THREE.JS 3D WEBGL ENGINE #1: HERO 3D OLYMPIC DUMBBELL & CALIBRATED PLATES
+       3. INTERACTIVE ANATOMICAL VECTOR MUSCLE ENGINE (SVG FRONT & BACK)
     ========================================================================= */
-    (function initHero3D() {
-      const canvas = document.getElementById('hero3dCanvas');
-      if (!canvas || typeof THREE === 'undefined') return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.4, 7.5);
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-      scene.add(ambient);
-
-      const keyLight = new THREE.DirectionalLight(0xf7c200, 2.2);
-      keyLight.position.set(5, 6, 6);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xffffff, 1.4);
-      rimLight.position.set(-6, -3, 4);
-      scene.add(rimLight);
-
-      const dumbbellGroup = new THREE.Group();
-      scene.add(dumbbellGroup);
-
-      const chromeMat = new THREE.MeshStandardMaterial({
-        color: 0xd8d8d0,
-        metalness: 0.88,
-        roughness: 0.22
-      });
-      const rubberMat = new THREE.MeshStandardMaterial({
-        color: 0x151515,
-        metalness: 0.35,
-        roughness: 0.45
-      });
-      const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xf7c200,
-        metalness: 0.78,
-        roughness: 0.25
-      });
-
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.6, 32), chromeMat);
-      shaft.rotation.z = Math.PI / 2;
-      dumbbellGroup.add(shaft);
-
-      const leftPlates = [];
-      const rightPlates = [];
-      const plateSpecs = [
-        { x: 1.05, r: 1.25, w: 0.24, mat: rubberMat },
-        { x: 1.32, r: 1.25, w: 0.06, mat: goldMat },
-        { x: 1.52, r: 1.02, w: 0.22, mat: rubberMat },
-        { x: 1.78, r: 0.78, w: 0.18, mat: goldMat },
-        { x: 1.98, r: 0.32, w: 0.18, mat: chromeMat }
-      ];
-
-      plateSpecs.forEach((spec, idx) => {
-        const geo = new THREE.CylinderGeometry(spec.r, spec.r, spec.w, 40);
-        const rMesh = new THREE.Mesh(geo, spec.mat);
-        rMesh.rotation.z = Math.PI / 2;
-        rMesh.position.x = spec.x;
-        rMesh.userData = { baseX: spec.x, explodeOffset: idx * 0.28 };
-        dumbbellGroup.add(rMesh);
-        rightPlates.push(rMesh);
-
-        const lMesh = new THREE.Mesh(geo, spec.mat);
-        lMesh.rotation.z = Math.PI / 2;
-        lMesh.position.x = -spec.x;
-        lMesh.userData = { baseX: -spec.x, explodeOffset: -idx * 0.28 };
-        dumbbellGroup.add(lMesh);
-        leftPlates.push(lMesh);
-      });
-
-      const orbitRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.75, 0.018, 12, 80),
-        new THREE.MeshBasicMaterial({ color: 0xf7c200, transparent: true, opacity: 0.35 })
-      );
-      orbitRing.rotation.x = Math.PI / 3;
-      dumbbellGroup.add(orbitRing);
-
-      dumbbellGroup.rotation.set(0.35, -0.45, 0.22);
-
-      let isDragging = false;
-      let prevX = 0, prevY = 0;
-      let targetRotY = -0.45, targetRotX = 0.35;
-      let explodeFactor = 0;
-
-      canvas.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-      window.addEventListener('pointerup', () => { isDragging = false; });
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        targetRotY += (e.clientX - prevX) * 0.008;
-        targetRotX += (e.clientY - prevY) * 0.008;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.setHero3dMode = function(mode) {
-        document.querySelectorAll('.chip-3d').forEach(c => c.classList.remove('active'));
-        if (mode === 'standard') {
-          document.getElementById('btn3dStandard').classList.add('active');
-          explodeFactor = 0;
-          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = false);
-        } else if (mode === 'explode') {
-          document.getElementById('btn3dExplode').classList.add('active');
-          explodeFactor = 1;
-          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = false);
-        } else if (mode === 'wireframe') {
-          document.getElementById('btn3dWire').classList.add('active');
-          explodeFactor = 0.45;
-          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = true);
-        }
-      };
-
-      window.addEventListener('resize', () => {
-        if (!canvas.clientWidth) return;
-        camera.aspect = canvas.clientWidth / canvas.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      });
-
-      function animateHero() {
-        requestAnimationFrame(animateHero);
-        if (!isDragging) targetRotY += 0.0045;
-        dumbbellGroup.rotation.y += (targetRotY - dumbbellGroup.rotation.y) * 0.08;
-        dumbbellGroup.rotation.x += (targetRotX - dumbbellGroup.rotation.x) * 0.08;
-        orbitRing.rotation.z += 0.006;
-
-        rightPlates.forEach(p => {
-          const targetX = p.userData.baseX + p.userData.explodeOffset * explodeFactor;
-          p.position.x += (targetX - p.position.x) * 0.1;
-        });
-        leftPlates.forEach(p => {
-          const targetX = p.userData.baseX + p.userData.explodeOffset * explodeFactor;
-          p.position.x += (targetX - p.position.x) * 0.1;
-        });
-
-        renderer.render(scene, camera);
+    const muscleDatabase = {
+      chest: {
+        side: 'front',
+        label: 'PECTORALS (CHEST) — ANTERIOR',
+        zoneBadge: 'ANTERIOR • UPPER PUSH',
+        title: 'PECTORALIS MAJOR & UPPER CHEST',
+        cue: 'Coach Cue: Retract shoulder blades into the bench, maintain a 45° elbow tuck, and control a 3-second eccentric lower for maximum chest fiber recruitment.',
+        img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85',
+        dot: [192, 142],
+        line: '192,142 265,112 308,112',
+        drills: [
+          { name: 'Incline Dumbbell Press (30° Bench)', sets: '4 × 8–10' },
+          { name: 'Flat Barbell / Machine Chest Press', sets: '3 × 10' },
+          { name: 'High-to-Low Cable Flyes + Mobility Stretch', sets: '3 × 15' }
+        ]
+      },
+      shoulders: {
+        side: 'front',
+        label: 'DELTOIDS (SHOULDERS) — ANTERIOR & LATERAL',
+        zoneBadge: 'ANTERIOR • OVERHEAD STABILITY',
+        title: 'ANTERIOR & MEDIAL DELTOID COMPLEX',
+        cue: 'Coach Cue: Warm up rotator cuffs with banded external rotations first, then press overhead with braced ribs and zero lower-back arch.',
+        img: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85',
+        dot: [234, 134],
+        line: '234,134 278,104 310,104',
+        drills: [
+          { name: 'Seated Dumbbell Overhead Press', sets: '4 × 8–10' },
+          { name: 'Strict Cable Lateral Raises', sets: '4 × 15' },
+          { name: 'Banded Scapular Wall Slides (Mobility)', sets: '3 × 12' }
+        ]
+      },
+      arms: {
+        side: 'front',
+        label: 'BICEPS BRACHII & FOREARMS — ANTERIOR',
+        zoneBadge: 'ANTERIOR • ARM FLEXORS',
+        title: 'BICEPS, BRACHIALIS & GRIP STRENGTH',
+        cue: 'Coach Cue: Pin elbows slightly forward of the torso and avoid momentum swing at the bottom of every curl.',
+        img: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85',
+        dot: [242, 192],
+        line: '242,192 282,172 310,172',
+        drills: [
+          { name: 'Incline Bench Dumbbell Curls', sets: '3 × 10–12' },
+          { name: 'Rope Hammer Curls (Brachialis Focus)', sets: '3 × 12' },
+          { name: 'Heavy Farmer’s Carries (Grip & Forearms)', sets: '3 × 30m' }
+        ]
+      },
+      core: {
+        side: 'front',
+        label: 'RECTUS ABDOMINIS & OBLIQUES — ANTERIOR',
+        zoneBadge: 'ANTERIOR • SPINAL STABILITY',
+        title: 'CORE BRACING & ANTI-ROTATION ENGINE',
+        cue: 'Coach Cue: Exhale hard to lock ribs down toward pelvis before initiating leg raises or Pallof presses.',
+        img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85',
+        dot: [176, 214],
+        line: '176,214 265,214 308,214',
+        drills: [
+          { name: 'Hanging Knee / Leg Raises (Controlled)', sets: '3 × 12–15' },
+          { name: 'Cable Pallof Anti-Rotation Press', sets: '3 × 12/side' },
+          { name: 'RKC Hardstyle Plank Holds', sets: '3 × 40s' }
+        ]
+      },
+      quads: {
+        side: 'front',
+        label: 'QUADRICEPS FEMORIS — ANTERIOR',
+        zoneBadge: 'ANTERIOR • LOWER POWER',
+        title: 'QUADRICEPS & KNEE-JOINT RESILIENCE',
+        cue: 'Coach Cue: Drive knees smoothly over second and third toes with full foot tripod pressure after 5 minutes of ankle mobility.',
+        img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85',
+        dot: [192, 326],
+        line: '192,326 268,302 310,302',
+        drills: [
+          { name: 'High-Bar Barbell / Goblet Squat', sets: '4 × 8' },
+          { name: 'Bulgarian Split Squats (Controlled)', sets: '3 × 10/leg' },
+          { name: 'Seated Leg Extensions (2s Peak Squeeze)', sets: '3 × 15' }
+        ]
+      },
+      traps: {
+        side: 'back',
+        label: 'TRAPEZIUS & REAR DELTOIDS — POSTERIOR',
+        zoneBadge: 'POSTERIOR • POSTURE RESET',
+        title: 'UPPER TRAPS, RHOMBOIDS & REAR DELTS',
+        cue: 'Coach Cue: Lead with the elbows and pull toward the forehead on face pulls to reverse rounded desk shoulders.',
+        img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85',
+        dot: [182, 132],
+        line: '182,132 268,106 310,106',
+        drills: [
+          { name: 'Rope Face Pulls with External Rotation', sets: '4 × 15' },
+          { name: 'Chest-Supported Rear Delt Flyes', sets: '3 × 15' },
+          { name: 'Dumbbell Shrugs (2s Pause at Top)', sets: '3 × 12' }
+        ]
+      },
+      lats: {
+        side: 'back',
+        label: 'LATISSIMUS DORSI & MID-BACK — POSTERIOR',
+        zoneBadge: 'POSTERIOR • V-TAPER PULL',
+        title: 'LATISSIMUS DORSI & THORACIC EXTENSION',
+        cue: 'Coach Cue: Depress shoulders away from ears first, then drive elbows down toward your back pockets.',
+        img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85',
+        dot: [194, 190],
+        line: '194,190 268,168 310,168',
+        drills: [
+          { name: 'Wide-Grip Lat Pulldown / Pull-Ups', sets: '4 × 8–10' },
+          { name: 'Single-Arm Dumbbell / Cable Row', sets: '3 × 10/side' },
+          { name: 'Straight-Arm Cable Lat Pullovers', sets: '3 × 15' }
+        ]
+      },
+      glutes: {
+        side: 'back',
+        label: 'GLUTES & HAMSTRINGS — POSTERIOR',
+        zoneBadge: 'POSTERIOR • HINGE ENGINE',
+        title: 'GLUTEUS MAXIMUS & HAMSTRING CHAIN',
+        cue: 'Coach Cue: Push hips straight back with a neutral spine until hamstrings reach full tension, then drive hips through.',
+        img: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85',
+        dot: [190, 286],
+        line: '190,286 268,266 310,266',
+        drills: [
+          { name: 'Romanian Deadlift (Barbell / Dumbbell)', sets: '4 × 8' },
+          { name: 'Barbell Hip Thrusts (2s Glute Lockout)', sets: '3 × 10' },
+          { name: 'Lying / Seated Hamstring Curls', sets: '3 × 12–15' }
+        ]
       }
-      animateHero();
-    })();
+    };
+
+    let currentSelectedMuscle = 'chest';
+
+    function setAnatomySide(side) {
+      document.getElementById('btnViewFront').classList.toggle('active', side === 'front');
+      document.getElementById('btnViewBack').classList.toggle('active', side === 'back');
+      document.getElementById('svgFront').style.display = side === 'front' ? 'block' : 'none';
+      document.getElementById('svgBack').style.display = side === 'back' ? 'block' : 'none';
+    }
+
+    function selectMuscle(muscleKey) {
+      const data = muscleDatabase[muscleKey];
+      if (!data) return;
+      currentSelectedMuscle = muscleKey;
+
+      // Switch front/back SVG automatically if needed
+      setAnatomySide(data.side);
+
+      // Update SVG active paths
+      document.querySelectorAll('.muscle-path').forEach(p => {
+        p.classList.toggle('active-muscle', p.dataset.muscle === muscleKey);
+      });
+
+      // Update selector pills
+      document.querySelectorAll('.muscle-select-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === muscleKey);
+      });
+
+      // Update callout dot & line
+      if (data.side === 'front') {
+        const dot = document.getElementById('frontTargetDot');
+        dot.setAttribute('cx', data.dot[0]);
+        dot.setAttribute('cy', data.dot[1]);
+        document.getElementById('frontTargetLine').setAttribute('points', data.line);
+      } else {
+        const dot = document.getElementById('backTargetDot');
+        dot.setAttribute('cx', data.dot[0]);
+        dot.setAttribute('cy', data.dot[1]);
+        document.getElementById('backTargetLine').setAttribute('points', data.line);
+      }
+
+      // Update right-side readout card
+      document.getElementById('anatomyHoverLabel').textContent = `SELECTED: ${data.label}`;
+      document.getElementById('muscleCardImg').src = data.img;
+      document.getElementById('muscleCardZone').textContent = data.zoneBadge;
+      document.getElementById('muscleCardTitle').textContent = data.title;
+      document.getElementById('muscleCardCue').textContent = data.cue;
+      document.getElementById('muscleExerciseList').innerHTML = data.drills.map(d => `
+        <li><span>${d.name}</span><strong style="color:var(--yellow);">${d.sets}</strong></li>
+      `).join('');
+    }
+
+    // Bind SVG path clicks & hover previews
+    document.querySelectorAll('.muscle-path').forEach(path => {
+      path.addEventListener('click', () => {
+        selectMuscle(path.dataset.muscle);
+      });
+      path.addEventListener('mouseenter', () => {
+        const info = muscleDatabase[path.dataset.muscle];
+        if (info) {
+          document.getElementById('anatomyHoverLabel').textContent = `PREVIEW: ${info.label} (CLICK TO LOCK)`;
+        }
+      });
+      path.addEventListener('mouseleave', () => {
+        const activeInfo = muscleDatabase[currentSelectedMuscle];
+        if (activeInfo) {
+          document.getElementById('anatomyHoverLabel').textContent = `SELECTED: ${activeInfo.label}`;
+        }
+      });
+    });
+
+    function addMuscleExercisesToPortal() {
+      const data = muscleDatabase[currentSelectedMuscle];
+      if (!data) return;
+      const member = membersDatabase['BE-101'];
+      data.drills.forEach(d => {
+        const entry = `${d.name} — ${d.sets}`;
+        if (!member.exercises.some(e => e.text === entry)) {
+          member.exercises.push({ text: entry, done: false });
+        }
+      });
+      const toast = document.getElementById('muscleSyncToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    }
 
     /* =========================================================================
-       3. THREE.JS 3D WEBGL ENGINE #2: BIOMECHANICS ANATOMY RIG
-    ========================================================================= */
-    (function initBiomech3D() {
-      const canvas = document.getElementById('biomech3dCanvas');
-      if (!canvas || typeof THREE === 'undefined') return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.6, 6.2);
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const spot = new THREE.PointLight(0xf7c200, 2.4, 20);
-      spot.position.set(3, 4, 4);
-      scene.add(spot);
-
-      const rig = new THREE.Group();
-      scene.add(rig);
-
-      const baseMat = new THREE.MeshStandardMaterial({ color: 0x262624, metalness: 0.5, roughness: 0.4, wireframe: false });
-      const activeMat = new THREE.MeshStandardMaterial({ color: 0xf7c200, emissive: 0x7a5e00, metalness: 0.6, roughness: 0.25 });
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), baseMat);
-      head.position.y = 1.85;
-      rig.add(head);
-
-      const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.46, 0.85, 24), activeMat);
-      chest.position.y = 1.05;
-      rig.add(chest);
-
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.8, 0.35), baseMat);
-      back.position.set(0, 1.05, -0.18);
-      rig.add(back);
-
-      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.42, 0.68, 24), baseMat);
-      core.position.y = 0.26;
-      rig.add(core);
-
-      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.28, 1.45, 24), baseMat);
-      legs.position.y = -0.82;
-      rig.add(legs);
-
-      const pedestal = new THREE.Mesh(
-        new THREE.RingGeometry(1.1, 1.35, 48),
-        new THREE.MeshBasicMaterial({ color: 0xf7c200, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
-      );
-      pedestal.rotation.x = Math.PI / 2;
-      pedestal.position.y = -1.58;
-      rig.add(pedestal);
-
-      const zoneInfo = {
-        upper: {
-          mesh: chest,
-          rotY: 0.3,
-          title: 'UPPER PUSH & HYPERTROPHY PROTOCOL',
-          desc: 'Scapular retraction setup + controlled 3-second eccentric pressing on calibrated plates to maximize chest recruitment while protecting shoulder joints.'
-        },
-        back: {
-          mesh: back,
-          rotY: Math.PI - 0.35,
-          title: 'POSTERIOR CHAIN & LATS ARCHITECTURE',
-          desc: 'Chest-supported rows, lat pulldowns, and rear-delt face pulls engineered to reverse desk posture and build upper-back thickness.'
-        },
-        core: {
-          mesh: core,
-          rotY: 0.65,
-          title: 'THORACIC MOBILITY & CORE STABILITY',
-          desc: '90/90 hip openers, anti-rotation Pallof presses, and kettlebell carries praised by NGGO Colony members for pain-free lifting.'
-        },
-        legs: {
-          mesh: legs,
-          rotY: -0.45,
-          title: 'LOWER BODY SQUAT & HINGE BIOMECHANICS',
-          desc: 'Ankle mobility prep followed by progressive barbell squats, Romanian deadlifts, and sled conditioning for total lower-body power.'
-        }
-      };
-
-      let targetY = 0.3;
-      let dragging = false, px = 0;
-      canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; });
-      window.addEventListener('pointerup', () => dragging = false);
-      window.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        targetY += (e.clientX - px) * 0.01;
-        px = e.clientX;
-      });
-
-      window.addEventListener('resize', () => {
-        if (!canvas.clientWidth) return;
-        camera.aspect = canvas.clientWidth / canvas.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      });
-
-      window.selectMuscleZone = function(zoneKey) {
-        ['upper', 'back', 'core', 'legs'].forEach(k => {
-          document.getElementById(`mBtn${k.charAt(0).toUpperCase() + k.slice(1)}`).classList.toggle('active', k === zoneKey);
-          zoneInfo[k].mesh.material = (k === zoneKey) ? activeMat : baseMat;
-        });
-        targetY = zoneInfo[zoneKey].rotY;
-        document.getElementById('biomechReadout').innerHTML = `
-          <h4>${zoneInfo[zoneKey].title}</h4>
-          <p style="color:var(--text-light);font-size:0.94rem;margin-bottom:14px;">${zoneInfo[zoneKey].desc}</p>
-          <button class="btn-primary-yellow" onclick="navigateTo('workouts')">VIEW THIS WEEK'S WOD ↗</button>
-        `;
-      };
-
-      function animateBio() {
-        requestAnimationFrame(animateBio);
-        if (!dragging) targetY += 0.004;
-        rig.rotation.y += (targetY - rig.rotation.y) * 0.08;
-        renderer.render(scene, camera);
-      }
-      animateBio();
-    })();
-
-    /* =========================================================================
-       4. HERO KINETIC ROLLER, WORKOUTS ACCORDION, 3D TILT CARDS & DROPDOWN
+       4. HERO KINETIC ROLLER, WORKOUTS ACCORDION, PORTFOLIO FILTER & LIGHTBOX
     ========================================================================= */
     let rollerIdx = 0;
     setInterval(() => {
@@ -2631,33 +3028,33 @@
     });
     document.addEventListener('click', () => document.getElementById('clubsDropdown').classList.remove('open'));
 
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
-      });
-    });
-
-    const workoutVideos = [
-      { label: 'HYBRID [50/50]', meta: '60 MIN • ALL LEVELS', src: 'https://assets.mixkit.co/videos/52080/52080-720.mp4' },
-      { label: 'STRENGTH & HYPERTROPHY', meta: '60 MIN • PROGRESSIVE', src: 'https://assets.mixkit.co/videos/4855/4855-720.mp4' },
-      { label: 'MOBILITY & FUNCTIONAL', meta: '45 MIN • JOINT HEALTH', src: 'https://assets.mixkit.co/videos/4506/4506-720.mp4' },
-      { label: '1-ON-1 PERSONAL TRAINING', meta: 'CUSTOM PROGRAM & DIET', src: 'https://assets.mixkit.co/videos/4627/4627-720.mp4' }
+    const workoutMedia = [
+      { label: 'HYBRID [50/50]', meta: '60 MIN • ALL LEVELS', img: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85' },
+      { label: 'STRENGTH & HYPERTROPHY', meta: '60 MIN • PROGRESSIVE', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85' },
+      { label: 'MOBILITY & FUNCTIONAL', meta: '45 MIN • JOINT HEALTH', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85' },
+      { label: '1-ON-1 PERSONAL TRAINING', meta: 'CUSTOM PROGRAM & DIET', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85' }
     ];
 
     function activateWorkout(idx) {
       document.querySelectorAll('.workout-item').forEach((item, i) => item.classList.toggle('active', i === idx));
-      const v = document.getElementById('workoutPreviewVideo');
-      document.getElementById('workoutPreviewSrc').src = workoutVideos[idx].src;
-      document.getElementById('workoutPreviewLabel').textContent = workoutVideos[idx].label;
-      document.getElementById('workoutPreviewMeta').textContent = workoutVideos[idx].meta;
-      v.load();
-      v.play().catch(() => {});
+      document.getElementById('workoutPreviewImg').src = workoutMedia[idx].img;
+      document.getElementById('workoutPreviewLabel').textContent = workoutMedia[idx].label;
+      document.getElementById('workoutPreviewMeta').textContent = workoutMedia[idx].meta;
+    }
+
+    function filterPortfolio(category, btnEl) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
+      });
+    }
+
+    function openLightbox(imgSrc, title, desc) {
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('lightboxModal').classList.add('open');
     }
 
     function previewMapBranch(key) {
@@ -2912,7 +3309,6 @@
       renderMemberDashboard();
     }
 
-    /* OWNER LOGIN & LIVE PLAN EDITOR */
     function handleOwnerLogin(e) {
       e.preventDefault();
       document.getElementById('ownerLoginView').style.display = 'none';
@@ -2936,10 +3332,8 @@
       sel.innerHTML = '';
       loginSel.innerHTML = '';
       Object.values(membersDatabase).forEach(m => {
-        const opt1 = new Option(`${m.name} (${m.id} — ${m.branch})`, m.id);
-        const opt2 = new Option(`${m.name} (${m.id} — ${m.goal})`, m.id);
-        sel.add(opt1);
-        loginSel.add(opt2);
+        sel.add(new Option(`${m.name} (${m.id} — ${m.branch})`, m.id));
+        loginSel.add(new Option(`${m.name} (${m.id} — ${m.goal})`, m.id));
       });
     }
 
@@ -3014,7 +3408,6 @@
       loadMemberIntoOwnerEditor();
       document.getElementById('newMemName').value = '';
       document.getElementById('newMemGoal').value = '';
-      alert(`Member ${name} (${newId}) created! You can now customize their workout & diet plan on the left.`);
     }
 
     /* =========================================================================
@@ -3034,7 +3427,7 @@
       const branch = document.getElementById('tBranch').value;
       const goal = document.getElementById('tGoal').value;
 
-      trialLeads.unshift({ name, phone, branch, goal, time: new Date().toLocaleTimeString() });
+      trialLeads.unshift({ name, phone, branch, goal });
       const leadsDiv = document.getElementById('ownerTrialLeadsList');
       if (leadsDiv) {
         leadsDiv.innerHTML = trialLeads.map(l => `
