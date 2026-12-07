@@ -4,21 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BODY ENGINEERS FITCLUB — NGGO Colony & Saravanampatti | Coimbatore</title>
-  <meta name="description" content="5.0★ Rated Fitness Club in NGGO Colony & Saravanampatti, Coimbatore. Strength, Mobility, Personal Training & Conditioning. Book your free trial class today." />
+  <meta name="description" content="5.0★ Rated Fitness Club in NGGO Colony & Saravanampatti, Coimbatore. Interactive 3D Training Studio, Strength, Mobility, Member Program & Diet Portal." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-dark: #0b0b0b;
-      --bg-surface: #141414;
-      --bg-card: #191919;
+      --bg-surface: #131313;
+      --bg-card: #181818;
       --yellow: #f7c200;
-      --yellow-hover: #ffd226;
+      --yellow-hover: #ffd426;
       --text-light: #f5f5f0;
       --text-muted: #9e9e96;
       --border-dark: rgba(255, 255, 255, 0.14);
-      --border-yellow: rgba(247, 194, 0, 0.35);
+      --border-yellow: rgba(247, 194, 0, 0.42);
       --font-display: 'Archivo Black', Impact, sans-serif;
       --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -29,20 +30,16 @@
       padding: 0;
     }
 
-    html {
+    html, body {
       background-color: var(--bg-dark);
       color: var(--text-light);
       font-family: var(--font-body);
       overflow-x: hidden;
-      scroll-behavior: smooth;
+      line-height: 1.5;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      line-height: 1.5;
-      overflow-x: hidden;
-      padding-bottom: 84px; /* space for persistent bottom CTA */
+      padding-bottom: 86px;
     }
 
     ::selection {
@@ -50,7 +47,6 @@
       color: var(--bg-dark);
     }
 
-    /* Typography Helpers */
     .display-font {
       font-family: var(--font-display);
       text-transform: uppercase;
@@ -58,34 +54,33 @@
       line-height: 0.94;
     }
 
-    /* Top Fixed Navigation (Exact La Huella Layout) */
+    /* ================= TOP FIXED HEADER ================= */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 100;
+      z-index: 200;
       height: 68px;
-      padding: 0 clamp(16px, 4vw, 48px);
+      padding: 0 clamp(14px, 3.5vw, 44px);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(11, 11, 11, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      transition: background 0.3s ease;
+      background: rgba(11, 11, 11, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: clamp(12px, 2vw, 24px);
     }
 
     .nav-link {
       font-family: var(--font-display);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.04em;
       color: var(--yellow);
       text-decoration: none;
@@ -93,21 +88,35 @@
       cursor: pointer;
       background: none;
       border: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      padding: 6px 2px;
+      position: relative;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
     }
 
-    .nav-link:hover {
-      opacity: 0.8;
+    .nav-link:hover, .nav-link.active-nav {
+      opacity: 1;
+    }
+
+    .nav-link.active-nav::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--yellow);
     }
 
     .nav-brand {
       font-family: var(--font-display);
-      font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+      font-size: clamp(1rem, 2vw, 1.42rem);
       color: var(--yellow);
       text-decoration: none;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       text-align: center;
+      cursor: pointer;
       white-space: nowrap;
     }
 
@@ -115,8 +124,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: clamp(12px, 2vw, 24px);
-      position: relative;
+      gap: clamp(10px, 1.6vw, 20px);
     }
 
     .clubs-dropdown-wrapper {
@@ -126,63 +134,79 @@
     .clubs-dropdown {
       position: absolute;
       top: calc(100% + 18px);
-      right: -12px;
+      right: 0;
       background: #0b0b0b;
       border: 1px solid var(--border-yellow);
-      padding: 18px 24px;
-      min-width: 240px;
+      padding: 18px 22px;
+      min-width: 245px;
       display: none;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
-      z-index: 120;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.9);
+      z-index: 250;
     }
 
     .clubs-dropdown.open {
       display: flex;
-      animation: fadeDrop 0.22s ease forwards;
+      animation: dropIn 0.2s ease forwards;
     }
 
-    @keyframes fadeDrop {
-      from { opacity: 0; transform: translateY(-6px); }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .clubs-dropdown a {
+    .clubs-dropdown button {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--yellow);
-      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      text-align: left;
       text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 6px;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .clubs-dropdown a:hover {
+    .clubs-dropdown button:hover {
       border-bottom-color: var(--yellow);
       transform: translateX(4px);
+    }
+
+    .portal-pill-btn {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid var(--yellow);
+      background: transparent;
+      color: var(--yellow);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .portal-pill-btn:hover, .portal-pill-btn.logged-in {
+      background: var(--yellow);
+      color: var(--bg-dark);
     }
 
     .lang-btn {
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-light);
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 3px;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn:hover {
-      border-color: var(--yellow);
-      color: var(--yellow);
     }
 
     .wa-icon-btn {
@@ -192,25 +216,42 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(247, 194, 0, 0.14);
+      background: rgba(247, 194, 0, 0.15);
       color: var(--yellow);
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
     }
 
     .wa-icon-btn:hover {
       background: var(--yellow);
       color: var(--bg-dark);
-      transform: scale(1.06);
     }
 
-    /* Persistent Bottom Floating CTA Pill (Matches Video Frames 00:01 - 00:19) */
+    /* ================= MULTI-PAGE VIEW SYSTEM ================= */
+    .page-view {
+      display: none;
+      padding-top: 68px;
+      min-height: 100vh;
+      animation: pageFade 0.35s ease;
+    }
+
+    .page-view.active-page {
+      display: block;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= PERSISTENT BOTTOM FLOATING CTA BAR ================= */
     .sticky-cta-bar {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 95;
+      z-index: 180;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -220,14 +261,14 @@
       background: var(--yellow);
       color: var(--bg-dark);
       font-family: var(--font-display);
-      font-size: clamp(0.82rem, 1.3vw, 0.98rem);
+      font-size: clamp(0.8rem, 1.25vw, 0.96rem);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       padding: 15px 30px;
       border: 2px solid var(--bg-dark);
       border-radius: 3px;
       cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(247, 194, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(247, 194, 0, 0.5);
       transition: transform 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
@@ -237,10 +278,10 @@
       transform: translateY(-2px);
     }
 
-    /* Hero Section with Kinetic Slot-Machine Roller */
+    /* ================= HERO WITH VIDEO + INTERACTIVE 3D CANVAS ================= */
     .hero {
       position: relative;
-      height: 100vh;
+      height: calc(100vh - 68px);
       min-height: 620px;
       width: 100%;
       display: flex;
@@ -248,7 +289,6 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding-top: 68px;
     }
 
     .hero-video {
@@ -257,52 +297,67 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.45) contrast(1.15) saturate(0.85);
+      filter: brightness(0.4) contrast(1.18) saturate(0.85);
       z-index: 1;
+    }
+
+    #hero3dCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+    }
+
+    #hero3dCanvas:active {
+      cursor: grabbing;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at center, rgba(11, 11, 11, 0.25) 0%, rgba(11, 11, 11, 0.85) 100%),
-        linear-gradient(180deg, rgba(11, 11, 11, 0.6) 0%, rgba(11, 11, 11, 0.15) 50%, rgba(11, 11, 11, 0.95) 100%);
-      z-index: 2;
+        radial-gradient(circle at center, rgba(11, 11, 11, 0.18) 0%, rgba(11, 11, 11, 0.86) 100%),
+        linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.1) 50%, rgba(11, 11, 11, 0.96) 100%);
+      z-index: 3;
+      pointer-events: none;
     }
 
     .hero-content {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       text-align: center;
       padding: 0 20px;
       max-width: 1200px;
-      user-select: none;
+      pointer-events: none;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(11, 11, 11, 0.75);
+      background: rgba(11, 11, 11, 0.78);
       border: 1px solid var(--border-yellow);
       color: var(--yellow);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+      pointer-events: auto;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 7.6vw, 6.8rem);
+      font-size: clamp(2.6rem, 7.8vw, 6.9rem);
       color: var(--yellow);
       text-transform: uppercase;
-      line-height: 0.93;
+      line-height: 0.92;
       letter-spacing: -0.03em;
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.75);
     }
 
     .kinetic-roller {
@@ -326,20 +381,40 @@
       color: var(--yellow);
     }
 
-    .hero-sub {
-      margin-top: 22px;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      color: rgba(245, 245, 240, 0.85);
-      max-width: 620px;
-      margin-inline: auto;
-      font-weight: 500;
+    .hero-3d-controls {
+      position: absolute;
+      top: 20px;
+      right: clamp(16px, 3vw, 44px);
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Section 2: Full-Bleed Yellow Manifesto Banner (Frames 00:01 & 00:13) */
+    .chip-3d {
+      background: rgba(11, 11, 11, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-yellow);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-3d:hover, .chip-3d.active {
+      background: var(--yellow);
+      color: var(--bg-dark);
+    }
+
+    /* ================= FULL-BLEED YELLOW MANIFESTO WITH INLINE VIDEO PILLS ================= */
     .manifesto-section {
       background: var(--yellow);
       color: var(--bg-dark);
-      padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px);
+      padding: clamp(60px, 8.5vw, 115px) clamp(20px, 5vw, 64px);
       border-top: 2px solid var(--bg-dark);
       border-bottom: 2px solid var(--bg-dark);
     }
@@ -351,7 +426,7 @@
 
     .manifesto-text {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 5.1vw, 4.5rem);
+      font-size: clamp(1.85rem, 4.9vw, 4.4rem);
       color: var(--bg-dark);
       text-transform: uppercase;
       line-height: 0.98;
@@ -361,13 +436,13 @@
     .inline-media-pill {
       display: inline-block;
       vertical-align: middle;
-      width: clamp(78px, 9vw, 138px);
-      height: clamp(42px, 5vw, 74px);
-      border-radius: 8px;
+      width: clamp(72px, 8.5vw, 132px);
+      height: clamp(40px, 4.8vw, 70px);
+      border-radius: 6px;
       overflow: hidden;
-      margin: 0 6px;
+      margin: 0 5px;
       border: 2px solid var(--bg-dark);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       transform: translateY(-4px);
     }
 
@@ -379,10 +454,10 @@
       display: block;
     }
 
-    /* Section 3: Split Kinetic Typography + Video Window (Frames 00:02 - 00:03) */
+    /* ================= SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO ================= */
     .split-mark-section {
       background: var(--bg-dark);
-      padding: clamp(72px, 10vw, 130px) clamp(20px, 5vw, 64px);
+      padding: clamp(72px, 9.5vw, 125px) clamp(20px, 5vw, 64px);
       position: relative;
       overflow: hidden;
     }
@@ -407,19 +482,19 @@
       width: min(680px, 88%);
       aspect-ratio: 16 / 10;
       margin: -24px auto;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       position: relative;
       z-index: 2;
       border: 1px solid var(--border-yellow);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
     }
 
     .split-video-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.1) brightness(0.8);
+      filter: contrast(1.12) brightness(0.8);
     }
 
     .split-bottom {
@@ -433,11 +508,12 @@
       z-index: 3;
     }
 
-    /* Section 4: OUR WORKOUTS Interactive Accordion + Preview (Frames 00:04 & 00:12) */
-    .workouts-section {
-      background: var(--bg-dark);
+    /* ================= 3D BIOMECHANICS & MUSCLE TARGET LAB ================= */
+    .lab3d-section {
+      background: #0e0e0d;
       padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
       border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
     }
 
     .section-container {
@@ -447,37 +523,137 @@
 
     .section-mega-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6.4vw, 5.8rem);
+      font-size: clamp(2.4rem, 6.2vw, 5.6rem);
       color: var(--yellow);
       text-transform: uppercase;
       line-height: 0.94;
-      margin-bottom: clamp(32px, 5vw, 56px);
+      margin-bottom: clamp(28px, 4.5vw, 50px);
+    }
+
+    .lab3d-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .lab3d-viewport {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      background: radial-gradient(circle at center, #1b190f 0%, #090909 100%);
+      border: 1.5px solid var(--border-yellow);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    #biomech3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lab3d-hud {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 11, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+
+    .muscle-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .muscle-btn {
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .muscle-btn strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .muscle-btn span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .muscle-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .muscle-btn.active strong,
+    .muscle-btn.active span {
+      color: var(--bg-dark);
+    }
+
+    .biomech-readout {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-yellow);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .biomech-readout h4 {
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* ================= OUR WORKOUTS ACCORDION + PREVIEW ================= */
+    .workouts-section {
+      background: var(--bg-dark);
+      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
     }
 
     .workouts-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.88fr 1.12fr;
       gap: clamp(24px, 4vw, 52px);
       align-items: start;
     }
 
     .workout-preview-card {
       position: sticky;
-      top: 96px;
-      border-radius: 14px;
+      top: 92px;
+      border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
       background: var(--bg-card);
       border: 1px solid var(--border-dark);
     }
 
-    .workout-preview-card video,
-    .workout-preview-card img {
+    .workout-preview-card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: opacity 0.35s ease;
     }
 
     .workout-preview-caption {
@@ -485,8 +661,7 @@
       bottom: 16px;
       left: 16px;
       right: 16px;
-      background: rgba(11, 11, 11, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 11, 11, 0.88);
       border: 1px solid var(--border-yellow);
       padding: 12px 16px;
       border-radius: 8px;
@@ -499,25 +674,13 @@
       font-family: var(--font-display);
       font-size: 0.82rem;
       color: var(--yellow);
-      text-transform: uppercase;
-    }
-
-    .workout-preview-caption small {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .workout-accordion {
-      display: flex;
-      flex-direction: column;
     }
 
     .workout-item {
       border-bottom: 1px solid var(--border-dark);
       padding: 24px 26px;
       cursor: pointer;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s ease;
       border-radius: 6px;
     }
 
@@ -525,25 +688,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
     }
 
     .workout-item-title {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.8vw, 2.45rem);
+      font-size: clamp(1.35rem, 2.7vw, 2.4rem);
       color: var(--yellow);
       text-transform: uppercase;
-      line-height: 1.02;
-      transition: color 0.25s ease;
     }
 
     .workout-item-body {
       max-height: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
-      font-size: 1rem;
-      line-height: 1.55;
+      transition: all 0.32s ease;
+      font-size: 0.98rem;
     }
 
     .workout-item.active {
@@ -560,7 +719,7 @@
     .workout-item.active .workout-item-body {
       max-height: 220px;
       opacity: 1;
-      margin-top: 14px;
+      margin-top: 12px;
       color: var(--bg-dark);
       font-weight: 500;
     }
@@ -575,211 +734,24 @@
     .workout-tag {
       background: var(--bg-dark);
       color: var(--yellow);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 3px;
-      letter-spacing: 0.04em;
     }
 
-    /* Section 5: WORKOUTS OF THE WEEK & CLASSES SCHEDULE (Frames 00:20 - 00:33) */
-    .wod-section {
-      background: var(--bg-dark);
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .wod-day-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .day-arrow {
-      background: transparent;
-      border: 1px solid var(--border-dark);
-      color: var(--text-light);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
-
-    .day-arrow:hover {
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
-
-    .current-day-label {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4.2vw, 3.4rem);
-      color: var(--text-light);
-      text-transform: uppercase;
-      min-width: 240px;
-      text-align: center;
-    }
-
-    .wod-pills {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-
-    .wod-pill {
-      padding: 10px 24px;
-      border-radius: 6px;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: 1px solid var(--border-yellow);
-      background: transparent;
-      color: var(--yellow);
-      transition: all 0.2s ease;
-    }
-
-    .wod-pill.active {
-      background: var(--yellow);
-      color: var(--bg-dark);
-    }
-
-    .wod-yellow-card {
-      background: var(--yellow);
-      color: var(--bg-dark);
-      border-radius: 10px;
-      padding: clamp(28px, 4vw, 48px);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .wod-card-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.9rem);
-      text-transform: uppercase;
-      margin-bottom: 18px;
-      color: var(--bg-dark);
-    }
-
-    .wod-block {
-      margin-bottom: 16px;
-    }
-
-    .wod-block h4 {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      letter-spacing: 0.03em;
-    }
-
-    .wod-block p {
-      font-size: 0.98rem;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    .schedule-sub-box {
-      background: var(--bg-dark);
-      color: var(--text-light);
-      border-radius: 8px;
-      padding: 24px;
-    }
-
-    .schedule-sub-box h4 {
-      font-family: var(--font-display);
-      color: var(--yellow);
-      font-size: 1.05rem;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-    }
-
-    .slot-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.9rem;
-    }
-
-    .slot-row:last-child {
-      border-bottom: none;
-    }
-
-    .slot-badge {
-      background: rgba(247, 194, 0, 0.16);
-      color: var(--yellow);
-      font-weight: 700;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    /* Section 6: OUR CLUBS / COIMBATORE Interactive Dark Map (Frames 00:05 - 00:06) */
+    /* ================= OUR CLUBS RADAR MAP ================= */
     .clubs-section {
       background: var(--bg-dark);
       padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
       border-top: 1px solid var(--border-dark);
     }
 
-    .clubs-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 36px;
-    }
-
-    .clubs-subtitle {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 1.8vw, 1.35rem);
-      color: var(--yellow);
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-
-    .branch-tabs {
-      display: flex;
-      gap: 12px;
-    }
-
-    .branch-tab-btn {
-      padding: 12px 22px;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      background: var(--bg-surface);
-      color: var(--text-light);
-      border: 1px solid var(--border-dark);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .branch-tab-btn.active {
-      background: var(--yellow);
-      color: var(--bg-dark);
-      border-color: var(--yellow);
-    }
-
     .radar-map-wrapper {
       position: relative;
       width: 100%;
-      min-height: 480px;
+      min-height: 460px;
       background: #101110;
       border: 1px solid var(--border-dark);
       border-radius: 14px;
@@ -790,21 +762,12 @@
 
     .map-canvas {
       position: relative;
-      min-height: 380px;
+      min-height: 360px;
       background:
-        radial-gradient(circle at 35% 42%, rgba(247, 194, 0, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 35% 42%, rgba(247, 194, 0, 0.09) 0%, transparent 52%),
         linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 100% 100%, 44px 44px, 44px 44px;
-      overflow: hidden;
-    }
-
-    .map-svg-roads {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.35;
     }
 
     .map-pin {
@@ -825,7 +788,7 @@
     }
 
     @keyframes pulsePin {
-      0% { box-shadow: 0 0 0 0 rgba(247, 194, 0, 0.55); }
+      0% { box-shadow: 0 0 0 0 rgba(247, 194, 0, 0.6); }
       70% { box-shadow: 0 0 0 18px rgba(247, 194, 0, 0); }
       100% { box-shadow: 0 0 0 0 rgba(247, 194, 0, 0); }
     }
@@ -839,17 +802,14 @@
       border: 1px solid var(--yellow);
       padding: 12px 16px;
       border-radius: 6px;
-      min-width: 220px;
       white-space: nowrap;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
     }
 
     .pin-callout strong {
       display: block;
       font-family: var(--font-display);
       color: var(--yellow);
-      font-size: 0.9rem;
-      text-transform: uppercase;
+      font-size: 0.88rem;
     }
 
     .pin-callout span {
@@ -867,192 +827,7 @@
       gap: 20px;
     }
 
-    .branch-detail-panel h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-      color: var(--yellow);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .branch-meta-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin: 18px 0;
-    }
-
-    .branch-meta-list li {
-      font-size: 0.94rem;
-      color: var(--text-light);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .branch-meta-list li small {
-      color: var(--yellow);
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-    }
-
-    .branch-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-yellow-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border: 1px solid var(--yellow);
-      color: var(--yellow);
-      background: transparent;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-yellow-outline:hover {
-      background: var(--yellow);
-      color: var(--bg-dark);
-    }
-
-    /* Section 7: Membership Plans (Frames 00:36 - 00:37) */
-    .plans-section {
-      background: var(--bg-dark);
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .plan-card {
-      border: 1px solid var(--border-dark);
-      background: var(--bg-surface);
-      padding: clamp(28px, 3.5vw, 42px) 28px;
-      text-align: center;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .plan-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--yellow);
-    }
-
-    .plan-card.featured {
-      border: 2px solid var(--yellow);
-      background: #17160f;
-      position: relative;
-    }
-
-    .plan-tag {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--bg-dark);
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      padding: 4px 12px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .plan-name {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.1vw, 1.75rem);
-      color: var(--yellow);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .plan-price {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-light);
-      margin-bottom: 8px;
-    }
-
-    .plan-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    /* Section 8: DON'T TAKE OUR WORD FOR IT (Member Reviews - Frame 00:38) */
-    .reviews-section {
-      background: var(--bg-dark);
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .review-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .review-author {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 2.3vw, 2rem);
-      color: var(--yellow);
-      text-transform: uppercase;
-    }
-
-    .review-quote {
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text-light);
-      line-height: 1.45;
-      min-height: 68px;
-    }
-
-    .review-photo {
-      width: 100%;
-      aspect-ratio: 4 / 4.5;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border-dark);
-      position: relative;
-    }
-
-    .review-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: contrast(1.08) brightness(0.88);
-      transition: transform 0.45s ease;
-    }
-
-    .review-card:hover .review-photo img {
-      transform: scale(1.04);
-    }
-
-    /* Section 9: Full-Bleed Yellow FAQS Accordion (Frames 00:07, 00:11, 00:39) */
+    /* ================= FULL-BLEED YELLOW FAQS ================= */
     .faq-section {
       background: var(--yellow);
       color: var(--bg-dark);
@@ -1063,16 +838,14 @@
       max-width: 1320px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 0.42fr 0.58fr;
+      grid-template-columns: 0.4fr 0.6fr;
       gap: 36px;
-      align-items: start;
     }
 
     .faq-title {
       font-family: var(--font-display);
       font-size: clamp(2.8rem, 6vw, 5.2rem);
       color: var(--bg-dark);
-      text-transform: uppercase;
       line-height: 0.92;
     }
 
@@ -1092,55 +865,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
       text-align: left;
       font-family: var(--font-display);
-      font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+      font-size: clamp(0.95rem, 1.5vw, 1.22rem);
       color: var(--bg-dark);
-      text-transform: uppercase;
       cursor: pointer;
-    }
-
-    .faq-plus {
-      font-size: 1.5rem;
-      line-height: 1;
-      transition: transform 0.25s ease;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
     }
 
     .faq-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease, padding-bottom 0.3s ease;
-      font-size: 0.98rem;
+      transition: all 0.3s ease;
       font-weight: 500;
-      line-height: 1.55;
-      color: #161616;
     }
 
     .faq-item.open .faq-answer {
-      max-height: 200px;
+      max-height: 180px;
       padding-bottom: 20px;
     }
 
-    .want-more-link {
-      display: inline-block;
-      margin-top: 28px;
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--bg-dark);
-      text-transform: uppercase;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    /* Section 10: CLUB CULTURE Collage (Frames 00:07 - 00:08 & 00:40) */
+    /* ================= CLUB CULTURE COLLAGE ================= */
     .culture-section {
       background: var(--bg-dark);
       padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 64px);
@@ -1162,43 +906,468 @@
       align-items: center;
     }
 
-    .collage-img-1 {
-      grid-column: 1 / 5;
-      aspect-ratio: 4 / 3;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .collage-img-2 {
-      grid-column: 5 / 8;
-      aspect-ratio: 3 / 4;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .collage-img-3 {
-      grid-column: 8 / 13;
-      aspect-ratio: 16 / 11;
-      border-radius: 10px;
-      overflow: hidden;
-    }
+    .collage-img-1 { grid-column: 1 / 5; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
+    .collage-img-2 { grid-column: 5 / 8; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; }
+    .collage-img-3 { grid-column: 8 / 13; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden; }
 
     .culture-collage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
     }
 
-    .culture-collage div:hover img {
-      transform: scale(1.05);
+    /* ================= WORKOUTS OF THE WEEK PAGE (#page-workouts) ================= */
+    .wod-page-header {
+      padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 64px) 32px;
+      text-align: center;
     }
 
-    /* Section 11: Footer with Retro Phone Graphic (Frames 00:09 - 00:10 & 00:41 - 00:42) */
+    .wod-day-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 28px 0 22px;
+    }
+
+    .day-arrow {
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .day-arrow:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .current-day-label {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.8vw, 3.8rem);
+      color: var(--text-light);
+      min-width: 260px;
+    }
+
+    .wod-pills {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .wod-pill {
+      padding: 11px 26px;
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1.5px solid var(--yellow);
+      background: transparent;
+      color: var(--yellow);
+    }
+
+    .wod-pill.active {
+      background: var(--yellow);
+      color: var(--bg-dark);
+    }
+
+    .wod-board-card {
+      max-width: 1180px;
+      margin: 0 auto 64px;
+      background: var(--yellow);
+      color: var(--bg-dark);
+      border-radius: 8px;
+      padding: clamp(28px, 4.5vw, 54px);
+    }
+
+    .wod-board-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 24px;
+    }
+
+    .wod-board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .wod-sub-block h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      border-bottom: 2px solid var(--bg-dark);
+      padding-bottom: 6px;
+    }
+
+    .wod-sub-block p {
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* ================= CLUB DETAIL PAGE (#page-club) ================= */
+    .club-hero-banner {
+      position: relative;
+      height: 62vh;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .club-hero-banner video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+    }
+
+    .club-hero-banner .content {
+      position: relative;
+      z-index: 3;
+      padding: 20px;
+    }
+
+    .classes-carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1000px;
+    }
+
+    .class-box {
+      background: var(--yellow);
+      color: var(--bg-dark);
+      padding: 32px 26px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .class-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .class-meta-item {
+      margin-bottom: 12px;
+    }
+
+    .class-meta-item small {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    .class-meta-item strong {
+      font-size: 1rem;
+    }
+
+    .pricing-toggle-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .pricing-toggle-wrap {
+      display: inline-flex;
+      border: 1.5px solid var(--yellow);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .pricing-toggle-wrap button {
+      padding: 10px 28px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--yellow);
+    }
+
+    .pricing-toggle-wrap button.active {
+      background: var(--yellow);
+      color: var(--bg-dark);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plan-card {
+      border: 1.5px solid var(--border-dark);
+      background: var(--bg-surface);
+      padding: 36px 26px;
+      text-align: center;
+      border-radius: 8px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .plan-card:hover {
+      border-color: var(--yellow);
+      transform: translateY(-4px);
+    }
+
+    .plan-card .plan-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .plan-card .plan-price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card .review-author {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    .review-card .review-quote {
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      min-height: 66px;
+    }
+
+    .review-photo {
+      aspect-ratio: 4 / 4.4;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .review-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ================= MEMBER & OWNER PORTALS (#page-member & #page-owner) ================= */
+    .portal-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px);
+    }
+
+    .login-card-center {
+      max-width: 520px;
+      margin: 30px auto;
+      background: var(--bg-surface);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 36px;
+    }
+
+    .portal-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--yellow);
+      color: var(--bg-dark);
+      padding: 24px 30px;
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+
+    .dashboard-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .dash-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .dash-panel h3 {
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .exercise-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #1d1d1d;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--yellow);
+    }
+
+    .exercise-check-row.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+      border-left-color: #4ade80;
+    }
+
+    .diet-meal-card {
+      background: #1d1d1d;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .diet-meal-card header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      color: var(--yellow);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .macro-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .macro-box {
+      background: #181818;
+      border: 1px solid var(--border-yellow);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .macro-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--yellow);
+    }
+
+    .macro-box span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: #1c1c1c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 5px;
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--yellow);
+    }
+
+    .btn-primary-yellow {
+      background: var(--yellow);
+      color: var(--bg-dark);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-yellow {
+      background: transparent;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 1.5px solid var(--yellow);
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline-yellow:hover {
+      background: var(--yellow);
+      color: var(--bg-dark);
+    }
+
+    /* ================= SHARED FOOTER ================= */
     .footer-section {
       background: var(--bg-dark);
-      padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px) 48px;
+      padding: clamp(64px, 9vw, 110px) clamp(20px, 5vw, 64px) 42px;
       border-top: 1px solid var(--border-dark);
     }
 
@@ -1213,96 +1382,35 @@
 
     .footer-mega-cta {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.2vw, 4.7rem);
+      font-size: clamp(2rem, 5vw, 4.5rem);
       color: var(--yellow);
-      text-transform: uppercase;
       line-height: 0.95;
-      margin-bottom: 28px;
-    }
-
-    .text-us-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--yellow);
-      color: var(--bg-dark);
-      font-family: var(--font-display);
-      font-size: 1rem;
-      text-transform: uppercase;
-      padding: 16px 28px;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .text-us-btn:hover {
-      background: var(--yellow-hover);
-      transform: translateY(-2px);
-    }
-
-    .retro-phone-art {
-      display: flex;
-      justify-content: flex-end;
+      margin-bottom: 26px;
     }
 
     .footer-bottom-bar {
       max-width: 1320px;
-      margin: 64px auto 0;
-      padding-top: 28px;
+      margin: 56px auto 0;
+      padding-top: 24px;
       border-top: 1px solid var(--border-dark);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .footer-links-col h5 {
-      font-family: var(--font-display);
-      color: var(--yellow);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .footer-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links-row a {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      color: var(--yellow);
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .footer-links-row a:hover {
-      text-decoration: underline;
-    }
-
-    .forge-credit {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    .forge-credit strong {
-      color: var(--yellow);
-    }
-
-    /* Modals (Trial Booking Modal + AI Gym Concierge Drawer) */
+    /* ================= TRIAL MODAL & AI CONCIERGE ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.86);
       backdrop-filter: blur(8px);
-      z-index: 200;
+      z-index: 300;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
     .modal-backdrop.open {
@@ -1314,106 +1422,42 @@
       border: 2px solid var(--yellow);
       border-radius: 10px;
       width: 100%;
-      max-width: 500px;
+      max-width: 490px;
       padding: 28px;
       position: relative;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
     }
 
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       background: none;
       border: 1px solid var(--border-dark);
       color: var(--text-light);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
     }
 
-    .modal-box h3 {
-      font-family: var(--font-display);
-      color: var(--yellow);
-      font-size: 1.65rem;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .modal-box p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: 6px;
-      letter-spacing: 0.04em;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      background: #1b1b1b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 5px;
-      color: var(--text-light);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--yellow);
-    }
-
-    .submit-trial-btn {
-      width: 100%;
-      padding: 15px;
-      background: var(--yellow);
-      color: var(--bg-dark);
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* AI Gym Concierge Floating Trigger & Drawer */
     .ai-fab {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 96;
-      background: #151515;
+      bottom: 20px;
+      right: 20px;
+      z-index: 185;
+      background: #141414;
       color: var(--yellow);
       border: 1.5px solid var(--yellow);
       padding: 13px 18px;
       border-radius: 999px;
       font-family: var(--font-display);
-      font-size: 0.78rem;
-      text-transform: uppercase;
+      font-size: 0.76rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
-      transition: all 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
     }
 
     .ai-fab:hover {
@@ -1423,17 +1467,17 @@
 
     .ai-drawer {
       position: fixed;
-      bottom: 82px;
-      right: 22px;
+      bottom: 80px;
+      right: 20px;
       width: min(370px, calc(100vw - 32px));
       background: #121212;
       border: 1.5px solid var(--yellow);
       border-radius: 12px;
-      z-index: 150;
+      z-index: 260;
       display: none;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
     }
 
     .ai-drawer.open {
@@ -1443,40 +1487,32 @@
     .ai-drawer-header {
       background: var(--yellow);
       color: var(--bg-dark);
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .ai-drawer-header strong {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-    }
-
     .ai-messages {
-      padding: 16px;
-      height: 260px;
+      padding: 14px;
+      height: 240px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .ai-msg {
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 8px;
       max-width: 86%;
-      line-height: 1.45;
     }
 
     .ai-msg.bot {
-      background: #1d1d1d;
+      background: #1e1e1e;
       color: var(--text-light);
       align-self: flex-start;
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ai-msg.user {
@@ -1486,23 +1522,6 @@
       align-self: flex-end;
     }
 
-    .ai-quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0 14px 10px;
-    }
-
-    .ai-chip {
-      background: #1b1b1b;
-      border: 1px solid var(--border-yellow);
-      color: var(--yellow);
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
     .ai-input-row {
       display: flex;
       border-top: 1px solid var(--border-dark);
@@ -1510,553 +1529,729 @@
 
     .ai-input-row input {
       flex: 1;
-      background: #161616;
+      background: #181818;
       border: none;
-      padding: 12px 14px;
+      padding: 12px;
       color: var(--text-light);
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-    }
-
-    .ai-input-row input:focus {
-      outline: none;
     }
 
     .ai-input-row button {
       background: var(--yellow);
       color: var(--bg-dark);
       border: none;
-      padding: 0 18px;
+      padding: 0 16px;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
+      .lab3d-grid,
       .workouts-grid,
-      .wod-yellow-card,
       .radar-map-wrapper,
       .faq-layout,
-      .footer-top-grid {
+      .footer-top-grid,
+      .wod-board-grid,
+      .classes-carousel-grid,
+      .plans-grid,
+      .reviews-grid,
+      .dashboard-grid-2 {
         grid-template-columns: 1fr;
       }
-
       .workout-preview-card {
         position: relative;
         top: 0;
         aspect-ratio: 16 / 10;
       }
-
-      .plans-grid,
-      .reviews-grid {
-        grid-template-columns: 1fr;
-      }
-
       .branch-detail-panel {
         border-left: none;
         border-top: 1px solid var(--border-dark);
       }
-
-      .retro-phone-art {
-        justify-content: flex-start;
+      .macro-bar-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 680px) {
-      .navbar {
-        grid-template-columns: auto 1fr auto;
-      }
-      .nav-left .hide-mobile {
-        display: none;
-      }
+    @media (max-width: 760px) {
+      .hide-sm { display: none; }
       .collage-img-1, .collage-img-2, .collage-img-3 {
         grid-column: 1 / -1;
         aspect-ratio: 16 / 10;
       }
       .sticky-cta-bar {
-        left: 16px;
+        left: 14px;
         transform: none;
       }
       .sticky-cta-btn {
-        padding: 13px 18px;
-        font-size: 0.78rem;
+        padding: 13px 16px;
+        font-size: 0.76rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- FIXED TOP HEADER -->
+  <!-- ================= FIXED TOP NAVIGATION BAR ================= -->
   <header class="navbar">
     <div class="nav-left">
-      <a href="#workouts" class="nav-link" data-i18n="nav_workouts">WORKOUTS</a>
-      <a href="#schedule" class="nav-link hide-mobile" data-i18n="nav_schedule">SCHEDULE</a>
-    </div>
-
-    <a href="#" class="nav-brand">BODY ENGINEERS</a>
-
-    <div class="nav-right">
+      <button class="nav-link active-nav" id="navHome" onclick="navigateTo('home')">HOME</button>
+      <button class="nav-link" id="navWorkouts" onclick="navigateTo('workouts')">WORKOUTS</button>
       <div class="clubs-dropdown-wrapper">
-        <button class="nav-link" id="clubsMenuBtn" aria-expanded="false">CLUBS ▾</button>
+        <button class="nav-link" id="clubsMenuBtn">CLUBS ▾</button>
         <div class="clubs-dropdown" id="clubsDropdown">
-          <a href="#clubs" onclick="selectBranch('nggo')">NGGO COLONY <span>↗</span></a>
-          <a href="#clubs" onclick="selectBranch('saravanampatti')">SARAVANAMPATTI <span>↗</span></a>
+          <button onclick="openClubPage('nggo')">NGGO COLONY <span>↗</span></button>
+          <button onclick="openClubPage('saravanampatti')">SARAVANAMPATTI <span>↗</span></button>
         </div>
       </div>
+    </div>
 
-      <button class="lang-btn" id="langToggle" title="Switch English / Tamil">தமிழ்</button>
+    <div class="nav-brand" onclick="navigateTo('home')">BODY ENGINEERS</div>
 
-      <a href="https://wa.me/917418766621?text=Hi%20Body%20Engineers%20Fitclub%2C%20I%20would%20like%20to%20book%20a%20trial%20session!" target="_blank" rel="noopener" class="wa-icon-btn" aria-label="WhatsApp Body Engineers">
+    <div class="nav-right">
+      <button class="portal-pill-btn" id="navMemberBtn" onclick="navigateTo('member')">MEMBER LOGIN</button>
+      <button class="portal-pill-btn hide-sm" id="navOwnerBtn" onclick="navigateTo('owner')">OWNER LOGIN</button>
+      <button class="lang-btn hide-sm" id="langToggle">தமிழ்</button>
+      <a href="https://wa.me/917418766621?text=Hi%20Body%20Engineers%20Fitclub%2C%20I%20want%20to%20book%20a%20trial%20session!" target="_blank" rel="noopener" class="wa-icon-btn" aria-label="WhatsApp">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
       </a>
     </div>
   </header>
 
-  <!-- PERSISTENT BOTTOM FLOATING CTA BUTTON (Exact Reference Video UX) -->
+  <!-- ================= PERSISTENT BOTTOM FLOATING CTA ================= -->
   <div class="sticky-cta-bar">
     <button class="sticky-cta-btn" onclick="openTrialModal()" data-i18n="cta_trial">BOOK YOUR TRIAL CLASS</button>
   </div>
 
-  <!-- HERO SECTION WITH KINETIC SLOT ROLLER -->
-  <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80">
-      <source src="https://assets.mixkit.co/videos/52317/52317-720.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
+  <!-- =========================================================================
+       PAGE 1: HOME (#page-home)
+  ========================================================================= -->
+  <main id="page-home" class="page-view active-page">
+    <!-- HERO WITH VIDEO + INTERACTIVE 3D OLYMPIC DUMBBELL & PLATE STAGE -->
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/52317/52317-720.mp4" type="video/mp4" />
+      </video>
 
-    <div class="hero-content">
-      <div class="hero-badge">★ 5.0 RATED • NGGO COLONY &amp; SARAVANAMPATTI</div>
-      <h1 class="hero-title">
-        <span>BODY ENGINEERS</span>
-        <span class="kinetic-roller" aria-live="polite">
-          <span class="kinetic-track" id="kineticTrack">
-            <span>STRENGTH</span>
-            <span>MOBILITY</span>
-            <span>HYBRID</span>
-            <span>FITCLUB</span>
+      <!-- Real-time Three.js 3D WebGL Canvas -->
+      <canvas id="hero3dCanvas" title="Drag to rotate 3D Olympic Dumbbell & Calibrated Plates"></canvas>
+
+      <div class="hero-3d-controls">
+        <button class="chip-3d active" id="btn3dStandard" onclick="setHero3dMode('standard')">3D GOLD EDITION</button>
+        <button class="chip-3d" id="btn3dExplode" onclick="setHero3dMode('explode')">EXPLODE PLATES</button>
+        <button class="chip-3d" id="btn3dWire" onclick="setHero3dMode('wireframe')">CAD BLUEPRINT</button>
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">★ 5.0 RATED • NGGO COLONY &amp; SARAVANAMPATTI • DRAG 3D MODEL</div>
+        <h1 class="hero-title">
+          <span>BODY ENGINEERS</span>
+          <span class="kinetic-roller">
+            <span class="kinetic-track" id="kineticTrack">
+              <span>HYBRID</span>
+              <span>STRENGTH</span>
+              <span>MOBILITY</span>
+              <span>FITCLUB</span>
+            </span>
           </span>
-        </span>
-        <span data-i18n="hero_loc">NGGO COLONY</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero_sub">
-        Spotless hygiene, brand-new biomechanics, and hands-on floor coaching engineered for real strength, mobility, and lasting transformation in Coimbatore.
-      </p>
-    </div>
-  </section>
+          <span data-i18n="hero_loc">NGGO COLONY</span>
+        </h1>
+      </div>
+    </section>
 
-  <!-- FULL-BLEED YELLOW MANIFESTO BANNER -->
-  <section class="manifesto-section">
-    <div class="manifesto-inner">
-      <h2 class="manifesto-text" data-i18n="manifesto_html">
-        PERSONALIZED COACHING
-        COACHES THAT ADAPT TO YOUR
-        GOALS
-        <span class="inline-media-pill">
-          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80">
-            <source src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" />
+    <!-- FULL-BLEED YELLOW MANIFESTO WITH INLINE VIDEO PILLS -->
+    <section class="manifesto-section">
+      <div class="manifesto-inner">
+        <h2 class="manifesto-text">
+          PERSONALIZED COACHING
+          <span class="inline-media-pill">
+            <video autoplay muted loop playsinline><source src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" /></video>
+          </span>
+          COACHES THAT ADAPT TO YOUR NEEDS
+          <span class="inline-media-pill">
+            <video autoplay muted loop playsinline><source src="https://assets.mixkit.co/videos/4506/4506-720.mp4" type="video/mp4" /></video>
+          </span>
+          DIFFERENT WORKOUTS, ONE 5.0★ CLUB.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO FRAME -->
+    <section class="split-mark-section">
+      <div class="split-mark-container">
+        <div class="split-top">FOLLOW<br>THE MARK</div>
+        <div class="split-video-frame">
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=80">
+            <source src="https://assets.mixkit.co/videos/4855/4855-720.mp4" type="video/mp4" />
           </video>
-        </span>
-        5.0★ RATED
-        FITNESS CLUB IN COIMBATORE.
-      </h2>
-    </div>
-  </section>
-
-  <!-- SPLIT KINETIC STATEMENT + VIDEO MASK -->
-  <section class="split-mark-section">
-    <div class="split-mark-container">
-      <div class="split-top">ENGINEER<br>YOUR BODY</div>
-      <div class="split-video-frame">
-        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=80">
-          <source src="https://assets.mixkit.co/videos/4855/4855-720.mp4" type="video/mp4" />
-        </video>
+        </div>
+        <div class="split-bottom">LEAVE<br>YOURS</div>
       </div>
-      <div class="split-bottom">LEAVE YOUR<br>MARK</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- OUR WORKOUTS INTERACTIVE ACCORDION + PREVIEW -->
-  <section class="workouts-section" id="workouts">
-    <div class="section-container">
-      <h2 class="section-mega-title">OUR WORKOUTS</h2>
-
-      <div class="workouts-grid">
-        <div class="workout-preview-card">
-          <video id="workoutPreviewVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80">
-            <source id="workoutPreviewSrc" src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" />
-          </video>
-          <div class="workout-preview-caption">
-            <span id="workoutPreviewLabel">STRENGTH &amp; HYPERTROPHY</span>
-            <small id="workoutPreviewMeta">60 MIN • ALL LEVELS</small>
-          </div>
-        </div>
-
-        <div class="workout-accordion" id="workoutAccordion">
-          <div class="workout-item active" data-index="0" onclick="activateWorkout(0)">
-            <div class="workout-item-header">
-              <h3 class="workout-item-title">STRENGTH &amp; HYPERTROPHY</h3>
-              <span class="display-font" style="font-size:1.3rem;">01</span>
-            </div>
-            <div class="workout-item-body">
-              Progressive barbell compound lifts, calibrated plates, and modern pin-loaded machines engineered for lean muscle gain, structural power, and safe progressive overload.
-              <div class="workout-tags">
-                <span class="workout-tag">Hypertrophy</span>
-                <span class="workout-tag">Weight Gain</span>
-                <span class="workout-tag">Form Coaching</span>
-              </div>
+    <!-- INTERACTIVE 3D BIOMECHANICS & MUSCLE TARGET LAB -->
+    <section class="lab3d-section">
+      <div class="section-container">
+        <h2 class="section-mega-title">3D BIOMECHANICS<br>ENGINE</h2>
+        <div class="lab3d-grid">
+          <div class="lab3d-viewport">
+            <canvas id="biomech3dCanvas"></canvas>
+            <div class="lab3d-hud">
+              <span style="color:var(--yellow);font-weight:700;">INTERACTIVE 3D ANATOMY RIG</span>
+              <span style="color:var(--text-muted);">Drag to Orbit • Click Muscle Zone</span>
             </div>
           </div>
 
-          <div class="workout-item" data-index="1" onclick="activateWorkout(1)">
-            <div class="workout-item-header">
-              <h3 class="workout-item-title">MOBILITY &amp; FUNCTIONAL</h3>
-              <span class="display-font" style="font-size:1.3rem;">02</span>
-            </div>
-            <div class="workout-item-body">
-              Dedicated joint mobility, core stability, kettlebell flow, and athletic movement drills praised by our NGGO Colony members for pain-free lifting and posture correction.
-              <div class="workout-tags">
-                <span class="workout-tag">Joint Health</span>
-                <span class="workout-tag">Core &amp; Posture</span>
-                <span class="workout-tag">Beginner Safe</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="workout-item" data-index="2" onclick="activateWorkout(2)">
-            <div class="workout-item-header">
-              <h3 class="workout-item-title">FAT LOSS &amp; METCON</h3>
-              <span class="display-font" style="font-size:1.3rem;">03</span>
-            </div>
-            <div class="workout-item-body">
-              High-output battle ropes, metabolic circuits, and structured cardio intervals that accelerate fat loss and stamina without sacrificing hard-earned muscle.
-              <div class="workout-tags">
-                <span class="workout-tag">Metabolic Burn</span>
-                <span class="workout-tag">Endurance</span>
-                <span class="workout-tag">45–60 Min</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="workout-item" data-index="3" onclick="activateWorkout(3)">
-            <div class="workout-item-header">
-              <h3 class="workout-item-title">1-ON-1 PERSONAL TRAINING</h3>
-              <span class="display-font" style="font-size:1.3rem;">04</span>
-            </div>
-            <div class="workout-item-body">
-              Dedicated floor coaches who assess your body structure, lifestyle, and goals—delivering rep-by-rep spotter supervision, progression tracking, and practical nutrition guidance.
-              <div class="workout-tags">
-                <span class="workout-tag">100% Tailored</span>
-                <span class="workout-tag">Diet Guidance</span>
-                <span class="workout-tag">Body Recomp</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORKOUTS OF THE WEEK & SPLIT SHIFT SCHEDULE (Frames 00:20 - 00:33) -->
-  <section class="wod-section" id="schedule">
-    <div class="section-container">
-      <h2 class="section-mega-title" style="text-align:center;">WORKOUTS OF THE WEEK</h2>
-
-      <div class="wod-day-nav">
-        <button class="day-arrow" onclick="changeDay(-1)" aria-label="Previous Day">←</button>
-        <div class="current-day-label" id="currentDayLabel">MONDAY</div>
-        <button class="day-arrow" onclick="changeDay(1)" aria-label="Next Day">→</button>
-      </div>
-
-      <div class="wod-pills">
-        <button class="wod-pill active" id="pillStrength" onclick="setWodTrack('strength')">STRENGTH &amp; HYPERTROPHY</button>
-        <button class="wod-pill" id="pillMobility" onclick="setWodTrack('mobility')">MOBILITY &amp; METCON</button>
-      </div>
-
-      <div class="wod-yellow-card">
-        <div>
-          <h3 class="wod-card-title" id="wodTitle">UPPER BODY PUSH + CORE</h3>
-          <div class="wod-block">
-            <h4>PRIMARY STRENGTH BLOCK</h4>
-            <p id="wodPart1">4 Sets × 8–10 Reps Incline Dumbbell Press • 3 Sets × 10 Overhead Cable Press • 90s Controlled Rest</p>
-          </div>
-          <div class="wod-block">
-            <h4>MOBILITY &amp; FINISHER</h4>
-            <p id="wodPart2">Thoracic Spine Openers (5 Mins) • AMRAP 10: 12 Kettlebell Swings + 10 Push-Ups + 20s Battle Ropes</p>
-          </div>
-        </div>
-
-        <div class="schedule-sub-box">
-          <h4>DAILY FLOOR TIMINGS (MON – SAT)</h4>
-          <div class="slot-row">
-            <span><strong>05:30 AM – 09:30 AM</strong><br><small style="color:#9e9e96;">Early Strength &amp; Cardio Rush</small></span>
-            <span class="slot-badge">MORNING SHIFT</span>
-          </div>
-          <div class="slot-row">
-            <span><strong>09:30 AM – 12:00 PM</strong><br><small style="color:#9e9e96;">Mobility &amp; 1-on-1 PT Window</small></span>
-            <span class="slot-badge">OPEN FLOOR</span>
-          </div>
-          <div class="slot-row">
-            <span><strong>04:30 PM – 09:30 PM</strong><br><small style="color:#9e9e96;">Evening Hypertrophy &amp; Metcon</small></span>
-            <span class="slot-badge">EVENING SHIFT</span>
-          </div>
-          <div class="slot-row">
-            <span><strong>SUNDAY</strong><br><small style="color:#9e9e96;">Active Recovery &amp; Deep Sanitization</small></span>
-            <span class="slot-badge" style="background:rgba(255,255,255,0.1);color:#f5f5f0;">CLOSED</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OUR CLUBS / COIMBATORE INTERACTIVE RADAR MAP (Frames 00:05 - 00:06) -->
-  <section class="clubs-section" id="clubs">
-    <div class="section-container">
-      <div class="clubs-header-row">
-        <div>
-          <h2 class="section-mega-title" style="margin-bottom:0;">OUR CLUBS<br>COIMBATORE</h2>
-          <p class="clubs-subtitle">TWO LOCATIONS. ONE HIGH-HYGIENE STANDARD.</p>
-        </div>
-
-        <div class="branch-tabs">
-          <button class="branch-tab-btn active" id="tabNggo" onclick="selectBranch('nggo')">NGGO COLONY</button>
-          <button class="branch-tab-btn" id="tabSaravanampatti" onclick="selectBranch('saravanampatti')">SARAVANAMPATTI</button>
-        </div>
-      </div>
-
-      <div class="radar-map-wrapper">
-        <div class="map-canvas">
-          <!-- Stylized Dark Coimbatore Corridor SVG -->
-          <svg class="map-svg-roads" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M120 40 L260 220 L340 480" stroke="#f7c200" stroke-width="3" stroke-dasharray="8 8"/>
-            <path d="M260 220 L620 290 L780 330" stroke="#ffffff" stroke-width="2.5"/>
-            <path d="M80 340 L520 120 L740 70" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="260" cy="220" r="110" stroke="#f7c200" stroke-width="1" stroke-opacity="0.4"/>
-            <circle cx="590" cy="285" r="95" stroke="#f7c200" stroke-width="1" stroke-opacity="0.35"/>
-            <text x="115" y="135" fill="#9e9e96" font-family="Space Grotesk" font-size="13" font-weight="700">METTUPALAYAM MAIN RD</text>
-            <text x="430" y="245" fill="#9e9e96" font-family="Space Grotesk" font-size="13" font-weight="700">THUDIYALUR – SARAVANAMPATTI RD</text>
-          </svg>
-
-          <!-- Pin 1: NGGO Colony -->
-          <div class="map-pin" style="top: 44%; left: 32.5%;" onclick="selectBranch('nggo')">
-            <div class="pin-callout">
-              <strong>NGGO COLONY (FLAGSHIP) ↗</strong>
-              <span>Mayura Complex, NGGO Colony Gate</span>
-            </div>
-            <div class="pin-dot"></div>
-          </div>
-
-          <!-- Pin 2: Saravanampatti -->
-          <div class="map-pin" style="top: 57%; left: 73.5%;" onclick="selectBranch('saravanampatti')">
-            <div class="pin-callout">
-              <strong>SARAVANAMPATTI ↗</strong>
-              <span>396, Merkku Thottam, Thudiyalur Rd</span>
-            </div>
-            <div class="pin-dot"></div>
-          </div>
-        </div>
-
-        <div class="branch-detail-panel" id="branchDetailPanel">
           <div>
-            <span class="plan-tag" id="branchBadge">5.0★ RATED • FLAGSHIP CLUB</span>
-            <h3 id="branchTitle">NGGO COLONY</h3>
-            <p id="branchTagline" style="color:var(--text-muted);font-size:0.95rem;">
-              Where fitness belongs in North Coimbatore. Known for spotless hygiene, new equipment, and attentive floor coaches.
+            <p style="color:var(--text-muted);margin-bottom:18px;font-size:1rem;">
+              Select a training focus below to inspect targeted muscle activation in 3D and preview the coaching protocol used by Body Engineers Fitclub trainers:
             </p>
+            <div class="muscle-buttons">
+              <button class="muscle-btn active" id="mBtnUpper" onclick="selectMuscleZone('upper')">
+                <strong>UPPER PUSH &amp; CHEST</strong>
+                <span>Pectorals • Anterior Delts • Triceps</span>
+              </button>
+              <button class="muscle-btn" id="mBtnBack" onclick="selectMuscleZone('back')">
+                <strong>BACK &amp; POSTURE</strong>
+                <span>Lats • Rhomboids • Rear Deltoids</span>
+              </button>
+              <button class="muscle-btn" id="mBtnCore" onclick="selectMuscleZone('core')">
+                <strong>CORE &amp; MOBILITY</strong>
+                <span>Thoracic Spine • Obliques • Hip Flexors</span>
+              </button>
+              <button class="muscle-btn" id="mBtnLegs" onclick="selectMuscleZone('legs')">
+                <strong>LOWER BODY POWER</strong>
+                <span>Quads • Hamstrings • Glutes &amp; Calves</span>
+              </button>
+            </div>
 
-            <ul class="branch-meta-list">
-              <li>
-                <small>LOCATION ADDRESS</small>
-                <span id="branchAddress">Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Vadamadurai / Kurudampalayam, Coimbatore – 641017</span>
-              </li>
-              <li>
-                <small>OPERATING HOURS</small>
-                <span id="branchHours">Mon – Sat: 5:30 AM – 12:00 PM &amp; 4:30 PM – 9:30 PM (Sunday Closed)</span>
-              </li>
-              <li>
-                <small>DIRECT DESK PHONE / WHATSAPP</small>
-                <span>+91 74187 66621</span>
-              </li>
-            </ul>
+            <div class="biomech-readout" id="biomechReadout">
+              <h4>UPPER PUSH &amp; HYPERTROPHY PROTOCOL</h4>
+              <p style="color:var(--text-light);font-size:0.94rem;margin-bottom:14px;">
+                Scapular retraction setup + controlled 3-second eccentric pressing on calibrated plates to maximize chest recruitment while protecting shoulder joints.
+              </p>
+              <button class="btn-primary-yellow" onclick="navigateTo('workouts')">VIEW THIS WEEK'S WOD ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR WORKOUTS INTERACTIVE ACCORDION + PREVIEW -->
+    <section class="workouts-section" id="workouts">
+      <div class="section-container">
+        <h2 class="section-mega-title">OUR WORKOUTS</h2>
+        <div class="workouts-grid">
+          <div class="workout-preview-card">
+            <video id="workoutPreviewVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80">
+              <source id="workoutPreviewSrc" src="https://assets.mixkit.co/videos/52080/52080-720.mp4" type="video/mp4" />
+            </video>
+            <div class="workout-preview-caption">
+              <span id="workoutPreviewLabel">HYBRID [50/50]</span>
+              <small id="workoutPreviewMeta">60 MIN • ALL LEVELS</small>
+            </div>
           </div>
 
-          <div class="branch-actions">
-            <a id="branchDirectionsLink" href="https://www.google.com/maps/search/?api=1&query=BODY+ENGINEERS+FITCLUB+NGGO+colony+Coimbatore" target="_blank" rel="noopener" class="btn-yellow-outline">
-              DIRECTIONS ↗
-            </a>
-            <button class="btn-yellow-outline" style="background:var(--yellow);color:var(--bg-dark);" onclick="openTrialModal()">
-              BOOK FREE TRIAL HERE
-            </button>
+          <div class="workout-accordion">
+            <div class="workout-item active" onclick="activateWorkout(0)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">HYBRID [50/50]</h3>
+                <span class="display-font">01</span>
+              </div>
+              <div class="workout-item-body">
+                50% progressive strength and 50% metabolic endurance in a single coached session—engineered for fat loss, stamina, and lean athletic muscle without burnout.
+                <div class="workout-tags">
+                  <span class="workout-tag">Strength + Cardio</span>
+                  <span class="workout-tag">60 Mins</span>
+                  <span class="workout-tag">All Levels</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onclick="activateWorkout(1)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">STRENGTH &amp; HYPERTROPHY</h3>
+                <span class="display-font">02</span>
+              </div>
+              <div class="workout-item-body">
+                Compound barbell &amp; dumbbell programming with hands-on form correction from NGGO Colony's floor coaches for clean weight gain and structural strength.
+                <div class="workout-tags">
+                  <span class="workout-tag">Muscle Gain</span>
+                  <span class="workout-tag">Progressive Overload</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onclick="activateWorkout(2)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">MOBILITY &amp; FUNCTIONAL</h3>
+                <span class="display-font">03</span>
+              </div>
+              <div class="workout-item-body">
+                Dedicated thoracic, hip, and shoulder mobility drills paired with kettlebell control—praised in 5.0★ reviews for fixing stiffness and posture.
+                <div class="workout-tags">
+                  <span class="workout-tag">Joint Health</span>
+                  <span class="workout-tag">Injury Prevention</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onclick="activateWorkout(3)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">1-ON-1 PERSONAL TRAINING</h3>
+                <span class="display-font">04</span>
+              </div>
+              <div class="workout-item-body">
+                Custom workout program + Indian macro diet chart managed inside your Member Portal with weekly body-composition check-ins.
+                <div class="workout-tags">
+                  <span class="workout-tag">Custom Program</span>
+                  <span class="workout-tag">Diet Plan Included</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR CLUBS COIMBATORE INTERACTIVE MAP -->
+    <section class="clubs-section" id="clubs">
+      <div class="section-container">
+        <h2 class="section-mega-title" style="margin-bottom:8px;">OUR CLUBS<br>COIMBATORE</h2>
+        <p class="display-font" style="color:var(--yellow);font-size:1.25rem;margin-bottom:32px;">JOIN ONE, TRAIN AT BOTH.</p>
+
+        <div class="radar-map-wrapper">
+          <div class="map-canvas">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35;" viewBox="0 0 800 500" fill="none">
+              <path d="M120 40 L260 220 L340 480" stroke="#f7c200" stroke-width="3" stroke-dasharray="8 8"/>
+              <path d="M260 220 L620 290 L780 330" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="260" cy="220" r="110" stroke="#f7c200" stroke-opacity="0.45"/>
+              <circle cx="590" cy="285" r="95" stroke="#f7c200" stroke-opacity="0.4"/>
+              <text x="110" y="135" fill="#9e9e96" font-family="Space Grotesk" font-size="13" font-weight="700">METTUPALAYAM MAIN RD</text>
+              <text x="425" y="245" fill="#9e9e96" font-family="Space Grotesk" font-size="13" font-weight="700">THUDIYALUR – SARAVANAMPATTI RD</text>
+            </svg>
+
+            <div class="map-pin" style="top:44%;left:32.5%;" onclick="previewMapBranch('nggo')">
+              <div class="pin-callout">
+                <strong>NGGO COLONY (FLAGSHIP) ↗</strong>
+                <span>Mayura Complex, Mettupalayam Rd</span>
+              </div>
+              <div class="pin-dot"></div>
+            </div>
+
+            <div class="map-pin" style="top:57%;left:73.5%;" onclick="previewMapBranch('saravanampatti')">
+              <div class="pin-callout">
+                <strong>SARAVANAMPATTI ↗</strong>
+                <span>396, Merkku Thottam, Thudiyalur Rd</span>
+              </div>
+              <div class="pin-dot"></div>
+            </div>
+          </div>
+
+          <div class="branch-detail-panel">
+            <div>
+              <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">5.0★ RATED CLUB</span>
+              <h3 class="display-font" id="mapBranchTitle" style="color:var(--yellow);font-size:1.85rem;margin-top:12px;">NGGO COLONY</h3>
+              <p id="mapBranchAddr" style="color:var(--text-light);font-size:0.94rem;margin:12px 0;">
+                Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Vadamadurai / Kurudampalayam, Coimbatore – 641017
+              </p>
+              <p style="color:var(--text-muted);font-size:0.88rem;">
+                <strong>Shifts:</strong> Mon–Sat 5:30 AM – 12:00 PM &amp; 4:30 PM – 9:30 PM (Sun Closed)
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn-primary-yellow" id="mapOpenClubBtn" onclick="openClubPage('nggo')">EXPLORE CLUB PAGE ↗</button>
+              <a id="mapDirectionsHref" href="https://www.google.com/maps/search/?api=1&query=BODY+ENGINEERS+FITCLUB+NGGO+colony+Coimbatore" target="_blank" rel="noopener" class="btn-outline-yellow">DIRECTIONS ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-BLEED YELLOW FAQS -->
+    <section class="faq-section">
+      <div class="faq-layout">
+        <div><h2 class="faq-title">FAQS</h2></div>
+        <div>
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>IS BODY ENGINEERS FITCLUB GOOD FOR BEGINNERS?</span><span>+</span>
+              </button>
+              <div class="faq-answer">Yes. Every member starts with a mobility &amp; posture check so floor coaches guide every lift safely from Day 1.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>HOW DO I ACCESS MY PERSONAL WORKOUT &amp; DIET PLAN?</span><span>+</span>
+              </button>
+              <div class="faq-answer">Click <strong>MEMBER LOGIN</strong> in the top bar to view your daily assigned workout sets/reps and South Indian macro-balanced meal plan updated by your coach.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                <span>WHAT ARE THE TIMINGS AT NGGO COLONY &amp; SARAVANAMPATTI?</span><span>+</span>
+              </button>
+              <div class="faq-answer">Monday–Saturday: 5:30 AM – 12:00 PM (Morning) &amp; 4:30 PM – 9:30 PM (Evening). Closed Sundays for deep sanitization.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUB CULTURE COLLAGE -->
+    <section class="culture-section">
+      <div class="section-container">
+        <h2 class="culture-statement">
+          WE BELIEVE IN TRAINING WELL, RESPECTING THE PROCESS, AND IMPROVING LIVES THROUGH SPORT. THAT'S CLUB CULTURE: LEAVING A MARK WITH REAL TRAINING, REAL HYGIENE, AND REAL PROGRESS.
+        </h2>
+        <div class="culture-collage">
+          <div class="collage-img-1"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Gym Floor" /></div>
+          <div class="collage-img-2"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Strength Training" /></div>
+          <div class="collage-img-3"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=80" alt="Mobility Coaching" /></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       PAGE 2: WORKOUTS OF THE WEEK (#page-workouts)
+  ========================================================================= -->
+  <section id="page-workouts" class="page-view">
+    <div class="wod-page-header">
+      <h1 class="section-mega-title" style="margin-bottom:8px;">WORKOUTS OF THE WEEK<br>07/12 – 12/12</h1>
+      <div class="wod-day-nav">
+        <button class="day-arrow" onclick="changeDay(-1)">←</button>
+        <div class="current-day-label" id="currentDayLabel">MONDAY</div>
+        <button class="day-arrow" onclick="changeDay(1)">→</button>
+      </div>
+      <div class="wod-pills">
+        <button class="wod-pill active" id="pillHybrid" onclick="setWodTrack('hybrid')">HYBRID</button>
+        <button class="wod-pill" id="pillStrength" onclick="setWodTrack('strength')">STRENGTH</button>
+        <button class="wod-pill" id="pillMobility" onclick="setWodTrack('mobility')">MOBILITY</button>
+      </div>
+    </div>
+
+    <div style="padding:0 20px;">
+      <div class="wod-board-card">
+        <h3 id="wodTitle">HYBRID [50/50]</h3>
+        <div class="wod-board-grid">
+          <div class="wod-sub-block">
+            <h4>STRENGTH</h4>
+            <p id="wodPart1">In 12 min T-2 Volume Accumulation:<br>• 8–10 Dual KB Gorilla Row<br>• 12 Goblet Reverse Lunges<br>• 10 Incline Dumbbell Press</p>
+          </div>
+          <div class="wod-sub-block">
+            <h4>ENDURANCE &amp; MOBILITY</h4>
+            <p id="wodPart2">AMRAP 12:<br>• 20/16 Cals Ski or Row<br>• 20 Medball Squats<br>• 20 Burpees / Battle Rope Slams</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MEMBERSHIP PACKAGES (Frames 00:36 - 00:37) -->
-  <section class="plans-section" id="plans">
-    <div class="section-container">
-      <h2 class="section-mega-title">MEMBERSHIP PLANS</h2>
-      <div class="plans-grid">
-        <div class="plan-card">
-          <div>
-            <div class="plan-name">1 MONTH STARTER</div>
-            <div class="plan-price">FLEXIBLE MONTHLY</div>
-            <p class="plan-desc">Full gym floor access, initial body &amp; mobility assessment, and floor trainer guidance. Zero long-term lock-in.</p>
-          </div>
-          <button class="btn-yellow-outline" style="width:100%;justify-content:center;" onclick="openTrialModal('1 Month Starter')">REQUEST FEE &amp; TRIAL</button>
-        </div>
-
-        <div class="plan-card featured">
-          <div>
-            <span class="plan-tag">MOST POPULAR</span>
-            <div class="plan-name">3 MONTHS TRANSFORMATION</div>
-            <div class="plan-price">QUARTERLY COMMITMENT</div>
-            <p class="plan-desc">Structured 12-week hypertrophy or fat-loss roadmap, monthly progress check-ins, and personalized nutrition guidelines.</p>
-          </div>
-          <button class="btn-yellow-outline" style="width:100%;justify-content:center;background:var(--yellow);color:var(--bg-dark);" onclick="openTrialModal('3 Months Transformation')">CLAIM FREE TRIAL</button>
-        </div>
-
-        <div class="plan-card">
-          <div>
-            <div class="plan-name">12 MONTHS ELITE</div>
-            <div class="plan-price">BEST ANNUAL VALUE</div>
-            <p class="plan-desc">Full-year access across NGGO Colony &amp; Saravanampatti branches plus priority mobility &amp; personal training consultations.</p>
-          </div>
-          <button class="btn-yellow-outline" style="width:100%;justify-content:center;" onclick="openTrialModal('12 Months Elite')">REQUEST FEE &amp; TRIAL</button>
-        </div>
+  <!-- =========================================================================
+       PAGE 3: CLUB DETAIL PAGE (#page-club)
+  ========================================================================= -->
+  <section id="page-club" class="page-view">
+    <div class="club-hero-banner">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/52317/52317-720.mp4" type="video/mp4" />
+      </video>
+      <div class="content">
+        <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.75rem;padding:5px 14px;border-radius:999px;">★ 5.0 RATED COIMBATORE</span>
+        <h1 class="hero-title" id="clubPageHeroTitle" style="margin-top:14px;">NGGO COLONY</h1>
       </div>
     </div>
-  </section>
 
-  <!-- MEMBER TESTIMONIALS: DON'T TAKE OUR WORD FOR IT (Frame 00:38) -->
-  <section class="reviews-section">
-    <div class="section-container">
-      <h2 class="section-mega-title">DON'T TAKE OUR WORD<br>FOR IT</h2>
-
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-author">LAKSHMI K.P.</div>
-          <p class="review-quote">"GREAT ATMOSPHERE AND VERY SUPPORTIVE TRAINERS. WORKED OUT HERE FOR 3 MONTHS AND ALREADY GAINED 3 KG."</p>
-          <div class="review-photo">
-            <img src="https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=900&q=80" alt="Body Engineers Fitclub Member Lakshmi" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-author">ARJUN V.</div>
-          <p class="review-quote">"SPOTLESS HYGIENE, BRAND-NEW EQUIPMENT, AND COACHES WHO ACTIVELY CORRECT YOUR MOBILITY AND LIFTING FORM."</p>
-          <div class="review-photo">
-            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Body Engineers Fitclub Member Arjun" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-author">PRIYA S.</div>
-          <p class="review-quote">"HANDS-ON PERSONAL ATTENTION FROM DAY ONE. EASILY THE CLEANEST AND MOST WELCOMING FITNESS CLUB IN NGGO COLONY."</p>
-          <div class="review-photo">
-            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Body Engineers Fitclub Member Priya" loading="lazy" />
-          </div>
-        </div>
+    <!-- Yellow Strip -->
+    <div class="manifesto-section" style="padding:48px clamp(20px,5vw,64px);">
+      <div class="manifesto-inner">
+        <h2 class="manifesto-text" style="font-size:clamp(1.6rem,4vw,3.4rem);">
+          STRENGTH <span class="inline-media-pill"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&q=80" alt="" /></span>
+          HYBRID AND SPECIFIC MOBILITY. <span class="inline-media-pill"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80" alt="" /></span>
+          TWO ZONES, ONE CLUB.
+        </h2>
       </div>
     </div>
-  </section>
 
-  <!-- FULL-BLEED YELLOW FAQS SECTION (Frames 00:07, 00:11, 00:39) -->
-  <section class="faq-section" id="faqs">
-    <div class="faq-layout">
-      <div>
-        <h2 class="faq-title">FAQS</h2>
-      </div>
-
-      <div>
-        <div class="faq-list">
-          <div class="faq-item open">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>IS BODY ENGINEERS FITCLUB GOOD FOR COMPLETE BEGINNERS?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              Yes. Every new member receives an initial posture, mobility, and fitness assessment so our floor trainers guide your form step-by-step from Day 1.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>WHAT ARE THE EXACT TIMINGS AT NGGO COLONY?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              We operate Monday through Saturday in two focused training windows: Morning (5:30 AM – 12:00 PM) and Evening (4:30 PM – 9:30 PM). We are closed on Sundays for recovery and deep equipment sanitization.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>WILL I GET A PERSONALIZED WORKOUT &amp; DIET PLAN?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              Yes—our trainers structure a workout regimen around your body composition, schedule, and goal (fat loss, muscle gain, or mobility) alongside practical nutrition guidance.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>CAN I TRY A SESSION BEFORE JOINING?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer">
-              Absolutely. Click "Book Your Trial Class" at the bottom of the screen to reserve a complimentary floor walkthrough and trial session at NGGO Colony or Saravanampatti.
-            </div>
-          </div>
-        </div>
-
-        <button class="want-more-link" onclick="toggleAiDrawer()">WANT TO KNOW MORE? ASK OUR AI COACH ↗</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLUB CULTURE STATEMENT & PHOTO COLLAGE (Frames 00:07 - 00:08 & 00:40) -->
-  <section class="culture-section">
-    <div class="section-container">
-      <h2 class="culture-statement">
-        WE BELIEVE IN TRAINING WELL, RESPECTING THE PROCESS, AND IMPROVING LIVES THROUGH FITNESS. THAT'S CLUB CULTURE: LEAVING A MARK WITH REAL COACHING, REAL HYGIENE, AND REAL PROGRESS.
+    <!-- Address Statement + Classes & Schedule -->
+    <div class="section-container" style="padding:72px 20px;">
+      <h2 class="section-mega-title" id="clubPageAddressBanner">
+        MAYURA COMPLEX, NGGO COLONY.<br>WHERE FITNESS BELONGS.
       </h2>
 
-      <div class="culture-collage">
-        <div class="collage-img-1">
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80" alt="Body Engineers Gym Floor" loading="lazy" />
+      <h3 class="display-font" style="color:var(--yellow);font-size:2rem;margin-bottom:24px;">CLASSES AND SCHEDULE</h3>
+      <div class="classes-carousel-grid">
+        <div class="class-box tilt-card">
+          <div>
+            <h3>STRENGTH [ST]</h3>
+            <div class="class-meta-item"><small>OBJECTIVE</small><strong>MUSCLE GAIN &amp; STRUCTURAL POWER</strong></div>
+            <div class="class-meta-item"><small>DURATION</small><strong>60'</strong></div>
+            <div class="class-meta-item"><small>EXPERIENCE LEVEL</small><strong>ALL LEVELS (COACH SUPERVISED)</strong></div>
+          </div>
+          <p style="font-size:0.88rem;font-weight:600;margin-top:12px;">Morning: 6:00 AM, 8:00 AM, 10:00 AM • Evening: 5:00 PM, 6:30 PM, 8:00 PM</p>
         </div>
-        <div class="collage-img-2">
-          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Barbell Strength Training" loading="lazy" />
+
+        <div class="class-box tilt-card">
+          <div>
+            <h3>MOBILITY [MB]</h3>
+            <div class="class-meta-item"><small>OBJECTIVE</small><strong>JOINT FLEXIBILITY &amp; PAIN-FREE MOVEMENT</strong></div>
+            <div class="class-meta-item"><small>DURATION</small><strong>45'</strong></div>
+            <div class="class-meta-item"><small>EXPERIENCE LEVEL</small><strong>BEGINNER TO ATHLETE</strong></div>
+          </div>
+          <p style="font-size:0.88rem;font-weight:600;margin-top:12px;">Morning: 7:00 AM, 10:30 AM • Evening: 5:30 PM, 7:30 PM</p>
         </div>
-        <div class="collage-img-3">
-          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1100&q=80" alt="Mobility and Functional Coaching" loading="lazy" />
+
+        <div class="class-box tilt-card">
+          <div>
+            <h3>HYBRID [HB]</h3>
+            <div class="class-meta-item"><small>OBJECTIVE</small><strong>FAT LOSS &amp; CARDIOVASCULAR ENGINE</strong></div>
+            <div class="class-meta-item"><small>DURATION</small><strong>60'</strong></div>
+            <div class="class-meta-item"><small>EXPERIENCE LEVEL</small><strong>ALL LEVELS</strong></div>
+          </div>
+          <p style="font-size:0.88rem;font-weight:600;margin-top:12px;">Morning: 6:30 AM, 9:00 AM • Evening: 6:00 PM, 8:15 PM</p>
+        </div>
+      </div>
+
+      <!-- PRICING TOGGLE -->
+      <div style="margin-top:80px;">
+        <h2 class="section-mega-title" style="text-align:center;margin-bottom:20px;">PRICING</h2>
+        <div class="pricing-toggle-bar">
+          <div class="pricing-toggle-wrap">
+            <button class="active" id="priceTabMonthly" onclick="switchPricing('monthly')">MONTHLY</button>
+            <button id="priceTabPacks" onclick="switchPricing('packs')">TRANSFORMATION PACKS</button>
+          </div>
+        </div>
+
+        <div class="plans-grid" id="pricingCardsContainer"></div>
+      </div>
+
+      <!-- DON'T TAKE OUR WORD FOR IT -->
+      <div style="margin-top:84px;">
+        <h2 class="section-mega-title">DON'T TAKE OUR WORD<br>FOR IT</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-author">LAKSHMI K.P.</div>
+            <p class="review-quote">"GREAT ATMOSPHERE AND VERY SUPPORTIVE TRAINERS. WORKED OUT HERE FOR 3 MONTHS AND ALREADY GAINED 3 KG."</p>
+            <div class="review-photo"><img src="https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=900&q=80" alt="Lakshmi" /></div>
+          </div>
+          <div class="review-card">
+            <div class="review-author">ARJUN V.</div>
+            <p class="review-quote">"SPOTLESS HYGIENE, NEW EQUIPMENT, AND ATTENTIVE COACHING IN BOTH MOBILITY AND STRENGTH TRAINING."</p>
+            <div class="review-photo"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Arjun" /></div>
+          </div>
+          <div class="review-card">
+            <div class="review-author">PRIYA S.</div>
+            <p class="review-quote">"PERSONAL ATTENTION FROM DAY ONE. MY WORKOUT AND DIET PLAN ARE UPDATED RIGHT IN MY MEMBER LOGIN."</p>
+            <div class="review-photo"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Priya" /></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER WITH RETRO PHONE ARTWORK (Frames 00:09 - 00:10 & 00:41 - 00:42) -->
+  <!-- =========================================================================
+       PAGE 4: MEMBER LOGIN & PERSONAL PROGRAM / DIET PORTAL (#page-member)
+  ========================================================================= -->
+  <section id="page-member" class="page-view">
+    <div class="portal-shell">
+      <!-- Member Login Screen -->
+      <div id="memberLoginView" class="login-card-center">
+        <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">MEMBER PORTAL</span>
+        <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">ATHLETE SIGN IN</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          Access your personalized workout split, daily Indian macro diet chart, and membership renewal pass.
+        </p>
+
+        <form onsubmit="handleMemberLogin(event)">
+          <div class="form-group">
+            <label>Select Member Account</label>
+            <select id="memberLoginSelect">
+              <option value="BE-101">Lakshmi K.P. (BE-101 — Hypertrophy &amp; Weight Gain)</option>
+              <option value="BE-102">Arjun V. (BE-102 — Strength &amp; Mobility)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Passcode</label>
+            <input type="password" id="memberPassInput" value="fitclub2026" required />
+          </div>
+          <button type="submit" class="btn-primary-yellow" style="width:100%;">ENTER MY TRAINING PORTAL ↗</button>
+        </form>
+      </div>
+
+      <!-- Logged-In Member Dashboard -->
+      <div id="memberDashboardView" style="display:none;">
+        <div class="portal-header-bar">
+          <div>
+            <small style="font-weight:700;text-transform:uppercase;">ACTIVE MEMBER PASS • <span id="mDashBranch">NGGO COLONY</span></small>
+            <h2 class="display-font" style="font-size:2.1rem;" id="mDashName">LAKSHMI K.P.</h2>
+            <p style="font-weight:600;font-size:0.92rem;" id="mDashGoal">Goal: Lean Weight Gain (+3 kg Achieved) • Next Fee Due: 05 Jan 2027</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-outline-yellow" style="border-color:#0b0b0b;color:#0b0b0b;" onclick="navigateTo('owner')">SWITCH TO OWNER VIEW</button>
+            <button class="btn-outline-yellow" style="background:#0b0b0b;color:var(--yellow);" onclick="logoutMember()">LOGOUT</button>
+          </div>
+        </div>
+
+        <div class="macro-bar-grid" id="mDashMacros"></div>
+
+        <div class="dashboard-grid-2">
+          <!-- Assigned Workout Program Plan -->
+          <div class="dash-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="margin-bottom:0;">MY WORKOUT PROGRAM</h3>
+              <span id="workoutProgressBadge" style="background:var(--yellow);color:#0b0b0b;font-weight:700;font-size:0.75rem;padding:4px 10px;border-radius:999px;">0% DONE</span>
+            </div>
+            <p id="mDashCoachNote" style="color:var(--text-muted);font-size:0.86rem;margin-bottom:16px;"></p>
+            <div id="mDashExercisesList"></div>
+          </div>
+
+          <!-- Assigned Personalized Diet Plan -->
+          <div class="dash-panel">
+            <h3>MY PERSONALIZED DIET PLAN</h3>
+            <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:16px;">
+              Tailored by your Body Engineers coach for South Indian home-cooked meals &amp; gym recovery:
+            </p>
+            <div id="mDashDietList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 5: OWNER / COACH LOGIN & ADMIN STUDIO (#page-owner)
+  ========================================================================= -->
+  <section id="page-owner" class="page-view">
+    <div class="portal-shell">
+      <!-- Owner Login Screen -->
+      <div id="ownerLoginView" class="login-card-center">
+        <span style="background:var(--yellow);color:var(--bg-dark);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">OWNER &amp; HEAD COACH STUDIO</span>
+        <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">OWNER LOGIN</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          Manage NGGO Colony &amp; Saravanampatti members, assign custom workout &amp; diet plans, and track trial leads.
+        </p>
+
+        <form onsubmit="handleOwnerLogin(event)">
+          <div class="form-group">
+            <label>Owner / Admin ID</label>
+            <input type="text" id="ownerIdInput" value="owner@bodyengineers.in" required />
+          </div>
+          <div class="form-group">
+            <label>Owner PIN / Password</label>
+            <input type="password" id="ownerPassInput" value="admin2026" required />
+          </div>
+          <button type="submit" class="btn-primary-yellow" style="width:100%;">ACCESS OWNER COMMAND CENTER ↗</button>
+        </form>
+      </div>
+
+      <!-- Logged-In Owner Dashboard -->
+      <div id="ownerDashboardView" style="display:none;">
+        <div class="portal-header-bar">
+          <div>
+            <small style="font-weight:700;">BODY ENGINEERS FITCLUB • ADMIN CONTROL</small>
+            <h2 class="display-font" style="font-size:2.1rem;">OWNER COMMAND CENTER</h2>
+            <p style="font-weight:600;font-size:0.92rem;">Edit member workout &amp; diet plans live • Changes sync immediately to Member Portal</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-outline-yellow" style="border-color:#0b0b0b;color:#0b0b0b;" onclick="navigateTo('member')">PREVIEW MEMBER PORTAL</button>
+            <button class="btn-outline-yellow" style="background:#0b0b0b;color:var(--yellow);" onclick="logoutOwner()">LOGOUT</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <!-- Left: Program & Diet Editor for Selected Member -->
+          <div class="dash-panel">
+            <h3>ASSIGN WORKOUT &amp; DIET PLAN</h3>
+            <div class="form-group">
+              <label>Select Member to Edit</label>
+              <select id="ownerEditMemberSelect" onchange="loadMemberIntoOwnerEditor()"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Member Goal &amp; Progress Tag</label>
+              <input type="text" id="editGoalInput" />
+            </div>
+
+            <div class="form-group">
+              <label>Coach Focus Note</label>
+              <input type="text" id="editCoachNoteInput" />
+            </div>
+
+            <div class="form-group">
+              <label>Assigned Workout Exercises (One per line: Exercise — Sets x Reps)</label>
+              <textarea id="editExercisesTextarea" rows="5"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Daily Calorie &amp; Protein Target</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <input type="text" id="editCaloriesInput" placeholder="e.g. 2,350 kcal" />
+                <input type="text" id="editProteinInput" placeholder="e.g. 135g Protein" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Assigned Diet Meals (One per line: Meal Time | Food Items)</label>
+              <textarea id="editDietTextarea" rows="5"></textarea>
+            </div>
+
+            <button class="btn-primary-yellow" style="width:100%;" onclick="saveOwnerPlanChanges()">SAVE &amp; PUBLISH TO MEMBER PORTAL ✓</button>
+            <p id="ownerSaveToast" style="color:#4ade80;font-weight:700;font-size:0.86rem;margin-top:10px;display:none;">
+              ✓ Program &amp; Diet Plan updated! Switch to Member Login to see it live.
+            </p>
+          </div>
+
+          <!-- Right: Add New Member + Live Trial Leads -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div class="dash-panel">
+              <h3>ADD NEW MEMBER</h3>
+              <form onsubmit="ownerAddNewMember(event)">
+                <div class="form-group">
+                  <label>Member Full Name</label>
+                  <input type="text" id="newMemName" placeholder="e.g., Vignesh R." required />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label>Branch</label>
+                    <select id="newMemBranch">
+                      <option value="NGGO Colony">NGGO Colony</option>
+                      <option value="Saravanampatti">Saravanampatti</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Goal</label>
+                    <input type="text" id="newMemGoal" placeholder="Fat Loss / Strength" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary-yellow" style="width:100%;">+ CREATE MEMBER &amp; AUTO-GENERATE PLAN</button>
+              </form>
+            </div>
+
+            <div class="dash-panel">
+              <h3>RECENT WEBSITE TRIAL BOOKINGS</h3>
+              <div id="ownerTrialLeadsList" style="font-size:0.88rem;color:var(--text-muted);">
+                No new trial bookings in this session yet. Submit the "Book Your Trial Class" form to see leads appear here in real time!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHARED FOOTER WITH RETRO PHONE ARTWORK ================= -->
   <footer class="footer-section">
     <div class="footer-top-grid">
       <div>
-        <h2 class="footer-mega-cta">
-          IF YOU HAVE ANY OTHER QUESTIONS, WE'RE RIGHT BEHIND THIS PHONE NUMBER.
-        </h2>
-        <a href="https://wa.me/917418766621?text=Hi%20Body%20Engineers%20Fitclub%2C%20I%20have%20a%20question%20about%20membership!" target="_blank" rel="noopener" class="text-us-btn">
+        <h2 class="footer-mega-cta">IF YOU HAVE ANY OTHER QUESTIONS, WE'RE RIGHT BEHIND THIS PHONE NUMBER.</h2>
+        <a href="https://wa.me/917418766621?text=Hi%20Body%20Engineers%20Fitclub%2C%20I%20have%20a%20question!" target="_blank" rel="noopener" class="btn-primary-yellow" style="text-decoration:none;padding:16px 28px;font-size:1rem;">
           <span>TEXT US • +91 74187 66621</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         </a>
       </div>
 
-      <!-- Custom High-Contrast Retro Coiled Handset SVG (Matches Video Frame 00:09) -->
-      <div class="retro-phone-art" aria-hidden="true">
-        <svg width="210" height="270" viewBox="0 0 210 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Coiled cord -->
+      <div style="display:flex;justify-content:flex-end;">
+        <svg width="200" height="255" viewBox="0 0 210 270" fill="none" aria-hidden="true">
           <path d="M128 210 C155 215, 165 230, 138 238 C115 245, 165 255, 132 264" stroke="#f5f5f0" stroke-width="5" stroke-linecap="round"/>
-          <!-- Handset body -->
           <path d="M118 22 C138 20, 152 34, 150 54 L144 74 C142 82, 132 86, 124 84 L118 82 L114 166 L122 165 C130 164, 139 170, 141 178 L145 198 C147 216, 132 228, 114 226 L96 224 C82 222, 74 208, 76 192 L84 56 C86 38, 98 24, 118 22 Z" fill="#f5f5f0"/>
           <path d="M116 32 C130 30, 140 40, 138 54 L134 70 L108 68 L104 176 L130 176 L134 196 C136 208, 126 216, 112 215 L98 213 C90 212, 85 202, 86 190 L94 56 C95 42, 104 33, 116 32 Z" fill="#0b0b0b"/>
           <circle cx="122" cy="52" r="4" fill="#f7c200"/>
@@ -2066,398 +2261,822 @@
     </div>
 
     <div class="footer-bottom-bar">
-      <div class="footer-links-col">
-        <h5>WORKOUTS</h5>
-        <div class="footer-links-row">
-          <a href="#workouts" onclick="activateWorkout(0)">STRENGTH</a>
-          <a href="#workouts" onclick="activateWorkout(1)">MOBILITY</a>
-          <a href="#workouts" onclick="activateWorkout(2)">METCON</a>
-          <a href="#workouts" onclick="activateWorkout(3)">PERSONAL TRAINING</a>
+      <div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="nav-link" onclick="navigateTo('home')">HOME</button>
+          <button class="nav-link" onclick="navigateTo('workouts')">WORKOUTS</button>
+          <button class="nav-link" onclick="openClubPage('nggo')">NGGO COLONY</button>
+          <button class="nav-link" onclick="openClubPage('saravanampatti')">SARAVANAMPATTI</button>
+          <button class="nav-link" onclick="navigateTo('member')">MEMBER LOGIN</button>
+          <button class="nav-link" onclick="navigateTo('owner')">OWNER LOGIN</button>
         </div>
-        <h5 style="margin-top:16px;">CLUBS</h5>
-        <div class="footer-links-row">
-          <a href="#clubs" onclick="selectBranch('nggo')">NGGO COLONY</a>
-          <a href="#clubs" onclick="selectBranch('saravanampatti')">SARAVANAMPATTI</a>
-        </div>
-      </div>
-
-      <div class="forge-credit">
-        © 2026 BODY ENGINEERS FITCLUB COIMBATORE • Engineered by <strong>Forge</strong>
+        <p style="color:var(--text-muted);font-size:0.82rem;">© 2026 BODY ENGINEERS FITCLUB COIMBATORE • Engineered by <strong style="color:var(--yellow);">Forge</strong></p>
       </div>
     </div>
   </footer>
 
-  <!-- TRIAL CLASS BOOKING MODAL -->
+  <!-- ================= TRIAL BOOKING MODAL ================= -->
   <div class="modal-backdrop" id="trialModal" onclick="if(event.target===this) closeTrialModal()">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeTrialModal()" aria-label="Close modal">×</button>
-      <h3>BOOK YOUR FREE TRIAL</h3>
-      <p>Experience Body Engineers Fitclub's hygiene, equipment, and hands-on floor coaching before you commit.</p>
-
-      <form id="trialForm" onsubmit="submitTrialBooking(event)">
+      <button class="modal-close" onclick="closeTrialModal()">×</button>
+      <h3 class="display-font" style="color:var(--yellow);font-size:1.65rem;margin-bottom:6px;">BOOK YOUR FREE TRIAL</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">Reserve a coached floor session at NGGO Colony or Saravanampatti.</p>
+      <form onsubmit="submitTrialBooking(event)">
         <div class="form-group">
-          <label for="memberName">Your Full Name</label>
-          <input type="text" id="memberName" placeholder="e.g., Karthik S." required />
+          <label>Full Name</label>
+          <input type="text" id="tName" placeholder="Your Name" required />
         </div>
-
         <div class="form-group">
-          <label for="memberPhone">Phone / WhatsApp Number</label>
-          <input type="tel" id="memberPhone" placeholder="+91 98765 43210" required />
+          <label>WhatsApp / Phone Number</label>
+          <input type="tel" id="tPhone" placeholder="+91 98765 43210" required />
         </div>
-
         <div class="form-group">
-          <label for="memberBranch">Preferred Club Location</label>
-          <select id="memberBranch">
-            <option value="NGGO Colony (Mettupalayam Main Rd)">NGGO Colony (Flagship — Mettupalayam Main Rd)</option>
-            <option value="Saravanampatti (Thudiyalur Rd)">Saravanampatti (Thudiyalur – Saravanampatti Rd)</option>
+          <label>Club Branch</label>
+          <select id="tBranch">
+            <option value="NGGO Colony">NGGO Colony (Mettupalayam Main Rd)</option>
+            <option value="Saravanampatti">Saravanampatti (Thudiyalur Rd)</option>
           </select>
         </div>
-
         <div class="form-group">
-          <label for="memberGoal">Primary Fitness Goal / Plan</label>
-          <select id="memberGoal">
-            <option value="Free Trial — Strength & Hypertrophy">Free Trial — Strength &amp; Hypertrophy</option>
-            <option value="Free Trial — Mobility & Pain-Free Training">Free Trial — Mobility &amp; Functional</option>
-            <option value="Free Trial — Fat Loss & Conditioning">Free Trial — Fat Loss &amp; Conditioning</option>
-            <option value="1-on-1 Personal Training Enquiry">1-on-1 Personal Training Enquiry</option>
+          <label>Goal &amp; Shift</label>
+          <select id="tGoal">
+            <option value="Hybrid / Fat Loss — Morning Shift">Hybrid / Fat Loss — Morning (5:30 AM–12 PM)</option>
+            <option value="Strength & Hypertrophy — Evening Shift">Strength &amp; Hypertrophy — Evening (4:30 PM–9:30 PM)</option>
+            <option value="Mobility & Personal Training">Mobility &amp; 1-on-1 Personal Training</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label for="memberShift">Preferred Shift (Mon – Sat)</label>
-          <select id="memberShift">
-            <option value="Morning Shift (5:30 AM – 12:00 PM)">Morning Shift (5:30 AM – 12:00 PM)</option>
-            <option value="Evening Shift (4:30 PM – 9:30 PM)">Evening Shift (4:30 PM – 9:30 PM)</option>
-          </select>
-        </div>
-
-        <button type="submit" class="submit-trial-btn">CONFIRM TRIAL &amp; OPEN WHATSAPP PASS ↗</button>
+        <button type="submit" class="btn-primary-yellow" style="width:100%;">CONFIRM TRIAL &amp; SEND WHATSAPP PASS ↗</button>
       </form>
     </div>
   </div>
 
-  <!-- FLOATING AI GYM CONCIERGE ("BE COACH AI") -->
-  <button class="ai-fab" onclick="toggleAiDrawer()">
-    <span>●</span> BE COACH AI
-  </button>
-
+  <!-- ================= FLOATING AI COACH DRAWER ================= -->
+  <button class="ai-fab" onclick="document.getElementById('aiDrawer').classList.toggle('open')">● BE COACH AI</button>
   <div class="ai-drawer" id="aiDrawer">
     <div class="ai-drawer-header">
-      <strong>BODY ENGINEERS AI DESK</strong>
-      <button onclick="toggleAiDrawer()" style="background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;">×</button>
+      <strong class="display-font" style="font-size:0.85rem;">BODY ENGINEERS AI DESK</strong>
+      <button onclick="document.getElementById('aiDrawer').classList.remove('open')" style="background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;">×</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">
-        Vanakkam! I'm the 24/7 AI Assistant for <strong>Body Engineers Fitclub</strong> (NGGO Colony &amp; Saravanampatti). Ask me about timings, personal training, mobility sessions, or book your free trial!
-      </div>
-    </div>
-    <div class="ai-quick-chips">
-      <button class="ai-chip" onclick="askAi('What are NGGO Colony timings?')">Timings?</button>
-      <button class="ai-chip" onclick="askAi('What are your membership fees?')">Fees &amp; Plans?</button>
-      <button class="ai-chip" onclick="askAi('Is the gym open on Sunday?')">Open Sunday?</button>
-      <button class="ai-chip" onclick="askAi('How do I book a free trial?')">Free Trial</button>
+      <div class="ai-msg bot">Vanakkam! Ask about NGGO Colony or Saravanampatti timings, fees, personal training, or log into the Member/Owner portal!</div>
     </div>
     <div class="ai-input-row">
-      <input type="text" id="aiInput" placeholder="Ask about timings, PT, fees..." onkeydown="if(event.key==='Enter') sendAiInput()" />
-      <button onclick="sendAiInput()">SEND</button>
+      <input type="text" id="aiInput" placeholder="Ask about timings, fees, diet..." onkeydown="if(event.key==='Enter') sendAiChat()" />
+      <button onclick="sendAiChat()">SEND</button>
     </div>
   </div>
 
   <script>
-    // 1. Kinetic Slot-Machine Word Roller (Hero Section)
-    let wordIdx = 0;
-    const kineticTrack = document.getElementById('kineticTrack');
-    setInterval(() => {
-      wordIdx = (wordIdx + 1) % 4;
-      kineticTrack.style.transform = `translateY(-${wordIdx * 1.02}em)`;
-    }, 2200);
+    /* =========================================================================
+       1. MULTI-PAGE ROUTER
+    ========================================================================= */
+    function navigateTo(pageKey) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-nav'));
 
-    // 2. Clubs Dropdown Toggle
-    const clubsMenuBtn = document.getElementById('clubsMenuBtn');
-    const clubsDropdown = document.getElementById('clubsDropdown');
-    clubsMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = clubsDropdown.classList.toggle('open');
-      clubsMenuBtn.setAttribute('aria-expanded', isOpen);
-    });
-    document.addEventListener('click', () => clubsDropdown.classList.remove('open'));
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) target.classList.add('active-page');
 
-    // 3. Interactive Workouts Accordion + Video Switcher
-    const workoutsData = [
-      {
-        label: 'STRENGTH & HYPERTROPHY',
-        meta: '60 MIN • ALL LEVELS',
-        video: 'https://assets.mixkit.co/videos/52080/52080-720.mp4',
-        poster: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        label: 'MOBILITY & FUNCTIONAL',
-        meta: '45 MIN • JOINT HEALTH',
-        video: 'https://assets.mixkit.co/videos/4506/4506-720.mp4',
-        poster: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        label: 'FAT LOSS & METCON',
-        meta: '50 MIN • HIGH INTENSITY',
-        video: 'https://assets.mixkit.co/videos/4627/4627-720.mp4',
-        poster: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        label: '1-ON-1 PERSONAL TRAINING',
-        meta: 'TAILORED • 100% SUPERVISED',
-        video: 'https://assets.mixkit.co/active_storage/video_items/100548/1725385743/100548-video-720.mp4',
-        poster: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80'
+      if (pageKey === 'home') {
+        document.getElementById('navHome').classList.add('active-nav');
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
       }
+      if (pageKey === 'workouts') document.getElementById('navWorkouts').classList.add('active-nav');
+
+      document.getElementById('clubsDropdown').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       2. THREE.JS 3D WEBGL ENGINE #1: HERO 3D OLYMPIC DUMBBELL & CALIBRATED PLATES
+    ========================================================================= */
+    (function initHero3D() {
+      const canvas = document.getElementById('hero3dCanvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.4, 7.5);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0xf7c200, 2.2);
+      keyLight.position.set(5, 6, 6);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      rimLight.position.set(-6, -3, 4);
+      scene.add(rimLight);
+
+      const dumbbellGroup = new THREE.Group();
+      scene.add(dumbbellGroup);
+
+      const chromeMat = new THREE.MeshStandardMaterial({
+        color: 0xd8d8d0,
+        metalness: 0.88,
+        roughness: 0.22
+      });
+      const rubberMat = new THREE.MeshStandardMaterial({
+        color: 0x151515,
+        metalness: 0.35,
+        roughness: 0.45
+      });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf7c200,
+        metalness: 0.78,
+        roughness: 0.25
+      });
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.6, 32), chromeMat);
+      shaft.rotation.z = Math.PI / 2;
+      dumbbellGroup.add(shaft);
+
+      const leftPlates = [];
+      const rightPlates = [];
+      const plateSpecs = [
+        { x: 1.05, r: 1.25, w: 0.24, mat: rubberMat },
+        { x: 1.32, r: 1.25, w: 0.06, mat: goldMat },
+        { x: 1.52, r: 1.02, w: 0.22, mat: rubberMat },
+        { x: 1.78, r: 0.78, w: 0.18, mat: goldMat },
+        { x: 1.98, r: 0.32, w: 0.18, mat: chromeMat }
+      ];
+
+      plateSpecs.forEach((spec, idx) => {
+        const geo = new THREE.CylinderGeometry(spec.r, spec.r, spec.w, 40);
+        const rMesh = new THREE.Mesh(geo, spec.mat);
+        rMesh.rotation.z = Math.PI / 2;
+        rMesh.position.x = spec.x;
+        rMesh.userData = { baseX: spec.x, explodeOffset: idx * 0.28 };
+        dumbbellGroup.add(rMesh);
+        rightPlates.push(rMesh);
+
+        const lMesh = new THREE.Mesh(geo, spec.mat);
+        lMesh.rotation.z = Math.PI / 2;
+        lMesh.position.x = -spec.x;
+        lMesh.userData = { baseX: -spec.x, explodeOffset: -idx * 0.28 };
+        dumbbellGroup.add(lMesh);
+        leftPlates.push(lMesh);
+      });
+
+      const orbitRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.75, 0.018, 12, 80),
+        new THREE.MeshBasicMaterial({ color: 0xf7c200, transparent: true, opacity: 0.35 })
+      );
+      orbitRing.rotation.x = Math.PI / 3;
+      dumbbellGroup.add(orbitRing);
+
+      dumbbellGroup.rotation.set(0.35, -0.45, 0.22);
+
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let targetRotY = -0.45, targetRotX = 0.35;
+      let explodeFactor = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        targetRotY += (e.clientX - prevX) * 0.008;
+        targetRotX += (e.clientY - prevY) * 0.008;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.setHero3dMode = function(mode) {
+        document.querySelectorAll('.chip-3d').forEach(c => c.classList.remove('active'));
+        if (mode === 'standard') {
+          document.getElementById('btn3dStandard').classList.add('active');
+          explodeFactor = 0;
+          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = false);
+        } else if (mode === 'explode') {
+          document.getElementById('btn3dExplode').classList.add('active');
+          explodeFactor = 1;
+          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = false);
+        } else if (mode === 'wireframe') {
+          document.getElementById('btn3dWire').classList.add('active');
+          explodeFactor = 0.45;
+          [rubberMat, goldMat, chromeMat].forEach(m => m.wireframe = true);
+        }
+      };
+
+      window.addEventListener('resize', () => {
+        if (!canvas.clientWidth) return;
+        camera.aspect = canvas.clientWidth / canvas.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      });
+
+      function animateHero() {
+        requestAnimationFrame(animateHero);
+        if (!isDragging) targetRotY += 0.0045;
+        dumbbellGroup.rotation.y += (targetRotY - dumbbellGroup.rotation.y) * 0.08;
+        dumbbellGroup.rotation.x += (targetRotX - dumbbellGroup.rotation.x) * 0.08;
+        orbitRing.rotation.z += 0.006;
+
+        rightPlates.forEach(p => {
+          const targetX = p.userData.baseX + p.userData.explodeOffset * explodeFactor;
+          p.position.x += (targetX - p.position.x) * 0.1;
+        });
+        leftPlates.forEach(p => {
+          const targetX = p.userData.baseX + p.userData.explodeOffset * explodeFactor;
+          p.position.x += (targetX - p.position.x) * 0.1;
+        });
+
+        renderer.render(scene, camera);
+      }
+      animateHero();
+    })();
+
+    /* =========================================================================
+       3. THREE.JS 3D WEBGL ENGINE #2: BIOMECHANICS ANATOMY RIG
+    ========================================================================= */
+    (function initBiomech3D() {
+      const canvas = document.getElementById('biomech3dCanvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.6, 6.2);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const spot = new THREE.PointLight(0xf7c200, 2.4, 20);
+      spot.position.set(3, 4, 4);
+      scene.add(spot);
+
+      const rig = new THREE.Group();
+      scene.add(rig);
+
+      const baseMat = new THREE.MeshStandardMaterial({ color: 0x262624, metalness: 0.5, roughness: 0.4, wireframe: false });
+      const activeMat = new THREE.MeshStandardMaterial({ color: 0xf7c200, emissive: 0x7a5e00, metalness: 0.6, roughness: 0.25 });
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), baseMat);
+      head.position.y = 1.85;
+      rig.add(head);
+
+      const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.46, 0.85, 24), activeMat);
+      chest.position.y = 1.05;
+      rig.add(chest);
+
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.8, 0.35), baseMat);
+      back.position.set(0, 1.05, -0.18);
+      rig.add(back);
+
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.42, 0.68, 24), baseMat);
+      core.position.y = 0.26;
+      rig.add(core);
+
+      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.28, 1.45, 24), baseMat);
+      legs.position.y = -0.82;
+      rig.add(legs);
+
+      const pedestal = new THREE.Mesh(
+        new THREE.RingGeometry(1.1, 1.35, 48),
+        new THREE.MeshBasicMaterial({ color: 0xf7c200, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+      );
+      pedestal.rotation.x = Math.PI / 2;
+      pedestal.position.y = -1.58;
+      rig.add(pedestal);
+
+      const zoneInfo = {
+        upper: {
+          mesh: chest,
+          rotY: 0.3,
+          title: 'UPPER PUSH & HYPERTROPHY PROTOCOL',
+          desc: 'Scapular retraction setup + controlled 3-second eccentric pressing on calibrated plates to maximize chest recruitment while protecting shoulder joints.'
+        },
+        back: {
+          mesh: back,
+          rotY: Math.PI - 0.35,
+          title: 'POSTERIOR CHAIN & LATS ARCHITECTURE',
+          desc: 'Chest-supported rows, lat pulldowns, and rear-delt face pulls engineered to reverse desk posture and build upper-back thickness.'
+        },
+        core: {
+          mesh: core,
+          rotY: 0.65,
+          title: 'THORACIC MOBILITY & CORE STABILITY',
+          desc: '90/90 hip openers, anti-rotation Pallof presses, and kettlebell carries praised by NGGO Colony members for pain-free lifting.'
+        },
+        legs: {
+          mesh: legs,
+          rotY: -0.45,
+          title: 'LOWER BODY SQUAT & HINGE BIOMECHANICS',
+          desc: 'Ankle mobility prep followed by progressive barbell squats, Romanian deadlifts, and sled conditioning for total lower-body power.'
+        }
+      };
+
+      let targetY = 0.3;
+      let dragging = false, px = 0;
+      canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; });
+      window.addEventListener('pointerup', () => dragging = false);
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        targetY += (e.clientX - px) * 0.01;
+        px = e.clientX;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!canvas.clientWidth) return;
+        camera.aspect = canvas.clientWidth / canvas.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      });
+
+      window.selectMuscleZone = function(zoneKey) {
+        ['upper', 'back', 'core', 'legs'].forEach(k => {
+          document.getElementById(`mBtn${k.charAt(0).toUpperCase() + k.slice(1)}`).classList.toggle('active', k === zoneKey);
+          zoneInfo[k].mesh.material = (k === zoneKey) ? activeMat : baseMat;
+        });
+        targetY = zoneInfo[zoneKey].rotY;
+        document.getElementById('biomechReadout').innerHTML = `
+          <h4>${zoneInfo[zoneKey].title}</h4>
+          <p style="color:var(--text-light);font-size:0.94rem;margin-bottom:14px;">${zoneInfo[zoneKey].desc}</p>
+          <button class="btn-primary-yellow" onclick="navigateTo('workouts')">VIEW THIS WEEK'S WOD ↗</button>
+        `;
+      };
+
+      function animateBio() {
+        requestAnimationFrame(animateBio);
+        if (!dragging) targetY += 0.004;
+        rig.rotation.y += (targetY - rig.rotation.y) * 0.08;
+        renderer.render(scene, camera);
+      }
+      animateBio();
+    })();
+
+    /* =========================================================================
+       4. HERO KINETIC ROLLER, WORKOUTS ACCORDION, 3D TILT CARDS & DROPDOWN
+    ========================================================================= */
+    let rollerIdx = 0;
+    setInterval(() => {
+      rollerIdx = (rollerIdx + 1) % 4;
+      document.getElementById('kineticTrack').style.transform = `translateY(-${rollerIdx * 1.02}em)`;
+    }, 2100);
+
+    document.getElementById('clubsMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('clubsDropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', () => document.getElementById('clubsDropdown').classList.remove('open'));
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
+      });
+    });
+
+    const workoutVideos = [
+      { label: 'HYBRID [50/50]', meta: '60 MIN • ALL LEVELS', src: 'https://assets.mixkit.co/videos/52080/52080-720.mp4' },
+      { label: 'STRENGTH & HYPERTROPHY', meta: '60 MIN • PROGRESSIVE', src: 'https://assets.mixkit.co/videos/4855/4855-720.mp4' },
+      { label: 'MOBILITY & FUNCTIONAL', meta: '45 MIN • JOINT HEALTH', src: 'https://assets.mixkit.co/videos/4506/4506-720.mp4' },
+      { label: '1-ON-1 PERSONAL TRAINING', meta: 'CUSTOM PROGRAM & DIET', src: 'https://assets.mixkit.co/videos/4627/4627-720.mp4' }
     ];
 
     function activateWorkout(idx) {
-      document.querySelectorAll('.workout-item').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-      const data = workoutsData[idx];
-      const videoEl = document.getElementById('workoutPreviewVideo');
-      const srcEl = document.getElementById('workoutPreviewSrc');
-      document.getElementById('workoutPreviewLabel').textContent = data.label;
-      document.getElementById('workoutPreviewMeta').textContent = data.meta;
-      videoEl.poster = data.poster;
-      srcEl.src = data.video;
-      videoEl.load();
-      videoEl.play().catch(() => {});
+      document.querySelectorAll('.workout-item').forEach((item, i) => item.classList.toggle('active', i === idx));
+      const v = document.getElementById('workoutPreviewVideo');
+      document.getElementById('workoutPreviewSrc').src = workoutVideos[idx].src;
+      document.getElementById('workoutPreviewLabel').textContent = workoutVideos[idx].label;
+      document.getElementById('workoutPreviewMeta').textContent = workoutVideos[idx].meta;
+      v.load();
+      v.play().catch(() => {});
     }
 
-    // 4. Workouts of the Week Interactive Day & Track Switcher
-    const days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-    let dayIndex = 0;
-    let wodTrack = 'strength';
+    function previewMapBranch(key) {
+      const isNggo = key === 'nggo';
+      document.getElementById('mapBranchTitle').textContent = isNggo ? 'NGGO COLONY' : 'SARAVANAMPATTI';
+      document.getElementById('mapBranchAddr').textContent = isNggo
+        ? 'Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Vadamadurai / Kurudampalayam, Coimbatore – 641017'
+        : '396, Merkku Thottam, Thudiyalur – Saravanampatti Rd, Vasantham Nagar, Saravanampatti, Coimbatore – 641035';
+      document.getElementById('mapOpenClubBtn').onclick = () => openClubPage(key);
+      document.getElementById('mapDirectionsHref').href = isNggo
+        ? 'https://www.google.com/maps/search/?api=1&query=BODY+ENGINEERS+FITCLUB+NGGO+colony+Coimbatore'
+        : 'https://www.google.com/maps/search/?api=1&query=Body+Engineers+Fitclub+Saravanampatti+Coimbatore';
+    }
 
-    const wodSchedule = {
+    /* =========================================================================
+       5. WORKOUTS OF THE WEEK PAGE LOGIC
+    ========================================================================= */
+    const daysList = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    let currentDayIdx = 0;
+    let currentTrack = 'hybrid';
+
+    const weeklyWods = {
       MONDAY: {
-        strength: {
-          title: 'UPPER BODY PUSH + CORE',
-          p1: '4 Sets × 8–10 Reps Incline Dumbbell Press • 3 Sets × 10 Overhead Cable Press • 90s Controlled Rest',
-          p2: 'Thoracic Spine Openers (5 Mins) • AMRAP 10: 12 Kettlebell Swings + 10 Push-Ups + 20s Battle Ropes'
-        },
-        mobility: {
-          title: 'SHOULDER & T-SPINE MOBILITY + METCON',
-          p1: '15 Min Banded Scapular Activation • Wall Slides • Deep Squat Holds & Hip Capsule Openers',
-          p2: 'EMOM 16: Min 1 — 15 Cal Row/Sprint | Min 2 — 12 Goblet Reverse Lunges | Min 3 — 30s Hollow Hold'
-        }
+        hybrid: { title: 'HYBRID [50/50]', p1: 'In 12 min T-2 Volume Accumulation:<br>• 8–10 Dual KB Gorilla Row<br>• 12 Goblet Reverse Lunges', p2: 'AMRAP 12:<br>• 20/16 Cals Ski or Row<br>• 20 Medball Squats<br>• 20 Burpees' },
+        strength: { title: 'UPPER BODY PUSH + CORE', p1: '• 4 × 8 Incline Dumbbell Press<br>• 3 × 10 Overhead Cable Press<br>• 3 × 15 Lateral Raises', p2: '• 5 Min Thoracic Spine Mobility<br>• 3 × 40s Weighted Plank + Hanging Knee Raises' },
+        mobility: { title: 'SHOULDER & T-SPINE FLOW', p1: '• Banded Scapular Dislocates<br>• Wall Slides & Thoracic Rotations<br>• Deep Squat Pry Holds', p2: '• 15 Min Controlled Kettlebell Flow & Breathwork' }
       },
       TUESDAY: {
-        strength: {
-          title: 'LOWER BODY SQUAT & POSTERIOR CHAIN',
-          p1: '4 Sets × 6–8 Reps Barbell Back Squat • 3 Sets × 10 Romanian Deadlifts • Seated Leg Curls',
-          p2: 'Ankle Dorsiflexion Mobility (5 Mins) • Weighted Walking Lunges 3 × 20 Steps'
-        },
-        mobility: {
-          title: 'HIP MOBILITY & ATHLETIC CONDITIONING',
-          p1: '90/90 Hip Switches • Cossack Squats • Single-Leg Kettlebell Balance & Stability Work',
-          p2: '4 Rounds For Time: 20 Kettlebell Deadlifts + 15 Box Step-Overs + 25m Sled / Farmer Carry'
-        }
+        hybrid: { title: 'ENGINE & LOWER POWER', p1: '• 4 × 6 Barbell Back Squat<br>• 3 × 10 Romanian Deadlifts', p2: 'EMOM 16:<br>• Min 1: 15 Cal Row<br>• Min 2: 14 KB Swings<br>• Min 3: 12 Box Step-Overs' },
+        strength: { title: 'LOWER BODY SQUAT DAY', p1: '• 4 × 6 Back Squat (3s Eccentric)<br>• 3 × 10 Leg Press<br>• 3 × 12 Seated Hamstring Curls', p2: '• Ankle Dorsiflexion Drills<br>• Walking Lunges 3 × 20 Steps' },
+        mobility: { title: 'HIP CAPSULE & ANKLE RESET', p1: '• 90/90 Hip Switches<br>• Cossack Squats 3 × 8/side', p2: '• Single-Leg Balance & Core Stabilization Circuit' }
       },
       WEDNESDAY: {
-        strength: {
-          title: 'BACK WIDTH, LATS & REAR DELTS',
-          p1: '4 Sets × 8–10 Lat Pulldowns • 3 Sets × 10 Chest-Supported Rows • Face Pulls 3 × 15',
-          p2: 'Dead Hangs & Lat Stretch (4 Mins) • Superset: Hammer Curls + Hanging Knee Raises'
-        },
-        mobility: {
-          title: 'CORE INTEGRITY & ENGINE BUILDER',
-          p1: 'McGill Big-3 Core Stability • Bird-Dogs • Pallof Press Anti-Rotation Holds',
-          p2: 'AMRAP 18: 200m Run / Treadmill Sprint + 12 Dumbbell Snatches + 15 Sit-Ups'
-        }
+        hybrid: { title: 'BACK & METABOLIC CONDITIONING', p1: '• 4 × 10 Lat Pulldowns<br>• 3 × 10 Chest-Supported Rows', p2: '4 Rounds For Time:<br>• 200m Sprint<br>• 15 Kettlebell Deadlifts<br>• 20s Battle Ropes' },
+        strength: { title: 'BACK WIDTH & REAR DELTS', p1: '• 4 × 8 Weighted Pull-Ups / Lat Pulldown<br>• 3 × 10 Seated Cable Row<br>• 4 × 15 Face Pulls', p2: '• Dead Hangs (2 × 45s)<br>• Hammer Curls 3 × 12' },
+        mobility: { title: 'SPINAL DECOMPRESSION & CORE', p1: '• McGill Big-3 Core Routine<br>• Cat-Cow & Thread-the-Needle', p2: '• Pallof Anti-Rotation Holds & Farmer Carries' }
       },
       THURSDAY: {
-        strength: {
-          title: 'FULL-BODY HYPERTROPHY & ARMS',
-          p1: '3 Sets × 10 Flat Barbell/Dumbbell Press • 3 Sets × 12 Cable Rows • Lateral Raises 4 × 15',
-          p2: 'Wrist & Elbow Mobility Flow • Tricep Rope Pushdowns + EZ-Bar Curls 3 × 12'
-        },
-        mobility: {
-          title: 'DYNAMIC FLOW & BATTLE ROPE INTERVALS',
-          p1: 'World’s Greatest Stretch • Inchworms • Thoracic Rotations & Hip Flexor Release',
-          p2: 'Tabata Finisher (8 Rounds): 20s Max Battle Ropes / 10s Rest + 20s Burpees / 10s Rest'
-        }
+        hybrid: { title: 'UPPER ATHLETIC HYBRID', p1: '• 3 × 10 Flat Dumbbell Press<br>• 3 × 12 Single-Arm KB Row', p2: 'AMRAP 14:<br>• 12 Dumbbell Snatches<br>• 12 Push-Ups<br>• 25m Sled Push' },
+        strength: { title: 'HYPERTROPHY ARMS & SHOULDERS', p1: '• 4 × 10 Seated DB Shoulder Press<br>• 3 × 12 Cable Flyes<br>• 4 × 15 Rear Delt Flyes', p2: '• EZ-Bar Curls + Rope Pushdowns 3 × 12' },
+        mobility: { title: 'FULL-BODY DYNAMIC FLOW', p1: '• World’s Greatest Stretch<br>• Inchworms & Hip Flexor Release', p2: '• Low-Impact Zone-2 Conditioning (20 Mins)' }
       },
       FRIDAY: {
-        strength: {
-          title: 'DEADLIFT & HEAVY PULL DAY',
-          p1: '4 Sets × 5–6 Conventional/Trap-Bar Deadlifts • 3 Sets × 10 Leg Press • Calf Raises 4 × 15',
-          p2: 'Hamstring & Lower-Back Decompression • Farmer’s Carries 3 × 30 Meters'
-        },
-        mobility: {
-          title: 'HYBRID ENDURANCE & FUNCTIONAL CIRCUIT',
-          p1: 'Full-Body Dynamic Warmup (10 Mins) • Kettlebell Clean & Press Technique Drills',
-          p2: '3 Rounds: 15 Wall Balls + 15 Kettlebell Swings + 12 Push-Ups + 40s Plank Hold'
-        }
+        hybrid: { title: 'DEADLIFT & TEAM GRIND', p1: '• 4 × 5 Trap-Bar / Conventional Deadlift<br>• 3 × 10 Bulgarian Split Squats', p2: '3 Rounds:<br>• 15 Wall Balls<br>• 15 KB Swings<br>• 30s Plank' },
+        strength: { title: 'HEAVY PULL & POSTERIOR CHAIN', p1: '• 4 × 5 Conventional Deadlifts<br>• 3 × 10 Barbell Hip Thrusts<br>• 4 × 15 Standing Calf Raises', p2: '• Hamstring PNF Stretching & Lower Back Release' },
+        mobility: { title: 'POSTURE & RECOVERY LAB', p1: '• Foam Rolling & Myofascial Release<br>• Thoracic Extension Over Bench', p2: '• Controlled Bodyweight Flow & Mobility Assessment' }
       },
       SATURDAY: {
-        strength: {
-          title: 'WEAK-POINT & UPPER/LOWER PUMP',
-          p1: 'Coach-Guided Form Check • Machine Chest Press • Cable Flyes • Rear Delt & Core Supersets',
-          p2: '10-Min Guided Full-Body Stretching & Foam Rolling Recovery'
-        },
-        mobility: {
-          title: 'SATURDAY TEAM SWEAT & MOBILITY',
-          p1: '20-Min Deep Joint Mobility & Posture Reset Session',
-          p2: 'Partner Conditioning Finisher: Alternating Battle Ropes, Kettlebells & Bodyweight Flow'
-        }
+        hybrid: { title: 'SATURDAY CLUB THROWDOWN', p1: '• Coach-Led Technique & Weak-Point Focus', p2: 'Partner AMRAP 20:<br>• Alternating Row Cals, KB Swings, Lunges & Battle Ropes' },
+        strength: { title: 'FULL-BODY PUMP & FORM CHECK', p1: '• 1-on-1 Coach Form Review<br>• Machine Chest Press + Cable Rows + Lateral Raises', p2: '• 10-Min Guided Full-Body Stretch' },
+        mobility: { title: 'DEEP MOBILITY & FLEXIBILITY', p1: '• 30-Min Full Joint Capsule Mobility Session', p2: '• Breathwork & Recovery Protocol for Sunday Rest' }
       }
     };
 
-    function renderWod() {
-      const dayName = days[dayIndex];
-      document.getElementById('currentDayLabel').textContent = dayName;
-      const entry = wodSchedule[dayName][wodTrack];
-      document.getElementById('wodTitle').textContent = entry.title;
-      document.getElementById('wodPart1').textContent = entry.p1;
-      document.getElementById('wodPart2').textContent = entry.p2;
+    function updateWodUI() {
+      const day = daysList[currentDayIdx];
+      document.getElementById('currentDayLabel').textContent = day;
+      const item = weeklyWods[day][currentTrack];
+      document.getElementById('wodTitle').textContent = item.title;
+      document.getElementById('wodPart1').innerHTML = item.p1;
+      document.getElementById('wodPart2').innerHTML = item.p2;
     }
 
-    function changeDay(delta) {
-      dayIndex = (dayIndex + delta + days.length) % days.length;
-      renderWod();
+    function changeDay(dir) {
+      currentDayIdx = (currentDayIdx + dir + daysList.length) % daysList.length;
+      updateWodUI();
     }
 
-    function setWodTrack(track) {
-      wodTrack = track;
-      document.getElementById('pillStrength').classList.toggle('active', track === 'strength');
-      document.getElementById('pillMobility').classList.toggle('active', track === 'mobility');
-      renderWod();
+    function setWodTrack(t) {
+      currentTrack = t;
+      ['hybrid', 'strength', 'mobility'].forEach(k => {
+        document.getElementById(`pill${k.charAt(0).toUpperCase() + k.slice(1)}`).classList.toggle('active', k === t);
+      });
+      updateWodUI();
     }
 
-    // 5. Branch Selector (NGGO Colony vs Saravanampatti)
-    const branches = {
-      nggo: {
-        badge: '5.0★ RATED • FLAGSHIP CLUB',
-        title: 'NGGO COLONY',
-        tagline: 'Where fitness belongs in North Coimbatore. Praised across 73+ Google reviews for spotless hygiene, new equipment, and hands-on mobility & strength coaching.',
-        address: 'Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Vadamadurai / Kurudampalayam, Coimbatore – 641017',
-        hours: 'Mon – Sat: 5:30 AM – 12:00 PM & 4:30 PM – 9:30 PM (Sunday Closed)',
-        maps: 'https://www.google.com/maps/search/?api=1&query=BODY+ENGINEERS+FITCLUB+NGGO+colony+Coimbatore'
+    /* =========================================================================
+       6. CLUB DETAIL PAGE & PRICING TOGGLE
+    ========================================================================= */
+    function openClubPage(branchKey) {
+      const isNggo = branchKey === 'nggo';
+      document.getElementById('clubPageHeroTitle').textContent = isNggo ? 'NGGO COLONY' : 'SARAVANAMPATTI';
+      document.getElementById('clubPageAddressBanner').innerHTML = isNggo
+        ? 'MAYURA COMPLEX, NGGO COLONY.<br>WHERE FITNESS BELONGS.'
+        : '396 MERKKU THOTTAM, SARAVANAMPATTI.<br>WHERE FITNESS BELONGS.';
+      navigateTo('club');
+      switchPricing('monthly');
+    }
+
+    function switchPricing(mode) {
+      document.getElementById('priceTabMonthly').classList.toggle('active', mode === 'monthly');
+      document.getElementById('priceTabPacks').classList.toggle('active', mode === 'packs');
+      const container = document.getElementById('pricingCardsContainer');
+
+      if (mode === 'monthly') {
+        container.innerHTML = `
+          <div class="plan-card">
+            <div class="plan-name">UNLIMITED MONTHLY</div>
+            <div class="plan-price">FULL FLOOR + CLASSES</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Access both NGGO Colony &amp; Saravanampatti. Zero lock-in.</p>
+            <button class="btn-outline-yellow" style="width:100%;justify-content:center;" onclick="openTrialModal()">REQUEST FEE &amp; TRIAL</button>
+          </div>
+          <div class="plan-card" style="border-color:var(--yellow);">
+            <div class="plan-name">STRENGTH + MOBILITY</div>
+            <div class="plan-price">COACHED MEMBERSHIP</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Includes Member Portal login, custom workout program &amp; diet plan.</p>
+            <button class="btn-primary-yellow" style="width:100%;" onclick="openTrialModal()">BOOK FREE TRIAL</button>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">1-ON-1 PERSONAL TRAINING</div>
+            <div class="plan-price">DEDICATED COACH</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">12 or 20 dedicated 1-on-1 sessions/month with nutrition tracking.</p>
+            <button class="btn-outline-yellow" style="width:100%;justify-content:center;" onclick="openTrialModal()">ENQUIRE PT SLOTS</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="plan-card">
+            <div class="plan-name">3 MONTHS TRANSFORMATION</div>
+            <div class="plan-price">12-WEEK ROADMAP</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Structured fat-loss or lean weight-gain cycle + monthly assessments.</p>
+            <button class="btn-outline-yellow" style="width:100%;justify-content:center;" onclick="openTrialModal()">START 12-WEEK PACK</button>
+          </div>
+          <div class="plan-card" style="border-color:var(--yellow);">
+            <div class="plan-name">6 MONTHS HYBRID PRO</div>
+            <div class="plan-price">MOST POPULAR VALUE</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Full access to both branches + bi-weekly diet &amp; workout updates.</p>
+            <button class="btn-primary-yellow" style="width:100%;" onclick="openTrialModal()">CLAIM OFFER</button>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">12 MONTHS ELITE</div>
+            <div class="plan-price">BEST ANNUAL RATE</div>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:20px;">Year-round coaching, priority PT scheduling, and full portal access.</p>
+            <button class="btn-outline-yellow" style="width:100%;justify-content:center;" onclick="openTrialModal()">REQUEST ANNUAL FEE</button>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. SHARED MEMBER & OWNER DATA STORE (LIVE SYNC BETWEEN PORTALS)
+    ========================================================================= */
+    const membersDatabase = {
+      'BE-101': {
+        id: 'BE-101',
+        name: 'Lakshmi K.P.',
+        branch: 'NGGO Colony',
+        goal: 'Lean Weight Gain (+3 kg Achieved in 3 Months)',
+        coachNote: 'Focus on controlled tempo reps and hitting 2,350 kcal daily with post-workout protein.',
+        calories: '2,350 kcal',
+        protein: '125g Protein',
+        carbs: '290g Carbs',
+        fats: '68g Fats',
+        exercises: [
+          { text: 'Incline Dumbbell Press — 4 Sets × 10 Reps (90s rest)', done: true },
+          { text: 'Lat Pulldown (Wide Grip) — 4 Sets × 10 Reps', done: true },
+          { text: 'Goblet Squats + Ankle Mobility — 3 Sets × 12 Reps', done: false },
+          { text: 'Dumbbell Shoulder Press — 3 Sets × 12 Reps', done: false },
+          { text: 'Hanging Knee Raises & Plank — 3 Rounds', done: false }
+        ],
+        diet: [
+          { time: '06:00 AM • PRE-WORKOUT', food: '1 Ripe Banana + 5 Soaked Almonds + Black Coffee / Warm Water' },
+          { time: '08:30 AM • POST-WORKOUT', food: '1 Scoop Whey / 4 Egg Whites + 3 Idlis with Sambar & Peanut Chutney' },
+          { time: '01:15 PM • LUNCH', food: '1.5 Cups Steamed Rice, 150g Grilled Chicken / Paneer, Dal, Greens Poriyal & Curd' },
+          { time: '05:00 PM • EVENING SNACK', food: 'Sundal (Chickpeas) + 1 Glass Milk / Fruit Bowl' },
+          { time: '08:30 PM • DINNER', food: '3 Chapatis / Dosa + Egg Bhurji or Soya Chunks Gravy + Cucumber Salad' }
+        ]
       },
-      saravanampatti: {
-        badge: '5.0★ / 4.9★ RATED • IT CORRIDOR HUB',
-        title: 'SARAVANAMPATTI',
-        tagline: 'Serving students, tech professionals, and fitness enthusiasts along the Thudiyalur–Saravanampatti belt with certified personal trainers and modern strength zones.',
-        address: '396, Merkku Thottam, Thudiyalur – Saravanampatti Rd, Vasantham Nagar, Saravanampatti, Coimbatore – 641035',
-        hours: 'Mon – Sat: 5:30 AM – 12:00 PM & 4:30 PM – 9:30 PM (Sunday Closed)',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Body+Engineers+Fitclub+Saravanampatti+Coimbatore'
+      'BE-102': {
+        id: 'BE-102',
+        name: 'Arjun V.',
+        branch: 'Saravanampatti',
+        goal: 'Athletic Strength, Fat Loss & Thoracic Mobility',
+        coachNote: 'Complete 10 mins thoracic & hip mobility before compound lifts. Keep step count > 8,500.',
+        calories: '1,950 kcal',
+        protein: '145g Protein',
+        carbs: '185g Carbs',
+        fats: '58g Fats',
+        exercises: [
+          { text: 'Thoracic Spine Openers & 90/90 Hip Switches — 10 Mins', done: true },
+          { text: 'Barbell Back Squat — 4 Sets × 8 Reps', done: false },
+          { text: 'Chest-Supported Dumbbell Row — 4 Sets × 10 Reps', done: false },
+          { text: 'Kettlebell Swings + Battle Ropes — 5 Rounds (30s/30s)', done: false }
+        ],
+        diet: [
+          { time: '06:15 AM • PRE-WORKOUT', food: 'Black Coffee + 1 Apple' },
+          { time: '08:30 AM • BREAKFAST', food: '4 Whole Egg Omelette / Paneer Bhurji + 2 Multigrain Toasts' },
+          { time: '01:30 PM • LUNCH', food: '1 Cup Red/White Rice, 180g Chicken Breast / Fish Curry, Rasam & Stir-Fried Veggies' },
+          { time: '05:30 PM • SNACK', food: 'Roasted Makhana / Sprouts Chaat + Green Tea' },
+          { time: '08:30 PM • DINNER', food: '2 Ragi / Wheat Dosas + Grilled Paneer / Tofu & Vegetable Soup' }
+        ]
       }
     };
 
-    function selectBranch(key) {
-      const b = branches[key];
-      document.getElementById('tabNggo').classList.toggle('active', key === 'nggo');
-      document.getElementById('tabSaravanampatti').classList.toggle('active', key === 'saravanampatti');
-      document.getElementById('branchBadge').textContent = b.badge;
-      document.getElementById('branchTitle').textContent = b.title;
-      document.getElementById('branchTagline').textContent = b.tagline;
-      document.getElementById('branchAddress').textContent = b.address;
-      document.getElementById('branchHours').textContent = b.hours;
-      document.getElementById('branchDirectionsLink').href = b.maps;
-      clubsDropdown.classList.remove('open');
+    let activeMemberId = 'BE-101';
+    const trialLeads = [];
+
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      activeMemberId = document.getElementById('memberLoginSelect').value;
+      document.getElementById('memberLoginView').style.display = 'none';
+      document.getElementById('memberDashboardView').style.display = 'block';
+      document.getElementById('navMemberBtn').classList.add('logged-in');
+      document.getElementById('navMemberBtn').textContent = 'MY PORTAL ●';
+      renderMemberDashboard();
     }
 
-    // 6. FAQ Accordion
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle('open');
+    function logoutMember() {
+      document.getElementById('memberLoginView').style.display = 'block';
+      document.getElementById('memberDashboardView').style.display = 'none';
+      document.getElementById('navMemberBtn').classList.remove('logged-in');
+      document.getElementById('navMemberBtn').textContent = 'MEMBER LOGIN';
     }
 
-    // 7. Trial Booking Modal + WhatsApp Instant Pass
-    function openTrialModal(preselectGoal) {
-      if (preselectGoal) {
-        const goalSelect = document.getElementById('memberGoal');
-        for (let opt of goalSelect.options) {
-          if (opt.text.toLowerCase().includes(preselectGoal.toLowerCase())) {
-            goalSelect.value = opt.value;
-            break;
-          }
-        }
-      }
+    function renderMemberDashboard() {
+      const m = membersDatabase[activeMemberId];
+      if (!m) return;
+      document.getElementById('mDashName').textContent = m.name.toUpperCase();
+      document.getElementById('mDashBranch').textContent = m.branch.toUpperCase();
+      document.getElementById('mDashGoal').textContent = `Goal: ${m.goal} • Status: ACTIVE`;
+      document.getElementById('mDashCoachNote').textContent = `Coach Note: "${m.coachNote}"`;
+
+      document.getElementById('mDashMacros').innerHTML = `
+        <div class="macro-box"><strong>${m.calories}</strong><span>Daily Target</span></div>
+        <div class="macro-box"><strong>${m.protein}</strong><span>Protein</span></div>
+        <div class="macro-box"><strong>${m.carbs}</strong><span>Carbohydrates</span></div>
+        <div class="macro-box"><strong>${m.fats}</strong><span>Healthy Fats</span></div>
+      `;
+
+      const doneCount = m.exercises.filter(ex => ex.done).length;
+      const pct = m.exercises.length ? Math.round((doneCount / m.exercises.length) * 100) : 0;
+      document.getElementById('workoutProgressBadge').textContent = `${pct}% DONE`;
+
+      document.getElementById('mDashExercisesList').innerHTML = m.exercises.map((ex, i) => `
+        <div class="exercise-check-row ${ex.done ? 'done' : ''}">
+          <span style="font-size:0.92rem;font-weight:600;">${ex.text}</span>
+          <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleMemberExercise(${i})" style="width:20px;height:20px;accent-color:#f7c200;cursor:pointer;" />
+        </div>
+      `).join('');
+
+      document.getElementById('mDashDietList').innerHTML = m.diet.map(meal => `
+        <div class="diet-meal-card">
+          <header><span>${meal.time}</span><span>✓</span></header>
+          <p style="font-size:0.9rem;color:var(--text-light);">${meal.food}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleMemberExercise(idx) {
+      const m = membersDatabase[activeMemberId];
+      m.exercises[idx].done = !m.exercises[idx].done;
+      renderMemberDashboard();
+    }
+
+    /* OWNER LOGIN & LIVE PLAN EDITOR */
+    function handleOwnerLogin(e) {
+      e.preventDefault();
+      document.getElementById('ownerLoginView').style.display = 'none';
+      document.getElementById('ownerDashboardView').style.display = 'block';
+      document.getElementById('navOwnerBtn').classList.add('logged-in');
+      document.getElementById('navOwnerBtn').textContent = 'OWNER STUDIO ●';
+      populateOwnerMemberDropdown();
+      loadMemberIntoOwnerEditor();
+    }
+
+    function logoutOwner() {
+      document.getElementById('ownerLoginView').style.display = 'block';
+      document.getElementById('ownerDashboardView').style.display = 'none';
+      document.getElementById('navOwnerBtn').classList.remove('logged-in');
+      document.getElementById('navOwnerBtn').textContent = 'OWNER LOGIN';
+    }
+
+    function populateOwnerMemberDropdown() {
+      const sel = document.getElementById('ownerEditMemberSelect');
+      const loginSel = document.getElementById('memberLoginSelect');
+      sel.innerHTML = '';
+      loginSel.innerHTML = '';
+      Object.values(membersDatabase).forEach(m => {
+        const opt1 = new Option(`${m.name} (${m.id} — ${m.branch})`, m.id);
+        const opt2 = new Option(`${m.name} (${m.id} — ${m.goal})`, m.id);
+        sel.add(opt1);
+        loginSel.add(opt2);
+      });
+    }
+
+    function loadMemberIntoOwnerEditor() {
+      const id = document.getElementById('ownerEditMemberSelect').value;
+      const m = membersDatabase[id];
+      if (!m) return;
+      document.getElementById('editGoalInput').value = m.goal;
+      document.getElementById('editCoachNoteInput').value = m.coachNote;
+      document.getElementById('editExercisesTextarea').value = m.exercises.map(e => e.text).join('\n');
+      document.getElementById('editCaloriesInput').value = m.calories;
+      document.getElementById('editProteinInput').value = m.protein;
+      document.getElementById('editDietTextarea').value = m.diet.map(d => `${d.time} | ${d.food}`).join('\n');
+    }
+
+    function saveOwnerPlanChanges() {
+      const id = document.getElementById('ownerEditMemberSelect').value;
+      const m = membersDatabase[id];
+      if (!m) return;
+      m.goal = document.getElementById('editGoalInput').value.trim();
+      m.coachNote = document.getElementById('editCoachNoteInput').value.trim();
+      m.calories = document.getElementById('editCaloriesInput').value.trim();
+      m.protein = document.getElementById('editProteinInput').value.trim();
+
+      const lines = document.getElementById('editExercisesTextarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+      m.exercises = lines.map(text => ({ text, done: false }));
+
+      const dietLines = document.getElementById('editDietTextarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+      m.diet = dietLines.map(line => {
+        const parts = line.split('|');
+        return { time: (parts[0] || 'MEAL').trim(), food: (parts[1] || line).trim() };
+      });
+
+      activeMemberId = id;
+      renderMemberDashboard();
+      const toast = document.getElementById('ownerSaveToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    }
+
+    function ownerAddNewMember(e) {
+      e.preventDefault();
+      const name = document.getElementById('newMemName').value.trim();
+      const branch = document.getElementById('newMemBranch').value;
+      const goal = document.getElementById('newMemGoal').value.trim();
+      const newId = 'BE-' + (100 + Object.keys(membersDatabase).length + 1);
+
+      membersDatabase[newId] = {
+        id: newId,
+        name,
+        branch,
+        goal,
+        coachNote: 'Welcome to Body Engineers Fitclub! Focus on form & consistency.',
+        calories: '2,100 kcal',
+        protein: '130g Protein',
+        carbs: '220g Carbs',
+        fats: '62g Fats',
+        exercises: [
+          { text: 'Full Body Mobility Warmup — 10 Mins', done: false },
+          { text: 'Barbell / Dumbbell Compound Press — 3 Sets × 10 Reps', done: false },
+          { text: 'Goblet Squats & Cable Rows — 3 Sets × 12 Reps', done: false }
+        ],
+        diet: [
+          { time: 'MORNING', food: 'Soaked Almonds + Warm Water + Pre-Workout Banana' },
+          { time: 'BREAKFAST', food: '3 Egg Whites / Paneer + Idli / Dosa with Sambar' },
+          { time: 'LUNCH & DINNER', food: 'Balanced Protein (Chicken/Paneer/Dal) + Complex Carbs + Veggies' }
+        ]
+      };
+
+      populateOwnerMemberDropdown();
+      document.getElementById('ownerEditMemberSelect').value = newId;
+      loadMemberIntoOwnerEditor();
+      document.getElementById('newMemName').value = '';
+      document.getElementById('newMemGoal').value = '';
+      alert(`Member ${name} (${newId}) created! You can now customize their workout & diet plan on the left.`);
+    }
+
+    /* =========================================================================
+       8. TRIAL MODAL, AI CONCIERGE & BILINGUAL TOGGLE
+    ========================================================================= */
+    function openTrialModal() {
       document.getElementById('trialModal').classList.add('open');
     }
-
     function closeTrialModal() {
       document.getElementById('trialModal').classList.remove('open');
     }
 
     function submitTrialBooking(e) {
       e.preventDefault();
-      const name = document.getElementById('memberName').value.trim();
-      const phone = document.getElementById('memberPhone').value.trim();
-      const branch = document.getElementById('memberBranch').value;
-      const goal = document.getElementById('memberGoal').value;
-      const shift = document.getElementById('memberShift').value;
+      const name = document.getElementById('tName').value.trim();
+      const phone = document.getElementById('tPhone').value.trim();
+      const branch = document.getElementById('tBranch').value;
+      const goal = document.getElementById('tGoal').value;
 
-      const msg = encodeURIComponent(
-        `Hi Body Engineers Fitclub! I'd like to book my Free Trial Pass:\n• Name: ${name}\n• Phone: ${phone}\n• Branch: ${branch}\n• Goal: ${goal}\n• Shift: ${shift}`
-      );
+      trialLeads.unshift({ name, phone, branch, goal, time: new Date().toLocaleTimeString() });
+      const leadsDiv = document.getElementById('ownerTrialLeadsList');
+      if (leadsDiv) {
+        leadsDiv.innerHTML = trialLeads.map(l => `
+          <div style="padding:10px;background:#1c1c1c;border-left:3px solid var(--yellow);border-radius:5px;margin-bottom:8px;color:var(--text-light);">
+            <strong>${l.name}</strong> (${l.phone})<br>
+            <small style="color:var(--yellow);">${l.branch} • ${l.goal}</small>
+          </div>
+        `).join('');
+      }
+
+      const msg = encodeURIComponent(`Hi Body Engineers Fitclub! Booking Free Trial:\n• Name: ${name}\n• Phone: ${phone}\n• Branch: ${branch}\n• Goal: ${goal}`);
       window.open(`https://wa.me/917418766621?text=${msg}`, '_blank', 'noopener');
       closeTrialModal();
     }
 
-    // 8. Bilingual English / Tamil Toggle
-    let isTamil = false;
-    const langBtn = document.getElementById('langToggle');
-    langBtn.addEventListener('click', () => {
-      isTamil = !isTamil;
-      langBtn.textContent = isTamil ? 'EN' : 'தமிழ்';
-      document.querySelector('[data-i18n="cta_trial"]').textContent = isTamil
-        ? 'இலவச ட்ரையல் பதிவு செய்க'
-        : 'BOOK YOUR TRIAL CLASS';
-      document.querySelector('[data-i18n="hero_loc"]').textContent = isTamil
-        ? 'NGGO காலனி • கோவை'
-        : 'NGGO COLONY';
-      document.querySelector('[data-i18n="hero_sub"]').textContent = isTamil
-        ? 'சுத்தமான சூழல், நவீன உடற்பயிற்சி உபகரணங்கள் மற்றும் நேரடி பயிற்சியாளர்களின் வழிகாட்டுதலுடன் கோயம்புத்தூரின் 5.0★ தரமதிப்பீடு பெற்ற ஃபிட்னஸ் கிளப்.'
-        : 'Spotless hygiene, brand-new biomechanics, and hands-on floor coaching engineered for real strength, mobility, and lasting transformation in Coimbatore.';
-    });
-
-    // 9. Built-In BE Coach AI Front-Desk Assistant
-    function toggleAiDrawer() {
-      document.getElementById('aiDrawer').classList.toggle('open');
-    }
-
-    function askAi(question) {
+    function sendAiChat() {
+      const inp = document.getElementById('aiInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
       const box = document.getElementById('aiMessages');
-      const userBubble = document.createElement('div');
-      userBubble.className = 'ai-msg user';
-      userBubble.textContent = question;
-      box.appendChild(userBubble);
-
-      const q = question.toLowerCase();
-      let reply = "We'd love to welcome you to Body Engineers Fitclub! You can visit our NGGO Colony (Mayura Complex, Mettupalayam Main Rd) or Saravanampatti branch, or click 'Book Your Trial Class' for a free session.";
-
-      if (q.includes('timing') || q.includes('hour') || q.includes('open') || q.includes('time')) {
-        reply = "Both NGGO Colony & Saravanampatti branches are open Mon–Sat in two shifts: Morning 5:30 AM – 12:00 PM and Evening 4:30 PM – 9:30 PM. Closed on Sundays.";
-      } else if (q.includes('sunday')) {
-        reply = "We are closed on Sundays for member recovery and deep sanitization. You can book a free trial any day Monday through Saturday!";
-      } else if (q.includes('fee') || q.includes('price') || q.includes('plan') || q.includes('cost')) {
-        reply = "We offer flexible 1-Month, 3-Month Transformation, and 12-Month Elite plans plus 1-on-1 Personal Training. Tap 'Book Your Trial Class' to visit the floor and get an exact package tailored to your goal!";
-      } else if (q.includes('trial') || q.includes('book') || q.includes('join')) {
-        reply = "Easy! Tap the yellow 'BOOK YOUR TRIAL CLASS' button at the bottom of your screen—pick NGGO Colony or Saravanampatti and your preferred shift, and your WhatsApp trial pass is generated instantly.";
-      } else if (q.includes('pt') || q.includes('trainer') || q.includes('mobility') || q.includes('diet')) {
-        reply = "Every member gets floor trainer guidance and mobility coaching, plus we offer dedicated 1-on-1 Personal Training with customized workout and diet plans.";
+      box.innerHTML += `<div class="ai-msg user">${q}</div>`;
+      const low = q.toLowerCase();
+      let ans = "We have 5.0★ rated clubs at NGGO Colony (Mettupalayam Main Rd) and Saravanampatti (Thudiyalur Rd). Open Mon–Sat 5:30 AM–12:00 PM & 4:30 PM–9:30 PM!";
+      if (low.includes('diet') || low.includes('program') || low.includes('login')) {
+        ans = "Click MEMBER LOGIN at the top right to access your personalized workout split and South Indian macro diet chart updated by our coaches!";
+      } else if (low.includes('sunday')) {
+        ans = "Closed on Sundays for active recovery and deep gym sanitization. Book a trial any day Mon–Sat!";
       }
-
       setTimeout(() => {
-        const botBubble = document.createElement('div');
-        botBubble.className = 'ai-msg bot';
-        botBubble.textContent = reply;
-        box.appendChild(botBubble);
+        box.innerHTML += `<div class="ai-msg bot">${ans}</div>`;
         box.scrollTop = box.scrollHeight;
-      }, 280);
+      }, 250);
     }
 
-    function sendAiInput() {
-      const input = document.getElementById('aiInput');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = '';
-      askAi(val);
-    }
+    let isTamil = false;
+    document.getElementById('langToggle').addEventListener('click', function() {
+      isTamil = !isTamil;
+      this.textContent = isTamil ? 'EN' : 'தமிழ்';
+      document.querySelector('[data-i18n="cta_trial"]').textContent = isTamil ? 'இலவச ட்ரையல் பதிவு செய்க' : 'BOOK YOUR TRIAL CLASS';
+      document.querySelector('[data-i18n="hero_loc"]').textContent = isTamil ? 'NGGO காலனி • கோவை' : 'NGGO COLONY';
+    });
   </script>
 </body>
 </html>
