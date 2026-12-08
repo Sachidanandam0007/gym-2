@@ -4,432 +4,1538 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffe000">
-<title>Body Engineers – It's not just fitness. It's living fully</title>
+<title>Body Engineers Fitclub — Engineered Strength &amp; Mobility</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--y:#ffe000;--k:#0b0b0a;--s:#141412;--w:#fff;--g:#8a8a80;--f:'Archivo',Arial,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font:500 1rem/1.5 var(--f);background:var(--k);color:var(--w);overflow-x:hidden;cursor:none}
-@media(pointer:coarse){body{cursor:auto}}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.h{font-family:var(--f);font-stretch:112%;font-weight:850;text-transform:uppercase;line-height:.88;letter-spacing:-.025em}
-.pad{padding:0 clamp(16px,4vw,56px)}
+  :root {
+    --yellow: #ffe000;
+    --yellow-bright: #ffea4d;
+    --yellow-dim: rgba(255, 224, 0, 0.14);
+    --void: #080808;
+    --dark: #0f0f0e;
+    --surface: #161614;
+    --elevated: #1f1f1c;
+    --light: #f6f6f1;
+    --muted: #98988e;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-y: rgba(255, 224, 0, 0.45);
+    --font-display: 'Archivo Black', Impact, sans-serif;
+    --font-body: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-/* Studio Magnetic Cursor */
-#cur{position:fixed;width:16px;height:16px;border-radius:50%;background:var(--y);mix-blend-mode:difference;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
-#cur.big{width:74px;height:74px}
-@media(pointer:coarse){#cur{display:none}}
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-/* Plain Yellow Start Loading Screen with Vector Motion */
-#loader{position:fixed;inset:0;background:var(--y);color:var(--k);z-index:500;display:grid;place-items:center;transition:transform .85s cubic-bezier(.77,0,.18,1)}
-#loader.gone{transform:translateY(-100%);pointer-events:none}
-.ld-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}
-.ld-svg{width:230px;height:auto;overflow:visible}
-.ld-bar{transform-origin:130px 90px;animation:lift 1.2s cubic-bezier(.45,.05,.55,.95) infinite}
-.ld-hex{transform-origin:130px 90px;animation:spin 1.2s ease-in-out infinite}
-.ld-sh{transform-origin:130px 146px;animation:shd 1.2s ease-in-out infinite}
-@keyframes lift{0%,100%{transform:translateY(8px)}50%{transform:translateY(-14px)}}
-@keyframes spin{0%,100%{transform:rotate(0)}50%{transform:rotate(60deg)}}
-@keyframes shd{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.6);opacity:.3}}
-.ld-badge{background:var(--k);color:var(--y);font:850 1rem var(--f);padding:6px 16px;border-radius:99px;letter-spacing:.12em}
-.ld-bar-w{width:190px;height:4px;background:rgba(11,11,10,.2);border-radius:99px;overflow:hidden}
-.ld-bar-f{height:100%;width:0;background:var(--k);transition:width .15s}
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
 
-/* Buttons & Responsive Photo/Video Surfaces */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:var(--k);font-weight:800;padding:15px 28px;border-radius:99px;transition:transform .25s,box-shadow .25s;position:relative;text-transform:uppercase;font-size:.88rem;letter-spacing:.03em}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(255,224,0,.22)}
-.btn.k{background:var(--k);color:var(--y)}.btn.l{background:none;color:var(--w);box-shadow:inset 0 0 0 2px var(--w)}.btn.l:hover{background:var(--w);color:var(--k)}
-.ph{background:#1d1d1a center/cover no-repeat;position:relative;overflow:hidden}
-.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  body {
+    background-color: var(--void);
+    color: var(--light);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+  }
 
-/* Header & Live Music Deck */
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,56px)}
-header::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--k);z-index:-1}
-.logo{font:850 1.6rem var(--f);font-stretch:115%;background:var(--k);color:var(--y);padding:6px 16px;border-radius:99px;letter-spacing:-.03em;box-shadow:0 0 0 2px var(--y)}
-header .btn{background:var(--k);color:var(--y);box-shadow:0 0 0 2px var(--y)}
-nav{display:flex;gap:4px;background:rgba(11,11,10,.84);backdrop-filter:blur(16px);padding:5px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
-nav a{padding:10px 18px;border-radius:99px;font-weight:700;font-size:.88rem;transition:.2s}nav a:hover{background:rgba(255,255,255,.14)}nav a.on{background:var(--y);color:var(--k)}
+  @media (pointer: coarse) {
+    body { cursor: auto; }
+  }
 
-.snd{display:inline-flex;align-items:center;gap:8px;background:rgba(11,11,10,.88);backdrop-filter:blur(12px);color:var(--y);box-shadow:0 0 0 2px var(--y);padding:10px 16px;border-radius:99px;font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
-.eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}
-.eq i{display:block;width:3px;height:4px;background:var(--y);border-radius:2px;transition:height .2s}
-.snd.on .eq i:nth-child(1){animation:eq .45s infinite alternate}
-.snd.on .eq i:nth-child(2){animation:eq .32s .1s infinite alternate}
-.snd.on .eq i:nth-child(3){animation:eq .5s .2s infinite alternate}
-.snd.on .eq i:nth-child(4){animation:eq .38s .05s infinite alternate}
-@keyframes eq{to{height:14px}}
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
-.bg{display:none;width:46px;height:46px;border-radius:50%;background:var(--y);place-content:center;gap:5px}.bg i{display:block;width:20px;height:2.5px;background:var(--k)}
-#sheet{position:fixed;inset:0;background:var(--y);color:var(--k);z-index:49;padding:110px 24px 30px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.77,0,.18,1)}
-#sheet.o{transform:none}#sheet a{font:850 clamp(2.6rem,12vw,5rem)/1 var(--f);font-stretch:112%;text-transform:uppercase}
-#wipe{position:fixed;inset:0;background:var(--y);z-index:200;transform:translateY(100%);pointer-events:none}
-#wipe.in{transition:transform .45s cubic-bezier(.77,0,.18,1);transform:none}#wipe.out{transition:transform .45s cubic-bezier(.77,0,.18,1);transform:translateY(-100%)}
-.pg{display:none}.pg.on{display:block}
+  ::selection {
+    background: var(--yellow);
+    color: var(--void);
+  }
 
-/* Hero (Clean — No rating or location details) */
-.hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero .bgm{position:absolute;inset:0;animation:kb 20s ease-in-out infinite alternate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.65) contrast(1.15)}
-@keyframes kb{to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 45%,rgba(0,0,0,.9))}
-.hero>*{position:relative;z-index:2}
-.mq{overflow:hidden;white-space:nowrap}.mq div{display:inline-flex;gap:.5em;animation:m 24s linear infinite}.mq.r div{animation-direction:reverse}
-.mq .h{font-size:clamp(5rem,17vw,15rem);color:var(--y)}.mq .o{color:transparent;-webkit-text-stroke:2px var(--y)}
-@keyframes m{to{transform:translateX(-50%)}}
-.hs{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:34px}
-.hs h3{font:700 clamp(1rem,2vw,1.4rem) var(--f)}
+  /* Custom Studio Magnetic Cursor */
+  #cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--yellow);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s var(--ease), height 0.25s var(--ease);
+  }
+  #cursor.active {
+    width: 76px;
+    height: 76px;
+  }
+  @media (pointer: coarse) {
+    #cursor { display: none; }
+  }
 
-/* Sections */
-.yb{background:var(--y);color:var(--k)}
-.band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:clamp(50px,8vw,100px);padding-bottom:clamp(50px,8vw,100px)}
-.band h2{font-size:clamp(2.6rem,8vw,7.5rem)}
+  /* Film Grain Overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-/* Interactive Photo + Video Gallery Strip */
-.gal{display:flex;gap:14px;overflow-x:auto;padding:clamp(30px,5vw,60px);scrollbar-width:none;cursor:grab}.gal::-webkit-scrollbar{display:none}
-.gal .ph{flex:0 0 clamp(210px,25vw,330px);aspect-ratio:480/690;border-radius:22px;transition:transform .4s}.gal .ph:nth-child(even){margin-top:50px}.gal .ph:hover{transform:rotate(-2.5deg) scale(1.03)}
-.gal .tag{position:absolute;bottom:14px;left:14px;z-index:3;background:rgba(11,11,10,.84);color:var(--y);padding:5px 12px;border-radius:99px;font-size:.72rem;font-weight:800;text-transform:uppercase;backdrop-filter:blur(8px)}
+  /* Plain Yellow Start Loading Screen with Vector Motion */
+  #be-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--yellow);
+    color: var(--void);
+    z-index: 5000;
+    display: grid;
+    place-items: center;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  #be-loader.exit {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  .ld-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 24px;
+  }
+  .ld-svg {
+    width: 240px;
+    height: auto;
+    overflow: visible;
+  }
+  .ld-barbell {
+    transform-origin: 130px 90px;
+    animation: ldLift 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+  .ld-hex {
+    transform-origin: 130px 90px;
+    animation: ldSpin 1.2s ease-in-out infinite;
+  }
+  .ld-shadow {
+    transform-origin: 130px 146px;
+    animation: ldShadow 1.2s ease-in-out infinite;
+  }
+  @keyframes ldLift {
+    0%, 100% { transform: translateY(8px); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes ldSpin {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(60deg); }
+  }
+  @keyframes ldShadow {
+    0%, 100% { transform: scaleX(1); opacity: 0.9; }
+    50% { transform: scaleX(0.6); opacity: 0.3; }
+  }
+  .ld-badge {
+    background: var(--void);
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    padding: 6px 18px;
+    border-radius: 99px;
+    letter-spacing: 0.14em;
+  }
+  .ld-track {
+    width: 200px;
+    height: 4px;
+    background: rgba(8, 8, 8, 0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .ld-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--void);
+    transition: width 0.15s ease;
+  }
 
-.sec{padding:clamp(60px,9vw,120px) 0}
-.t{font-size:clamp(2.6rem,7.5vw,6.5rem);margin-bottom:34px}
-.cc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.club{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;padding:28px;transition:transform .4s}
-.club::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}.club>*{position:relative;z-index:2}
-.club:hover{transform:scale(.98)}.club h3{font-size:clamp(2rem,3.9vw,3.4rem);color:var(--y);overflow-wrap:anywhere}.club p{color:#ddd;margin:8px 0 14px}
-.club .ph{position:absolute;inset:0;transition:transform .8s;z-index:0}.club:hover .ph{transform:scale(1.08)}
+  /* Page Wipe Transition */
+  #wipe {
+    position: fixed;
+    inset: 0;
+    background: var(--yellow);
+    z-index: 4000;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+  #wipe.in {
+    transition: transform 0.42s cubic-bezier(0.77, 0, 0.18, 1);
+    transform: none;
+  }
+  #wipe.out {
+    transition: transform 0.42s cubic-bezier(0.77, 0, 0.18, 1);
+    transform: translateY(-100%);
+  }
 
-/* Interactive Amenities & Target Muscle Vector Lab */
-.am{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.am li{list-style:none;font:850 clamp(1.5rem,3.3vw,2.7rem) var(--f);font-stretch:110%;text-transform:uppercase;line-height:1.18;color:#46463f;cursor:pointer;transition:.25s;letter-spacing:-.02em}
-.am li:hover,.am li.on{color:var(--y);transform:translateX(14px)}
-.am .ph{aspect-ratio:1;border-radius:28px;transition:background-image .3s;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.am-cap{position:absolute;bottom:18px;left:18px;right:18px;z-index:3;background:rgba(11,11,10,.88);backdrop-filter:blur(10px);padding:16px 20px;border-radius:18px;border:1px solid rgba(255,224,0,.35)}
-.am-cap b{color:var(--y);display:block;font-size:.85rem;text-transform:uppercase;margin-bottom:4px}
-.am-cap p{font-size:.88rem;color:#ddd}
+  /* Typography & Layout Utilities */
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pad {
+    padding: 0 clamp(16px, 4vw, 56px);
+  }
+  .sec {
+    padding: clamp(64px, 9vw, 120px) 0;
+  }
+  .title-mega {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 6.2rem);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin-bottom: 32px;
+  }
 
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.tab{padding:12px 26px;border-radius:99px;font-weight:800;box-shadow:inset 0 0 0 2px currentColor;transition:.2s}.tab.on{background:var(--k);color:var(--y);box-shadow:none}.yb .tab.on{background:var(--k)}
-.k .tab.on,.bx .tab.on{background:var(--y);color:var(--k)}
-.cl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cd{background:var(--k);color:var(--w);border-radius:28px;padding:30px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;transition:.35s;position:relative;overflow:hidden}
-.cd:hover{transform:translateY(-8px) rotate(-.8deg)}.cd h3{font-size:2.4rem;color:var(--y)}.cd p{color:#bbb}.cd small{font-weight:800;color:var(--y)}
-.cd .ph{position:absolute;inset:0;opacity:.42;transition:.5s}.cd:hover .ph{opacity:.68;transform:scale(1.06)}.cd>*{position:relative;z-index:2}.cd .ph{position:absolute;z-index:1}
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--yellow);
+    color: var(--void);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 15px 26px;
+    border-radius: 99px;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(255, 224, 0, 0.26);
+    background: var(--yellow-bright);
+  }
+  .btn.dark {
+    background: var(--void);
+    color: var(--yellow);
+  }
+  .btn.dark:hover {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+  }
+  .btn.line {
+    background: transparent;
+    color: var(--light);
+    box-shadow: inset 0 0 0 2px var(--light);
+  }
+  .btn.line:hover {
+    background: var(--light);
+    color: var(--void);
+  }
 
-/* Interactive Soundbar Studio Strip */
-.dj-bar{background:#121210;border:1px solid rgba(255,224,0,.28);border-radius:28px;padding:26px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:40px}
-.dj-waves{display:flex;align-items:flex-end;gap:4px;height:36px}
-.dj-waves span{width:5px;height:8px;background:var(--y);border-radius:99px;transition:height .15s}
+  /* Media Frames (Responsive Images + Autoplay Videos) */
+  .media-box {
+    background: #1a1a17 center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+  .media-box video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
 
-.app{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.phone{width:min(290px,74%);aspect-ratio:9/18;margin:auto;background:var(--k);border-radius:42px;padding:12px;transform:rotate(5deg);box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .4s}
-.phone:hover{transform:rotate(0deg) scale(1.02)}
-.phone div{height:100%;border-radius:32px;background:#161614;padding:18px;color:var(--w);font-size:.82rem;overflow:hidden;display:flex;flex-direction:column;gap:10px}
-.phone b{color:var(--y);font:850 1.4rem var(--f);text-transform:uppercase}.phone span{background:#25251f;padding:10px;border-radius:12px;border-left:3px solid var(--y)}
-.soc{display:flex;gap:12px;flex-wrap:wrap}
+  /* Fixed Top Navigation Bar */
+  header.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px clamp(16px, 4vw, 56px);
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.85), transparent);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    background: var(--void);
+    color: var(--yellow);
+    padding: 7px 18px;
+    border-radius: 99px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 0 0 2px var(--yellow);
+  }
+  nav.main-nav {
+    display: flex;
+    gap: 4px;
+    background: rgba(12, 12, 11, 0.86);
+    backdrop-filter: blur(16px);
+    padding: 5px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+  nav.main-nav a {
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: 0.2s;
+  }
+  nav.main-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  nav.main-nav a.on {
+    background: var(--yellow);
+    color: var(--void);
+  }
 
-footer{background:var(--k);padding:70px 0 20px;overflow:hidden}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:40px}.fg h4{color:var(--y);margin-bottom:10px}.fg a:not(.btn){display:block;color:#ccc;padding:3px 0}.fg a:not(.btn):hover{color:var(--y)}
-.wm{font:850 clamp(3rem,12.6vw,17rem)/.85 var(--f);font-stretch:112%;text-transform:uppercase;color:var(--y);white-space:nowrap;letter-spacing:-.04em;margin-top:30px}
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-/* Inner pages */
-.ph-h{padding-top:150px;padding-bottom:40px}
-.tt{display:grid;gap:8px}.tr{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;background:#161614;border-radius:18px;padding:16px 20px;transition:.2s;animation:in .4s both}.tr:hover{background:var(--y);color:var(--k)}
-.tr b{font:850 1.5rem var(--f)}.tr small{color:var(--g)}.tr:hover small{color:#444}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-.hubg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.bx{background:#161614;border-radius:28px;padding:30px}.bx.y{background:var(--y);color:var(--k)}
-label{display:block;font-weight:800;font-size:.8rem;margin:16px 0 6px;text-transform:uppercase}
-input,select{width:100%;padding:14px;border-radius:14px;border:0;background:#25251f;color:var(--w);font:inherit}input[type=range]{accent-color:#ffe000;padding:0}
-.big{font:850 clamp(2.4rem,6vw,4.4rem)/1 var(--f)}
-.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.rs div{background:var(--k);color:var(--w);border-radius:16px;padding:14px;text-align:center}.rs b{display:block;font:850 1.7rem var(--f);color:var(--y)}
-.mb{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:150;display:none;place-items:center;padding:16px}.mb.o{display:grid}
-.md{background:var(--y);color:var(--k);border-radius:28px;padding:30px;max-width:460px;width:100%;position:relative}.md input,.md select{background:#fff;color:var(--k)}
-.x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--k);color:var(--y)}
-.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.16,1,.3,1)}.rv.v{opacity:1;transform:none}
+  /* Gym Audio Equalizer Button */
+  .snd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(12, 12, 11, 0.88);
+    backdrop-filter: blur(12px);
+    color: var(--yellow);
+    box-shadow: 0 0 0 2px var(--yellow);
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+  }
+  .eq-bars i {
+    display: block;
+    width: 3px;
+    height: 4px;
+    background: var(--yellow);
+    border-radius: 2px;
+  }
+  .snd-btn.on .eq-bars i:nth-child(1) { animation: eqAnim 0.45s infinite alternate; }
+  .snd-btn.on .eq-bars i:nth-child(2) { animation: eqAnim 0.3s 0.1s infinite alternate; }
+  .snd-btn.on .eq-bars i:nth-child(3) { animation: eqAnim 0.5s 0.2s infinite alternate; }
+  .snd-btn.on .eq-bars i:nth-child(4) { animation: eqAnim 0.36s 0.05s infinite alternate; }
+  @keyframes eqAnim {
+    to { height: 14px; }
+  }
 
-/* Interactive Muscle Vector Grid */
-.m-wrap{display:grid;grid-template-columns:300px 1fr;gap:28px;background:#161614;border-radius:28px;padding:28px;margin-top:40px;border:1px solid rgba(255,224,0,.25)}
-.m-svg{background:var(--k);border-radius:22px;padding:20px;display:grid;place-items:center}
-.mz{fill:#2b2b25;stroke:var(--k);stroke-width:2;cursor:pointer;transition:.2s}.mz:hover,.mz.on{fill:var(--y)}
-.m-drills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
-.m-drill{background:var(--k);padding:14px;border-radius:16px;border-left:3px solid var(--y)}
-.m-drill b{color:var(--y);display:block;font-size:.9rem}.m-drill small{color:#aaa}
+  .burger {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--yellow);
+    place-content: center;
+    gap: 5px;
+  }
+  .burger i {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    background: var(--void);
+  }
 
-@media(max-width:860px){.am li:hover,.am li.on{transform:none}nav{display:none}.bg{display:grid}.cc,.am,.cl,.app,.hubg,.fg,.m-wrap{grid-template-columns:1fr}.club{aspect-ratio:4/4.4}.gal .ph:nth-child(even){margin-top:0}.tr{grid-template-columns:70px 1fr}.tr .btn{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  /* Mobile Fullscreen Sheet */
+  #mobileSheet {
+    position: fixed;
+    inset: 0;
+    background: var(--yellow);
+    color: var(--void);
+    z-index: 490;
+    padding: 100px 28px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: translateY(-100%);
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  #mobileSheet.open {
+    transform: none;
+  }
+  #mobileSheet a {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 10vw, 4.2rem);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* Page Router Views */
+  .pg { display: none; }
+  .pg.on { display: block; }
+
+  /* ================= 1. HERO (CLEAN — NO RATING OR LOCATION DETAILS) ================= */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .hero .bg-fallback {
+    position: absolute;
+    inset: 0;
+    animation: kenBurns 20s ease-in-out infinite alternate;
+  }
+  .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.64) contrast(1.16);
+  }
+  @keyframes kenBurns {
+    to { transform: scale(1.12) translate(-1.5%, -1%); }
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.45), rgba(8, 8, 8, 0.12) 45%, rgba(8, 8, 8, 0.92));
+  }
+  .hero > * {
+    position: relative;
+    z-index: 2;
+  }
+  .marquee-row {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-row div {
+    display: inline-flex;
+    gap: 0.45em;
+    animation: mqScroll 24s linear infinite;
+  }
+  .marquee-row.rev div {
+    animation-direction: reverse;
+  }
+  .marquee-row .display {
+    font-size: clamp(4.6rem, 16.5vw, 14.5rem);
+    color: var(--yellow);
+  }
+  .marquee-row .stroke {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--yellow);
+  }
+  @keyframes mqScroll {
+    to { transform: translateX(-50%); }
+  }
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 36px;
+  }
+
+  /* Yellow Manifesto Band with Inline Video Pills */
+  .yellow-band {
+    background: var(--yellow);
+    color: var(--void);
+  }
+  .manifesto-pad {
+    padding-top: clamp(56px, 8vw, 110px);
+    padding-bottom: clamp(56px, 8vw, 110px);
+  }
+  .manifesto-copy {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .inline-vid-pill {
+    display: inline-block;
+    vertical-align: middle;
+    width: clamp(82px, 9.5vw, 145px);
+    height: clamp(46px, 5.4vw, 78px);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 0 6px;
+    border: 2.5px solid var(--void);
+    transform: translateY(-4px);
+    background: var(--void);
+  }
+  .inline-vid-pill video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Draggable Photo + Video Gallery Strip */
+  .gallery-strip {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: clamp(32px, 5vw, 64px);
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .gallery-strip::-webkit-scrollbar { display: none; }
+  .gallery-strip .media-box {
+    flex: 0 0 clamp(220px, 25vw, 330px);
+    aspect-ratio: 480 / 680;
+    border-radius: 24px;
+    transition: transform 0.4s var(--ease);
+  }
+  .gallery-strip .media-box:nth-child(even) {
+    margin-top: 48px;
+  }
+  .gallery-strip .media-box:hover {
+    transform: rotate(-2.5deg) scale(1.03);
+  }
+  .gal-chip {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 3;
+    background: rgba(8, 8, 8, 0.85);
+    color: var(--yellow);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Two Clubs Grid */
+  .clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .club-card {
+    position: relative;
+    aspect-ratio: 4 / 4.8;
+    border-radius: 28px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    transition: transform 0.4s var(--ease);
+  }
+  .club-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, rgba(8, 8, 8, 0.9));
+  }
+  .club-card > * {
+    position: relative;
+    z-index: 2;
+  }
+  .club-card:hover {
+    transform: scale(0.985);
+  }
+  .club-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.3rem);
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .club-card p {
+    color: #ddd;
+    margin: 8px 0 16px;
+  }
+  .club-card .media-box {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: transform 0.8s var(--ease);
+  }
+  .club-card:hover .media-box {
+    transform: scale(1.07);
+  }
+
+  /* Interactive Amenities + Anatomy Vector Map + Audio Deck */
+  .amenities-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .amenities-list li {
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3.2vw, 2.6rem);
+    text-transform: uppercase;
+    line-height: 1.18;
+    color: #4a4a42;
+    cursor: pointer;
+    transition: 0.25s var(--ease);
+  }
+  .amenities-list li:hover,
+  .amenities-list li.on {
+    color: var(--yellow);
+    transform: translateX(14px);
+  }
+  .amenity-stage {
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--border-y);
+  }
+  .amenity-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    z-index: 3;
+    background: rgba(8, 8, 8, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--border-y);
+  }
+  .amenity-caption b {
+    color: var(--yellow);
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .amenity-caption p {
+    font-size: 0.88rem;
+    color: #ddd;
+  }
+
+  /* Precision Anatomical Muscle Vector Lab */
+  .anatomy-box {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 32px;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 32px;
+    margin-top: 48px;
+    border: 1px solid var(--border-y);
+  }
+  .anatomy-stage {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 224, 0, 0.14) 0%, transparent 65%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      var(--void);
+    background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--border);
+  }
+  .side-pills {
+    display: inline-flex;
+    background: var(--elevated);
+    padding: 4px;
+    border-radius: 99px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .side-pills button {
+    padding: 7px 16px;
+    border-radius: 99px;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .side-pills button.on {
+    background: var(--yellow);
+    color: var(--void);
+  }
+  .m-zone {
+    fill: #2c2c26;
+    stroke: rgba(255, 224, 0, 0.45);
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: fill 0.2s, filter 0.2s;
+  }
+  .m-zone:hover {
+    fill: rgba(255, 224, 0, 0.7);
+  }
+  .m-zone.on {
+    fill: var(--yellow);
+    stroke: #fff;
+    filter: drop-shadow(0 0 14px rgba(255, 224, 0, 0.75));
+  }
+  .drills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .drill-card {
+    background: var(--void);
+    padding: 16px;
+    border-radius: 16px;
+    border-left: 3px solid var(--yellow);
+  }
+  .drill-card b {
+    color: var(--yellow);
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 3px;
+  }
+  .drill-card small {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  /* Interactive Club Soundscape Deck */
+  .sound-deck {
+    background: var(--surface);
+    border: 1px solid var(--border-y);
+    border-radius: 28px;
+    padding: 26px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .wave-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 36px;
+  }
+  .wave-bars span {
+    width: 5px;
+    height: 8px;
+    background: var(--yellow);
+    border-radius: 99px;
+    transition: height 0.14s ease;
+  }
+
+  /* Tabs & Classes Cards */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .tab {
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: inset 0 0 0 2px currentColor;
+    transition: 0.2s;
+  }
+  .tab.on {
+    background: var(--void);
+    color: var(--yellow);
+    box-shadow: none;
+  }
+  .dark-tabs .tab.on {
+    background: var(--yellow);
+    color: var(--void);
+  }
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .class-card {
+    background: var(--void);
+    color: var(--light);
+    border-radius: 28px;
+    padding: 30px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.35s var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .class-card:hover {
+    transform: translateY(-8px) rotate(-0.8deg);
+  }
+  .class-card h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .class-card p {
+    color: #ccc;
+    font-size: 0.94rem;
+  }
+  .class-card small {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  .class-card .media-box {
+    position: absolute;
+    inset: 0;
+    opacity: 0.42;
+    transition: opacity 0.5s, transform 0.6s;
+    z-index: 1;
+  }
+  .class-card:hover .media-box {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+  .class-card > *:not(.media-box) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Member & Owner Portal Showcase + Interactive Views */
+  .portal-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .phone-mockup {
+    width: min(300px, 76%);
+    aspect-ratio: 9 / 18;
+    margin: auto;
+    background: var(--surface);
+    border: 2px solid var(--border-y);
+    border-radius: 42px;
+    padding: 12px;
+    transform: rotate(4deg);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    transition: transform 0.4s var(--ease);
+  }
+  .phone-mockup:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .phone-screen {
+    height: 100%;
+    border-radius: 32px;
+    background: var(--void);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .phone-screen b {
+    color: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+  }
+  .phone-screen span {
+    background: var(--elevated);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border-left: 3px solid var(--yellow);
+  }
+
+  /* Inner Pages (Hub, Timetable, Member/Owner Portal) */
+  .inner-head {
+    padding-top: 140px;
+    padding-bottom: 36px;
+  }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .hub-card {
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+  .hub-card.yellow {
+    background: var(--yellow);
+    color: var(--void);
+  }
+  .field-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.76rem;
+    margin: 16px 0 6px;
+    text-transform: uppercase;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--elevated);
+    color: var(--light);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+  input[type="range"] {
+    accent-color: var(--void);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .calc-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .calc-metrics div {
+    background: var(--void);
+    color: var(--light);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+  }
+  .calc-metrics b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    color: var(--yellow);
+  }
+
+  .timetable-list {
+    display: grid;
+    gap: 10px;
+  }
+  .tt-row {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 18px 22px;
+    transition: 0.2s;
+  }
+  .tt-row:hover {
+    background: var(--yellow);
+    color: var(--void);
+  }
+  .tt-row b {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+  }
+  .tt-row small {
+    color: var(--muted);
+  }
+  .tt-row:hover small {
+    color: #333;
+  }
+
+  /* Portal Interactive Dashboard */
+  .portal-bar {
+    background: var(--yellow);
+    color: var(--void);
+    border-radius: 24px;
+    padding: 24px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .check-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--void);
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--yellow);
+  }
+  .check-row.done {
+    opacity: 0.55;
+    text-decoration: line-through;
+    border-left-color: #4ade80;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--void);
+    border-top: 1px solid var(--border);
+    padding: 72px 0 20px;
+    overflow: hidden;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .footer-grid h4 {
+    font-family: var(--font-display);
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .footer-grid a:not(.btn) {
+    display: block;
+    color: #ccc;
+    padding: 4px 0;
+  }
+  .footer-grid a:not(.btn):hover {
+    color: var(--yellow);
+  }
+  .watermark {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12.6vw, 16.5rem);
+    line-height: 0.85;
+    text-transform: uppercase;
+    color: var(--yellow);
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+    margin-top: 28px;
+  }
+
+  /* Join Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    place-items: center;
+    padding: 16px;
+  }
+  .modal-bg.open {
+    display: grid;
+  }
+  .modal-card {
+    background: var(--yellow);
+    color: var(--void);
+    border-radius: 28px;
+    padding: 32px;
+    max-width: 460px;
+    width: 100%;
+    position: relative;
+  }
+  .modal-card input,
+  .modal-card select {
+    background: #fff;
+    color: var(--void);
+    border: 0;
+  }
+  .modal-x {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--void);
+    color: var(--yellow);
+    font-weight: 800;
+  }
+
+  /* Scroll Reveal */
+  .rv {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: 0.95s var(--ease);
+  }
+  .rv.v {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 920px) {
+    nav.main-nav { display: none; }
+    .burger { display: grid; }
+    .clubs-grid,
+    .amenities-split,
+    .anatomy-box,
+    .classes-grid,
+    .portal-split,
+    .hub-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .gallery-strip .media-box:nth-child(even) { margin-top: 0; }
+    .tt-row { grid-template-columns: 80px 1fr; }
+    .tt-row .btn { display: none; }
+  }
 </style>
 </head>
 <body>
-<div id="cur"></div>
+
+<div id="cursor"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- PLAIN YELLOW START LOADING SCREEN WITH VECTOR MOTION -->
-<div id="loader" aria-label="Loading Body Engineers">
-  <div class="ld-in">
+<div id="be-loader" aria-label="Loading Body Engineers">
+  <div class="ld-box">
     <svg class="ld-svg" viewBox="0 0 260 180" fill="none">
-      <path d="M45 125 C 45 55, 215 55, 215 125" stroke="#0b0b0a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
-      <g class="ld-bar">
-        <rect x="32" y="86" width="196" height="8" rx="4" fill="#0b0b0a"/>
-        <rect x="44" y="66" width="10" height="48" rx="3" fill="#0b0b0a"/>
-        <rect x="58" y="56" width="14" height="68" rx="4" fill="#0b0b0a"/>
-        <rect x="188" y="56" width="14" height="68" rx="4" fill="#0b0b0a"/>
-        <rect x="206" y="66" width="10" height="48" rx="3" fill="#0b0b0a"/>
-        <polygon class="ld-hex" points="130,68 149,79 149,101 130,112 111,101 111,79" fill="#ffe000" stroke="#0b0b0a" stroke-width="5"/>
-        <circle cx="130" cy="90" r="6" fill="#0b0b0a"/>
+      <path d="M45 125 C 45 55, 215 55, 215 125" stroke="#080808" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <g class="ld-barbell">
+        <rect x="32" y="86" width="196" height="8" rx="4" fill="#080808"/>
+        <rect x="44" y="66" width="10" height="48" rx="3" fill="#080808"/>
+        <rect x="58" y="56" width="14" height="68" rx="4" fill="#080808"/>
+        <rect x="188" y="56" width="14" height="68" rx="4" fill="#080808"/>
+        <rect x="206" y="66" width="10" height="48" rx="3" fill="#080808"/>
+        <polygon class="ld-hex" points="130,68 149,79 149,101 130,112 111,101 111,79" fill="#ffe000" stroke="#080808" stroke-width="5"/>
+        <circle cx="130" cy="90" r="6" fill="#080808"/>
       </g>
-      <line class="ld-sh" x1="65" y1="146" x2="195" y2="146" stroke="#0b0b0a" stroke-width="4" stroke-linecap="round"/>
+      <line class="ld-shadow" x1="65" y1="146" x2="195" y2="146" stroke="#080808" stroke-width="4" stroke-linecap="round"/>
     </svg>
     <span class="ld-badge">BE</span>
-    <div class="h" style="font-size:clamp(1.8rem,4.5vw,2.6rem)">Body Engineers</div>
-    <div class="ld-bar-w"><div class="ld-bar-f" id="ldf"></div></div>
+    <div class="display" style="font-size:clamp(1.9rem,4.5vw,2.7rem)">Body Engineers</div>
+    <div class="ld-track"><div class="ld-fill" id="ldFill"></div></div>
   </div>
 </div>
 
 <div id="wipe"></div>
 
-<header>
+<!-- FIXED HEADER WITH GYM AUDIO SYNTH -->
+<header class="topbar">
   <a href="#/" class="logo">BE</a>
-  <nav id="nv">
+  <nav class="main-nav" id="mainNav">
     <a href="#/">Home</a>
     <a href="#/clubs">Clubs</a>
     <a href="#/classes">Classes</a>
     <a href="#/hub">Fitness Hub</a>
     <a href="#/timetable">Timetable</a>
+    <a href="#/portal">Member / Owner</a>
   </nav>
-  <div style="display:flex;gap:10px;align-items:center">
-    <button class="snd" id="sndBtn" aria-label="Toggle Gym Ambient Audio">
-      <span class="eq"><i></i><i></i><i></i><i></i></span>
-      <span id="sndTxt">Gym Beat</span>
+  <div class="header-right">
+    <button class="snd-btn" id="sndBtn" aria-label="Toggle Gym Ambient Audio">
+      <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
+      <span id="sndLabel">Gym Beat</span>
     </button>
-    <button class="btn" onclick="jn()" style="padding:12px 22px">Join</button>
-    <button class="bg" id="bgb" aria-label="Menu"><i></i><i></i></button>
+    <button class="btn" onclick="openJoin()" style="padding:12px 22px">Join</button>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><i></i><i></i></button>
   </div>
 </header>
 
-<div id="sheet">
+<!-- MOBILE NAVIGATION SHEET -->
+<div id="mobileSheet">
   <a href="#/">Home</a>
   <a href="#/clubs">Clubs</a>
   <a href="#/classes">Classes</a>
   <a href="#/hub">Fitness Hub</a>
   <a href="#/timetable">Timetable</a>
+  <a href="#/portal">Member / Owner</a>
 </div>
 
-<!-- HOME -->
+<!-- =========================================================================
+     PAGE 1: HOME (#/)
+========================================================================= -->
 <main class="pg" id="p-">
-  <!-- CLEAN HERO -->
+  <!-- CLEAN FULL-BLEED VIDEO HERO (NO RATING OR LOCATION DETAILS) -->
   <section class="hero">
-    <div class="bgm ph" data-i="a"></div>
-    <video id="hv" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85">
+    <div class="bg-fallback media-box" data-img="a"></div>
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85">
       <source src="https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4" type="video/mp4">
     </video>
-    <div class="mq"><div><span class="h">Train every day</span><span class="h o">Train every day</span><span class="h">Train every day</span><span class="h o">Train every day</span></div></div>
-    <div class="mq r" style="margin-top:-.1em"><div><span class="h o">Body Engineers</span><span class="h">Body Engineers</span><span class="h o">Body Engineers</span><span class="h">Body Engineers</span></div></div>
-    <div class="pad hs">
+    <div class="marquee-row">
       <div>
-        <h3>Engineered Strength &amp; Mobility</h3>
-        <h3 style="color:var(--y)">from 05:30am to 9:30pm</h3>
+        <span class="display">Train every day</span>
+        <span class="display stroke">Train every day</span>
+        <span class="display">Train every day</span>
+        <span class="display stroke">Train every day</span>
       </div>
-      <a class="btn" href="#" onclick="jn();return false">Sign up</a>
+    </div>
+    <div class="marquee-row rev" style="margin-top:-0.1em">
+      <div>
+        <span class="display stroke">Body Engineers</span>
+        <span class="display">Body Engineers</span>
+        <span class="display stroke">Body Engineers</span>
+        <span class="display">Body Engineers</span>
+      </div>
+    </div>
+    <div class="pad hero-foot">
+      <div>
+        <h3 style="font-size:clamp(1.05rem,2vw,1.4rem)">Engineered Strength &amp; Mobility</h3>
+        <h3 style="color:var(--yellow);font-size:clamp(1.05rem,2vw,1.4rem)">from 05:30am to 9:30pm</h3>
+      </div>
+      <a class="btn" href="#" onclick="openJoin();return false">Sign up</a>
     </div>
   </section>
 
-  <section class="yb">
-    <div class="pad band">
-      <h2 class="h">Train every day<br>on your club</h2>
-      <a class="btn k" href="#" onclick="jn();return false">Sign up</a>
+  <!-- YELLOW EDITORIAL MANIFESTO WITH INLINE AUTOPLAY VIDEO PILLS -->
+  <section class="yellow-band">
+    <div class="pad manifesto-pad">
+      <h2 class="manifesto-copy">
+        Personalized coaching
+        <span class="inline-vid-pill">
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4" type="video/mp4">
+          </video>
+        </span>
+        coaches that adapt to your needs
+        <span class="inline-vid-pill">
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-doing-kettlebell-exercises-in-gym-43482-large.mp4" type="video/mp4">
+          </video>
+        </span>
+        different workouts, one club.
+      </h2>
     </div>
   </section>
 
-  <!-- INTERACTIVE PHOTO + VIDEO GALLERY STRIP -->
-  <div class="gal" id="gal"></div>
+  <!-- DRAGGABLE PHOTO + VIDEO GALLERY STRIP -->
+  <div class="gallery-strip" id="galleryStrip"></div>
 
-  <!-- TWO CLUBS -->
+  <!-- TWO CLUBS IN COIMBATORE -->
   <section class="sec pad">
-    <h2 class="h t rv">Two clubs in Coimbatore.<br><span style="color:var(--y)">Get to know each one.</span></h2>
-    <div class="cc rv" id="hc"></div>
-    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+    <h2 class="title-mega rv">Two clubs in Coimbatore.<br><span style="color:var(--yellow)">Get to know each one.</span></h2>
+    <div class="clubs-grid rv" id="homeClubs"></div>
+    <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn" href="#/clubs">View all clubs</a>
-      <a class="btn l" href="#" onclick="jn();return false">Schedule a visit</a>
+      <a class="btn line" href="#" onclick="openJoin();return false">Schedule a visit</a>
     </div>
   </section>
 
-  <!-- WHAT YOU CAN FIND + INTERACTIVE ANATOMY VECTOR MAP + LIVE AUDIO DECK -->
-  <section class="sec pad" style="background:#121211">
-    <div class="am">
+  <!-- INTERACTIVE AMENITIES + ANATOMY VECTOR MAP + SOUNDSCAPE DECK -->
+  <section class="sec pad" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="amenities-split">
       <div>
-        <h2 class="h t rv" style="margin-bottom:24px">What you can find at Body Engineers</h2>
-        <ul id="amu"></ul>
+        <h2 class="title-mega rv" style="margin-bottom:24px">What you can find at Body Engineers</h2>
+        <ul class="amenities-list" id="amenitiesList"></ul>
       </div>
-      <div class="ph" id="ami">
-        <video id="amv" autoplay muted loop playsinline></video>
-        <div class="am-cap">
-          <b id="amt">Strength floor &amp; racks</b>
-          <p id="amp">Calibrated plates, Olympic power cages, and heavy dumbbell stations built for progressive overload.</p>
+      <div class="media-box amenity-stage" id="amenityStage">
+        <video id="amenityVideo" autoplay muted loop playsinline></video>
+        <div class="amenity-caption">
+          <b id="amenityTitle">Strength floor &amp; racks</b>
+          <p id="amenityDesc">Calibrated plates, Olympic power cages, and heavy dumbbell stations built for progressive overload.</p>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Muscle Group Vector Lab -->
-    <div class="m-wrap rv">
-      <div class="m-svg">
-        <svg viewBox="0 0 200 275" width="185" height="255">
-          <circle cx="100" cy="26" r="15" fill="#2b2b25"/>
-          <ellipse class="mz" data-m="shoulders" cx="62" cy="62" rx="16" ry="13"/>
-          <ellipse class="mz" data-m="shoulders" cx="138" cy="62" rx="16" ry="13"/>
-          <path class="mz on" data-m="chest" d="M74 56 H126 L122 90 H78 Z"/>
-          <rect class="mz" data-m="arms" x="42" y="76" width="16" height="52" rx="8"/>
-          <rect class="mz" data-m="arms" x="142" y="76" width="16" height="52" rx="8"/>
-          <rect class="mz" data-m="core" x="80" y="94" width="40" height="52" rx="6"/>
-          <rect class="mz" data-m="legs" x="72" y="152" width="24" height="84" rx="10"/>
-          <rect class="mz" data-m="legs" x="104" y="152" width="24" height="84" rx="10"/>
+    <!-- Interactive Target Muscle Vector Identification Lab -->
+    <div class="anatomy-box rv">
+      <div class="anatomy-stage">
+        <div class="side-pills">
+          <button class="on" id="btnFront" onclick="setBodySide('front')">ANTERIOR</button>
+          <button id="btnBack" onclick="setBodySide('back')">POSTERIOR</button>
+        </div>
+
+        <!-- Anterior SVG -->
+        <svg id="svgFront" viewBox="0 0 220 340" width="210" height="320">
+          <path d="M110,16 C122,16 130,25 130,36 C130,47 123,55 117,58 L120,68 L156,78 C170,82 178,96 175,116 L170,160 L176,208 L164,210 L156,164 L150,124 L146,180 L152,265 L146,334 L124,334 L118,268 L110,206 L102,268 L96,334 L74,334 L68,265 L74,180 L70,124 L64,164 L56,210 L44,208 L50,160 L45,116 C42,96 50,82 64,78 L100,68 L103,58 C97,55 90,47 90,36 C90,25 98,16 110,16 Z" fill="#1b1b18" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+          <path class="m-zone" data-m="shoulders" d="M66,79 C52,83 46,96 49,112 C57,110 64,102 67,90 Z"/>
+          <path class="m-zone" data-m="shoulders" d="M154,79 C168,83 174,96 171,112 C163,110 156,102 153,90 Z"/>
+          <path class="m-zone on" data-m="chest" d="M70,84 Q90,80 108,88 L108,116 Q86,121 68,109 Z"/>
+          <path class="m-zone on" data-m="chest" d="M150,84 Q130,80 112,88 L112,116 Q134,121 152,109 Z"/>
+          <path class="m-zone" data-m="arms" d="M49,115 C43,130 44,148 51,160 L61,155 C64,140 64,125 61,112 Z"/>
+          <path class="m-zone" data-m="arms" d="M171,115 C177,130 176,148 169,160 L159,155 C156,140 156,125 159,112 Z"/>
+          <path class="m-zone" data-m="core" d="M92,122 L128,122 L126,184 L94,184 Z"/>
+          <path class="m-zone" data-m="legs" d="M76,190 Q91,187 106,198 L102,268 Q88,272 76,264 Z"/>
+          <path class="m-zone" data-m="legs" d="M144,190 Q129,187 114,198 L118,268 Q132,272 144,264 Z"/>
         </svg>
-        <small style="color:var(--g);font-size:.75rem;margin-top:6px">Tap any muscle group</small>
+
+        <!-- Posterior SVG -->
+        <svg id="svgBack" viewBox="0 0 220 340" width="210" height="320" style="display:none">
+          <path d="M110,16 C122,16 130,25 130,36 C130,47 123,55 117,58 L120,68 L156,78 C170,82 178,96 175,116 L170,160 L176,208 L164,210 L156,164 L150,124 L146,180 L152,265 L146,334 L124,334 L118,268 L110,206 L102,268 L96,334 L74,334 L68,265 L74,180 L70,124 L64,164 L56,210 L44,208 L50,160 L45,116 C42,96 50,82 64,78 L100,68 L103,58 C97,55 90,47 90,36 C90,25 98,16 110,16 Z" fill="#1b1b18" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+          <path class="m-zone" data-m="traps" d="M110,65 L138,80 L127,118 L110,128 L93,118 L82,80 Z"/>
+          <path class="m-zone" data-m="lats" d="M70,104 L91,120 L106,164 L84,160 Q71,132 70,104 Z"/>
+          <path class="m-zone" data-m="lats" d="M150,104 L129,120 L114,164 L136,160 Q149,132 150,104 Z"/>
+          <path class="m-zone" data-m="triceps" d="M49,114 C43,130 44,148 51,160 L61,155 C64,140 64,125 60,111 Z"/>
+          <path class="m-zone" data-m="triceps" d="M171,114 C177,130 176,148 169,160 L159,155 C156,140 156,125 160,111 Z"/>
+          <path class="m-zone" data-m="glutes" d="M76,180 Q93,176 108,185 L106,258 L78,256 Z"/>
+          <path class="m-zone" data-m="glutes" d="M144,180 Q127,176 112,185 L114,258 L142,256 Z"/>
+        </svg>
+
+        <span class="mono" style="color:var(--yellow);margin-top:8px" id="mBadge">TARGET: PECTORALS (CHEST)</span>
       </div>
+
       <div>
-        <span style="color:var(--y);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em">Interactive Anatomy Lab</span>
-        <h3 class="h" id="mTitle" style="font-size:2.2rem;margin:6px 0 8px">Chest &amp; Upper Push</h3>
-        <p id="mDesc" style="color:#ccc">Controlled 30° incline pressing and full-stretch fly variations to maximize mechanical tension.</p>
-        <div class="m-drills" id="mDrills"></div>
+        <span class="mono" style="color:var(--yellow)">INTERACTIVE BIOMECHANICS LAB</span>
+        <h3 class="display" id="mTitle" style="font-size:clamp(1.8rem,3.5vw,2.7rem);margin:8px 0 10px">Chest &amp; Upper Push</h3>
+        <p id="mCue" style="color:#ccc;max-width:600px">Retract shoulder blades into the bench, maintain a 45° elbow tuck, and control a 3-second eccentric lower for maximum chest fiber recruitment.</p>
+        <div class="drills-grid" id="mDrills"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" onclick="syncDrillsToMember()">+ Sync Drills to Member Portal</button>
+          <a class="btn line" href="#/portal">Open Member Portal ↗</a>
+        </div>
+        <p id="syncToast" style="color:#4ade80;font-weight:700;font-size:0.86rem;margin-top:10px;display:none">✓ Drills added to Member Portal workout checklist!</p>
       </div>
     </div>
 
     <!-- Interactive Club Soundscape Console -->
-    <div class="dj-bar rv">
+    <div class="sound-deck rv">
       <div>
-        <span style="color:var(--y);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em">Club Audio Engine</span>
-        <h3 class="h" style="font-size:1.7rem;margin-top:4px">Training Floor Soundscape</h3>
+        <span class="mono" style="color:var(--yellow)">CLUB AUDIO ENGINE</span>
+        <h3 class="display" style="font-size:1.75rem;margin-top:4px">Training Floor Soundscape</h3>
       </div>
-      <div class="dj-waves" id="djWaves">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <div class="wave-bars" id="waveBars">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="tab on" id="modeHeavy" onclick="setAudioMode('heavy')">128 BPM Heavy Lift</button>
         <button class="tab" id="modeHiit" onclick="setAudioMode('hiit')">140 BPM HIIT Sprint</button>
-        <button class="btn" id="deckToggleBtn" onclick="toggleGymAudio()">Play Floor Audio</button>
+        <button class="btn" id="deckBtn" onclick="toggleGymAudio()">Play Floor Audio</button>
       </div>
     </div>
   </section>
 
-  <!-- CLASSES WITH VIDEO CARDS -->
-  <section class="sec pad yb">
-    <h2 class="h t rv">Classes</h2>
-    <p style="max-width:520px;margin:-14px 0 24px;font-weight:700">The most exciting classes, created by top coaches. No matter your goal, we can make it happen.</p>
-    <div class="tabs" id="ctabs"></div>
-    <div class="cl" id="cls"></div>
-    <a class="btn k" href="#/classes" style="margin-top:24px">All classes</a>
+  <!-- CLASSES WITH LIVE LOOPING VIDEOS -->
+  <section class="sec pad yellow-band">
+    <h2 class="title-mega rv">Classes</h2>
+    <p style="max-width:540px;margin:-16px 0 26px;font-weight:700">The most exciting classes, created by top coaches. No matter your goal, we can make it happen.</p>
+    <div class="tabs" id="homeClassTabs"></div>
+    <div class="classes-grid" id="homeClasses"></div>
+    <a class="btn dark" href="#/classes" style="margin-top:28px">All classes</a>
   </section>
 
-  <!-- MEMBER PORTAL -->
+  <!-- MEMBER & OWNER PORTAL PREVIEW -->
   <section class="sec pad">
-    <div class="app">
+    <div class="portal-split">
       <div class="rv">
-        <h2 class="h t">Member Portal</h2>
-        <p style="color:#ccc;max-width:440px;margin-bottom:24px">Book classes, open your personal workout plan and South Indian macro diet chart, and track every session in one place.</p>
-        <a class="btn" href="#" onclick="jn();return false">Know more</a>
+        <h2 class="title-mega">Member &amp;<br><span style="color:var(--yellow)">Owner Portal</span></h2>
+        <p style="color:#ccc;max-width:460px;margin-bottom:26px">Members log in to track daily workouts, check South Indian macro diet plans, and pay fees. Owners customize plans and broadcast updates live.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#/portal">Open Member / Owner Portal</a>
+          <button class="btn line" onclick="openJoin()">Book Free Trial</button>
+        </div>
       </div>
-      <div class="phone rv">
-        <div>
-          <b>Today</b>
-          <span>Incline dumbbell press 4×10</span>
-          <span>Lat pulldown 4×10</span>
-          <span>Goblet squats 3×12</span>
-          <b style="margin-top:8px">Diet</b>
+      <div class="phone-mockup rv">
+        <div class="phone-screen">
+          <b>Today's Split</b>
+          <span>Incline dumbbell press 4 × 10</span>
+          <span>Lat pulldown 4 × 10</span>
+          <span>Goblet squats 3 × 12</span>
+          <b style="margin-top:8px">Macro Diet</b>
           <span>Post-workout: 3 idlis + egg whites</span>
-          <span>Lunch: rice, chicken, dal, greens</span>
+          <span>Lunch: rice, grilled chicken, dal, greens</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOCIALS -->
-  <section class="sec pad yb">
-    <h2 class="h t">Keep up with all the latest on our socials</h2>
-    <div class="soc">
-      <a class="btn k" target="_blank" rel="noopener" href="https://wa.me/917418766621">WhatsApp</a>
-      <a class="btn k" href="#" onclick="return false">Instagram</a>
-      <a class="btn k" href="#" onclick="return false">YouTube</a>
+  <!-- SOCIALS BAND -->
+  <section class="sec pad yellow-band">
+    <h2 class="title-mega">Keep up with all the latest on our socials</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn dark" target="_blank" rel="noopener" href="https://wa.me/917418766621">WhatsApp</a>
+      <a class="btn dark" href="#/clubs">Instagram</a>
+      <a class="btn dark" href="#/hub">YouTube</a>
     </div>
   </section>
 </main>
 
-<!-- CLUBS -->
+<!-- =========================================================================
+     PAGE 2: CLUBS (#/clubs)
+========================================================================= -->
 <main class="pg" id="p-clubs">
-  <div class="pad ph-h"><h1 class="h t">Our clubs</h1></div>
-  <div class="pad" style="padding-bottom:80px"><div class="cc" id="cp"></div></div>
+  <div class="pad inner-head"><h1 class="title-mega">Our clubs</h1></div>
+  <div class="pad" style="padding-bottom:84px"><div class="clubs-grid" id="clubsPageGrid"></div></div>
 </main>
 
-<!-- CLASSES -->
+<!-- =========================================================================
+     PAGE 3: CLASSES (#/classes)
+========================================================================= -->
 <main class="pg" id="p-classes">
-  <div class="pad ph-h"><h1 class="h t">Classes</h1></div>
-  <div class="pad" style="padding-bottom:80px"><div class="cl" id="cp2"></div></div>
+  <div class="pad inner-head"><h1 class="title-mega">Classes</h1></div>
+  <div class="pad" style="padding-bottom:84px"><div class="classes-grid" id="classesPageGrid"></div></div>
 </main>
 
-<!-- FITNESS HUB -->
+<!-- =========================================================================
+     PAGE 4: FITNESS HUB (#/hub)
+========================================================================= -->
 <main class="pg" id="p-hub">
-  <div class="pad ph-h"><h1 class="h t">Fitness Hub</h1></div>
-  <div class="pad" style="padding-bottom:80px">
-    <div class="hubg">
-      <div class="bx">
-        <h3 class="h" style="color:var(--y);font-size:2rem;margin-bottom:12px">Workout of the day</h3>
-        <div class="tabs" id="wd"></div>
-        <div class="big" id="wt" style="color:var(--y)"></div>
-        <p id="wb" style="margin-top:14px;color:#ccc"></p>
-        <div style="margin-top:26px;padding-top:20px;border-top:1px solid #333">
-          <label style="margin-top:0">Interval timer (with audio chime)</label>
-          <div class="big" id="td">01:30</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-            <button class="btn l" onclick="st(20)">20s</button>
-            <button class="btn l" onclick="st(60)">60s</button>
-            <button class="btn l" onclick="st(90)">90s</button>
-            <button class="btn" id="tsb">Start</button>
+  <div class="pad inner-head"><h1 class="title-mega">Fitness Hub</h1></div>
+  <div class="pad" style="padding-bottom:84px">
+    <div class="hub-grid">
+      <div class="hub-card">
+        <h3 class="display" style="color:var(--yellow);font-size:2.1rem;margin-bottom:14px">Workout of the day</h3>
+        <div class="tabs dark-tabs" id="wodDayTabs"></div>
+        <div class="display" id="wodTitle" style="color:var(--yellow);font-size:clamp(2rem,4vw,3.4rem);margin-top:8px"></div>
+        <p id="wodBody" style="margin-top:14px;color:#ccc;font-size:1.05rem"></p>
+
+        <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border)">
+          <span class="mono" style="color:var(--yellow)">FLOOR INTERVAL TIMER (WITH AUDIO CHIME)</span>
+          <div class="display" id="timerDisplay" style="font-size:clamp(2.6rem,5vw,4.2rem);margin:8px 0 14px">01:30</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn line" onclick="setTimer(20)">20s Tabata</button>
+            <button class="btn line" onclick="setTimer(60)">60s EMOM</button>
+            <button class="btn line" onclick="setTimer(90)">90s Rest</button>
+            <button class="btn" id="timerStartBtn">Start Timer</button>
           </div>
         </div>
       </div>
 
-      <div class="bx y">
-        <h3 class="h" style="font-size:2rem;margin-bottom:6px">Macro calculator</h3>
-        <label>Weight <span id="wv">68</span> kg</label>
-        <input type="range" id="w" min="35" max="150" value="68">
-        <label>Height <span id="hv">172</span> cm</label>
-        <input type="range" id="h" min="130" max="210" value="172">
-        <label>Goal</label>
-        <select id="g">
-          <option value="gain">Lean muscle gain</option>
-          <option value="loss">Fat loss</option>
-          <option value="rec">Recomp</option>
+      <div class="hub-card yellow">
+        <h3 class="display" style="font-size:2.1rem;margin-bottom:6px">Macro calculator</h3>
+        <label class="field-label">Weight <span id="wVal">68</span> kg</label>
+        <input type="range" id="wRange" min="35" max="150" value="68">
+        <label class="field-label">Height <span id="hVal">172</span> cm</label>
+        <input type="range" id="hRange" min="130" max="210" value="172">
+        <label class="field-label">Goal</label>
+        <select id="goalSel" style="background:var(--void);color:var(--light)">
+          <option value="gain">Lean muscle gain (+320 kcal)</option>
+          <option value="loss">Fat loss (-400 kcal)</option>
+          <option value="rec">Body recomp &amp; mobility</option>
         </select>
-        <div class="rs">
-          <div><b id="bmi"></b>BMI</div>
-          <div><b id="kc"></b>kcal/day</div>
-          <div><b id="pr"></b>protein</div>
+        <div class="calc-metrics">
+          <div><b id="bmiVal">23.0</b>BMI</div>
+          <div><b id="kcalVal">2,496</b>kcal/day</div>
+          <div><b id="proVal">136g</b>protein</div>
         </div>
-        <p id="pd" style="font-weight:700;margin-bottom:16px"></p>
-        <button class="btn k" onclick="jn()">Claim free trial</button>
+        <p id="planNote" style="font-weight:700;margin-bottom:18px"></p>
+        <button class="btn dark" onclick="openJoin()">Claim free trial</button>
       </div>
     </div>
   </div>
 </main>
 
-<!-- TIMETABLE -->
+<!-- =========================================================================
+     PAGE 5: TIMETABLE (#/timetable)
+========================================================================= -->
 <main class="pg" id="p-timetable">
-  <div class="pad ph-h">
-    <h1 class="h t">Timetable</h1>
-    <div class="tabs k" id="td1"></div>
-    <div class="tabs k" id="td2"></div>
+  <div class="pad inner-head">
+    <h1 class="title-mega">Timetable</h1>
+    <div class="tabs dark-tabs" id="ttDays"></div>
+    <div class="tabs dark-tabs" id="ttFilters"></div>
   </div>
-  <div class="pad" style="padding-bottom:80px"><div class="tt" id="tt"></div></div>
+  <div class="pad" style="padding-bottom:84px"><div class="timetable-list" id="ttRows"></div></div>
+</main>
+
+<!-- =========================================================================
+     PAGE 6: MEMBER & OWNER PORTAL (#/portal)
+========================================================================= -->
+<main class="pg" id="p-portal">
+  <div class="pad inner-head">
+    <h1 class="title-mega">Athlete &amp; Owner Portal</h1>
+    <div class="tabs dark-tabs">
+      <button class="tab on" id="tabMemberView" onclick="switchPortalRole('member')">Member Portal</button>
+      <button class="tab" id="tabOwnerView" onclick="switchPortalRole('owner')">Owner Studio</button>
+    </div>
+  </div>
+
+  <div class="pad" style="padding-bottom:84px">
+    <!-- Member View -->
+    <div id="memberRolePane">
+      <div class="portal-bar">
+        <div>
+          <span class="mono" style="font-weight:700">ACTIVE ATHLETE PASS</span>
+          <h2 class="display" id="mPortalName" style="font-size:2rem;margin-top:4px">LAKSHMI K.P.</h2>
+          <p id="mPortalGoal" style="font-weight:700;font-size:0.9rem">Goal: Lean Weight Gain (+3 kg) • Next Fee Due: 05 Jan 2027</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <select id="memberSwitchSel" onchange="changeActiveMember(this.value)" style="background:var(--void);color:var(--yellow);font-weight:700;min-width:200px"></select>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h3 class="display" style="color:var(--yellow);font-size:1.5rem">Assigned Workout Split</h3>
+            <span class="mono" id="mProgressPct" style="background:var(--yellow);color:var(--void);padding:4px 10px;border-radius:99px;font-weight:700">0% DONE</span>
+          </div>
+          <div id="mExerciseChecklist"></div>
+        </div>
+
+        <div class="hub-card">
+          <h3 class="display" style="color:var(--yellow);font-size:1.5rem;margin-bottom:14px">South Indian Macro Diet Plan</h3>
+          <div id="mDietCards"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Studio View -->
+    <div id="ownerRolePane" style="display:none">
+      <div class="portal-bar">
+        <div>
+          <span class="mono" style="font-weight:700">OWNER &amp; HEAD COACH COMMAND</span>
+          <h2 class="display" style="font-size:2rem;margin-top:4px">CURATE MEMBER PLANS</h2>
+        </div>
+        <button class="btn dark" onclick="resetDemoStore()">Reset Demo Data</button>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-card">
+          <h3 class="display" style="color:var(--yellow);font-size:1.5rem;margin-bottom:10px">Edit Member Program &amp; Diet</h3>
+          <label class="field-label">Select Member</label>
+          <select id="ownerMemberSel" onchange="loadOwnerEditor()"></select>
+
+          <label class="field-label">Goal &amp; Milestone</label>
+          <input type="text" id="ownerGoalInp">
+
+          <label class="field-label">Workout Exercises (one per line)</label>
+          <textarea id="ownerExArea" rows="4"></textarea>
+
+          <label class="field-label">Diet Meals (Meal | Food items)</label>
+          <textarea id="ownerDietArea" rows="4"></textarea>
+
+          <button class="btn" style="width:100%;margin-top:16px" onclick="saveOwnerChanges()">Publish Live to Member Portal ✓</button>
+          <p id="ownerSavedMsg" style="color:#4ade80;font-weight:700;font-size:0.86rem;margin-top:10px;display:none">✓ Saved &amp; synced to Member Portal!</p>
+        </div>
+
+        <div class="hub-card">
+          <h3 class="display" style="color:var(--yellow);font-size:1.5rem;margin-bottom:10px">Add New Member</h3>
+          <form onsubmit="createNewMember(event)">
+            <label class="field-label">Full Name</label>
+            <input type="text" id="newMemName" placeholder="e.g., Vignesh R." required>
+            <label class="field-label">Branch</label>
+            <select id="newMemBranch">
+              <option>NGGO Colony</option>
+              <option>Saravanampatti</option>
+            </select>
+            <label class="field-label">Primary Goal</label>
+            <input type="text" id="newMemGoal" placeholder="Lean Gain / Fat Loss" required>
+            <button type="submit" class="btn" style="width:100%;margin-top:18px">+ Create Member Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <!-- FOOTER -->
 <footer>
   <div class="pad">
-    <div class="fg">
+    <div class="footer-grid">
       <div>
         <h4>Join Body Engineers</h4>
-        <p style="color:#ccc;margin-bottom:16px">It's not just fitness. It's living fully.</p>
-        <a class="btn" href="#" onclick="jn();return false">Join now</a>
+        <p style="color:#ccc;margin-bottom:18px">It's not just fitness. It's living fully.</p>
+        <a class="btn" href="#" onclick="openJoin();return false">Join now</a>
       </div>
       <div>
         <h4>Pages</h4>
@@ -438,6 +1544,7 @@ input,select{width:100%;padding:14px;border-radius:14px;border:0;background:#252
         <a href="#/classes">Classes</a>
         <a href="#/hub">Fitness Hub</a>
         <a href="#/timetable">Timetable</a>
+        <a href="#/portal">Member / Owner</a>
       </div>
       <div>
         <h4>Clubs</h4>
@@ -446,303 +1553,752 @@ input,select{width:100%;padding:14px;border-radius:14px;border:0;background:#252
         <a target="_blank" rel="noopener" href="https://wa.me/917418766621">+91 74187 66621</a>
       </div>
     </div>
-    <p style="color:#777;font-size:.8rem">© 2026 Body Engineers Fitclub, Coimbatore · Closed Sundays</p>
+    <p style="color:#777;font-size:0.82rem">© 2026 Body Engineers Fitclub, Coimbatore · Closed Sundays</p>
   </div>
-  <div class="wm" aria-hidden="true">Body Engineers</div>
+  <div class="watermark" aria-hidden="true">Body Engineers</div>
 </footer>
 
-<!-- JOIN MODAL -->
-<div class="mb" id="mb">
-  <form class="md" id="mf">
-    <button type="button" class="x" onclick="mc()" aria-label="Close">×</button>
-    <h3 class="h" style="font-size:2.2rem;margin-bottom:6px">Join or schedule a visit</h3>
-    <p style="font-weight:700">We confirm your slot on WhatsApp.</p>
-    <label>Name</label><input id="n" required>
-    <label>Phone</label><input id="p" type="tel" required>
-    <label>Club</label><select id="b"><option>NGGO Colony</option><option>Saravanampatti</option></select>
-    <label>Goal</label><select id="gl"><option>Hybrid / fat loss</option><option>Strength &amp; hypertrophy</option><option>Mobility &amp; 1-on-1</option></select>
-    <button class="btn k" style="margin-top:20px;width:100%;justify-content:center">Send on WhatsApp</button>
+<!-- JOIN / TRIAL BOOKING MODAL -->
+<div class="modal-bg" id="joinModal">
+  <form class="modal-card" id="joinForm">
+    <button type="button" class="modal-x" onclick="closeJoin()" aria-label="Close">×</button>
+    <h3 class="display" style="font-size:2.1rem;margin-bottom:6px">Join or schedule a visit</h3>
+    <p style="font-weight:700;font-size:0.92rem">We confirm your coached session on WhatsApp.</p>
+    <label class="field-label">Name</label>
+    <input id="jName" required>
+    <label class="field-label">Phone</label>
+    <input id="jPhone" type="tel" required>
+    <label class="field-label">Club</label>
+    <select id="jBranch">
+      <option>NGGO Colony</option>
+      <option>Saravanampatti</option>
+    </select>
+    <label class="field-label">Goal</label>
+    <select id="jGoal">
+      <option>Hybrid / fat loss</option>
+      <option>Strength &amp; hypertrophy</option>
+      <option>Mobility &amp; 1-on-1</option>
+    </select>
+    <button class="btn dark" style="margin-top:20px;width:100%">Send on WhatsApp ↗</button>
   </form>
 </div>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
 
-/* 1. Plain Yellow Start Loading Screen */
-function dismissLoader(){
-  const l=$('#loader'),f=$('#ldf');
-  if(!l||l.dataset.done)return;
-  l.dataset.done='1';
-  let p=0;
-  const iv=setInterval(()=>{
-    p+=25;
-    if(f)f.style.width=Math.min(p,100)+'%';
-    if(p>=100){
-      clearInterval(iv);
-      setTimeout(()=>{
-        l.classList.add('gone');
-        setTimeout(()=>l.remove(),900);
-      },220);
-    }
-  },120);
-}
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',dismissLoader);
-}else{
-  dismissLoader();
-}
-setTimeout(dismissLoader,1200);
-
-/* 2. Magnetic Studio Cursor */
-const curEl=$('#cur');
-if(curEl){
-  addEventListener('pointermove',e=>{curEl.style.left=e.clientX+'px';curEl.style.top=e.clientY+'px'});
-  document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.club,.cd,.mz,#amu li'))curEl.classList.add('big');else curEl.classList.remove('big')});
-}
-
-/* 3. Web Audio API Gym Beat & Reactive Visualizer */
-let audioCtx=null,beatOn=false,beatTimer=null,step=0,audioMode='heavy';
-function playTone(freq,dur,type='sine',vol=0.14){
-  try{
-    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==='suspended')audioCtx.resume();
-    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
-    if(freq<=130)o.frequency.exponentialRampToValueAtTime(36,audioCtx.currentTime+dur);
-    g.gain.setValueAtTime(vol,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
-    o.connect(g);g.connect(audioCtx.destination);
-    o.start();o.stop(audioCtx.currentTime+dur);
-  }catch(e){}
-}
-function pulseWaves(active){
-  $$('#djWaves span').forEach(bar=>{
-    bar.style.height=active?(Math.floor(Math.random()*28)+8)+'px':'8px';
-  });
-}
-function setAudioMode(mode){
-  audioMode=mode;
-  $('#modeHeavy').classList.toggle('on',mode==='heavy');
-  $('#modeHiit').classList.toggle('on',mode==='hiit');
-  if(beatOn){toggleGymAudio();toggleGymAudio();}
-}
-function toggleGymAudio(){
-  const btn=$('#sndBtn'),txt=$('#sndTxt'),deckBtn=$('#deckToggleBtn');
-  if(beatOn){
-    beatOn=false;clearInterval(beatTimer);btn.classList.remove('on');txt.textContent='Gym Beat';
-    if(deckBtn)deckBtn.textContent='Play Floor Audio';
-    pulseWaves(false);
-  }else{
-    beatOn=true;btn.classList.add('on');txt.textContent='Beat Live';
-    if(deckBtn)deckBtn.textContent='Pause Floor Audio';
-    step=0;
-    const tempo=audioMode==='hiit'?210:235;
-    const tick=()=>{
-      if(step%4===0)playTone(audioMode==='hiit'?125:108,0.22,'sine',0.28);
-      if(step%4===2)playTone(230,0.12,'triangle',0.13);
-      if(step%8===6)playTone(330,0.15,'sawtooth',0.04);
-      playTone(step%2===0?880:1320,0.04,'square',0.025);
-      pulseWaves(true);
-      step++;
-    };
-    tick();
-    beatTimer=setInterval(tick,tempo);
+  /* 1. Plain Yellow Start Loading Screen (Reliable Immediate + Failsafe Dismissal) */
+  function finishLoader() {
+    const loader = $('#be-loader');
+    const fill = $('#ldFill');
+    if (!loader || loader.dataset.done) return;
+    loader.dataset.done = '1';
+    let pct = 0;
+    const iv = setInterval(() => {
+      pct += 25;
+      if (fill) fill.style.width = Math.min(pct, 100) + '%';
+      if (pct >= 100) {
+        clearInterval(iv);
+        setTimeout(() => {
+          loader.classList.add('exit');
+          setTimeout(() => loader.remove(), 850);
+        }, 200);
+      }
+    }, 110);
   }
-}
-$('#sndBtn').onclick=toggleGymAudio;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', finishLoader);
+  } else {
+    finishLoader();
+  }
+  setTimeout(finishLoader, 1100);
 
-/* 4. Responsive Photos & Looping Gym Videos */
-const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=80`;
-const IM={
-  a:U('1534438327276-14e5300c3a48'),
-  b:U('1517836357463-d25dfeac3438'),
-  c:U('1571019613454-1cb2f99b2d8b'),
-  d:U('1581009146145-b5ef050c2e1e'),
-  e:U('1599058917212-d750089bc07e'),
-  f:U('1554244933-d876deb6b2ff'),
-  g:U('1552674605-db6ffd4facb5'),
-  h:U('1544367567-0f2fcb009e0b')
-};
-const VID={
-  ropes:'https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4',
-  deadlift:'https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4',
-  kb:'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-kettlebell-exercises-in-gym-43482-large.mp4',
-  athlete:'https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-in-gym-43479-large.mp4'
-};
-const FB="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffe000' fill-opacity='.9'%3E%3Crect x='55' y='45' width='90' height='10' rx='5'/%3E%3Crect x='38' y='26' width='14' height='48' rx='4'/%3E%3Crect x='148' y='26' width='14' height='48' rx='4'/%3E%3Crect x='24' y='36' width='10' height='28' rx='3'/%3E%3Crect x='166' y='36' width='10' height='28' rx='3'/%3E%3C/g%3E%3C/svg%3E\")";
-const paint=r=>(r||document).querySelectorAll('[data-i]').forEach(e=>{
-  e.style.backgroundImage=`url(${IM[e.dataset.i]}),${FB},repeating-linear-gradient(135deg,#26251d 0 14px,#1d1c16 14px 28px)`;
-  e.style.backgroundSize='cover,38% auto,auto';
-  e.style.backgroundPosition='center';
-  e.style.backgroundRepeat='no-repeat,no-repeat,repeat';
-});
+  /* 2. Magnetic Studio Cursor */
+  const cursor = $('#cursor');
+  if (cursor) {
+    addEventListener('pointermove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a,button,.club-card,.class-card,.m-zone,.amenities-list li')) {
+        cursor.classList.add('active');
+      } else {
+        cursor.classList.remove('active');
+      }
+    });
+  }
 
-const CL=[
-  ['NGGO Colony','Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Coimbatore 641017','a','NGGO+colony'],
-  ['Saravanampatti','396, Merkku Thottam, Thudiyalur–Saravanampatti Rd, Coimbatore 641035','d','Saravanampatti']
-];
-const CS=[
-  ['Hybrid 50/50','Half progressive strength, half metabolic conditioning. Built for fat loss, stamina and lean muscle.','60 min · All levels','e',VID.ropes],
-  ['Strength','Barbell and dumbbell compounds with hands-on form coaching for clean muscle gain.','60 min · Coach supervised','b',VID.deadlift],
-  ['Mobility','Thoracic, hip and shoulder work with kettlebell control for pain-free movement.','45 min · Beginner to athlete','c',VID.kb]
-];
+  /* 3. Web Audio API Gym Beat & Soundscape Synthesizer */
+  let audioCtx = null;
+  let beatPlaying = false;
+  let beatInterval = null;
+  let beatStep = 0;
+  let audioTempoMode = 'heavy';
 
-const clubCard=c=>`<a class="club" href="#/clubs"><div class="ph" data-i="${c[2]}"></div><div><h3 class="h">${c[0]}</h3><p>${c[1]}</p><span class="btn">Explore club</span></div></a>`;
-$('#hc').innerHTML=CL.map(clubCard).join('');
-$('#cp').innerHTML=CL.map(c=>`<div class="club" style="aspect-ratio:auto;min-height:520px"><div class="ph" data-i="${c[2]}"></div><div><h3 class="h">${c[0]}</h3><p>${c[1]}</p><p style="color:var(--y);font-weight:800">Mon–Sat · 5:30am–12pm &amp; 4:30–9:30pm</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Body+Engineers+Fitclub+${c[3]}+Coimbatore">Directions</a><a class="btn l" href="#" onclick="jn();return false">Schedule a visit</a></div></div></div>`).join('');
+  function playSynthTone(freq, dur, type = 'sine', vol = 0.14) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (freq <= 135) {
+        osc.frequency.exponentialRampToValueAtTime(36, audioCtx.currentTime + dur);
+      }
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
 
-const cardC=c=>`<div class="cd"><div class="ph" data-i="${c[3]}"><video autoplay muted loop playsinline><source src="${c[4]}" type="video/mp4"></video></div><div><small>${c[2]}</small><h3 class="h" style="margin-top:8px">${c[0]}</h3></div><p>${c[1]}</p></div>`;
-$('#cp2').innerHTML=CS.map(cardC).join('');
+  function animateWaveBars(active) {
+    $$('#waveBars span').forEach((bar) => {
+      bar.style.height = active ? (Math.floor(Math.random() * 28) + 8) + 'px' : '8px';
+    });
+  }
 
-/* Gallery Mix: Photos + Live Autoplay Video Cards */
-const GAL_ITEMS=[
-  {i:'a',t:'Strength Floor'},
-  {i:'e',t:'Battle Ropes',v:VID.ropes},
-  {i:'b',t:'Heavy Compounds',v:VID.deadlift},
-  {i:'c',t:'Mobility Turf',v:VID.kb},
-  {i:'d',t:'Dumbbell Arena'},
-  {i:'f',t:'Transformations'},
-  {i:'g',t:'Athletic Conditioning',v:VID.athlete},
-  {i:'h',t:'1-on-1 Coaching'}
-];
-$('#gal').innerHTML=GAL_ITEMS.concat(GAL_ITEMS).map(x=>`<div class="ph" data-i="${x.i}">${x.v?`<video autoplay muted loop playsinline><source src="${x.v}" type="video/mp4"></video>`:''}<span class="tag">${x.t}</span></div>`).join('');
-
-/* Interactive Amenities with Video/Photo Switcher */
-const AM=[
-  ['Strength floor & racks','a',VID.deadlift,'Calibrated plates, Olympic power cages, and heavy dumbbell stations built for progressive overload.'],
-  ['Free-weight dumbbell arena','d','','Full dumbbell rack and adjustable benches engineered for hypertrophy and unilateral balance.'],
-  ['Mobility turf','c',VID.kb,'Dedicated turf for thoracic openers, hip capsule work, and kettlebell flow.'],
-  ['Hybrid metcon deck','e',VID.ropes,'High-output battle ropes, rowing ergs, and sled lanes for metabolic conditioning.'],
-  ['1-on-1 personal coaching','h','','Custom workout programming and South Indian macro nutrition synced to your Member Portal.']
-];
-$('#amu').innerHTML=AM.map((a,i)=>`<li data-idx="${i}" class="${i?'':'on'}">${a[0]}</li>`).join('');
-function am(idx){
-  const item=AM[idx],box=$('#ami'),vid=$('#amv');
-  box.dataset.i=item[1];paint(box.parentNode);
-  $('#amt').textContent=item[0];$('#amp').textContent=item[3];
-  if(item[2]){vid.src=item[2];vid.style.display='block';vid.play().catch(()=>{})}
-  else{vid.pause();vid.style.display='none'}
-}
-$$('#amu li').forEach(l=>{l.onmouseenter=l.onclick=()=>{$$('#amu li').forEach(x=>x.classList.remove('on'));l.classList.add('on');am(+l.dataset.idx)}});
-am(0);
-
-/* Interactive Anatomy Vector Selector */
-const MD={
-  chest:{t:'Chest & Upper Push',d:'Controlled 30° incline pressing and full-stretch fly variations to maximize mechanical tension.',dr:[['Incline DB Press','4 × 8–10'],['Flat Barbell Bench','3 × 8'],['Seated Cable Fly','3 × 15']]},
-  shoulders:{t:'3D Deltoid Complex',d:'Strict lateral raise volume paired with overhead pressing for wide clavicular framing.',dr:[['Seated Overhead Press','4 × 8–10'],['Cable Lateral Raise','4 × 15'],['Reverse Pec-Deck','3 × 15']]},
-  arms:{t:'Biceps & Triceps',d:'Incline supinated curls and overhead tricep extensions for complete arm thickness.',dr:[['Incline DB Curl','3 × 12'],['Overhead Rope Ext.','4 × 12'],['Hammer Curls','3 × 12']]},
-  core:{t:'Core Stability & Bracing',d:'Weighted spinal flexion and anti-rotation holds for trunk power.',dr:[['Weighted Cable Crunch','4 × 15'],['Hanging Leg Raises','3 × 12'],['Plank Hold','3 × 60s']]},
-  legs:{t:'Quads & Posterior Chain',d:'Deep knee-flexion squats and controlled leg presses for lower-body mass.',dr:[['High-Bar Squat','4 × 6–8'],['Leg Press','3 × 12'],['Seated Leg Curl','3 × 15']]}
-};
-function setM(k){
-  $$('.mz').forEach(z=>z.classList.toggle('on',z.dataset.m===k));
-  const d=MD[k];$('#mTitle').textContent=d.t;$('#mDesc').textContent=d.d;
-  $('#mDrills').innerHTML=d.dr.map(x=>`<div class="m-drill"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
-  playTone(520,0.06,'sine',0.06);
-}
-$$('.mz').forEach(z=>z.onclick=()=>setM(z.dataset.m));setM('chest');
-
-/* Class Tabs on Home */
-function ct(i){$$('#ctabs .tab').forEach((t,j)=>t.classList.toggle('on',i===j));$('#cls').innerHTML=(i===0?CS:[CS[i-1]]).map(cardC).join('');paint($('#cls'))}
-$('#ctabs').innerHTML=['All',...CS.map(c=>c[0])].map((n,i)=>`<button class="tab" onclick="ct(${i})">${n}</button>`).join('');ct(0);
-
-/* Router */
-let cur=null;
-function route(){
-  const h=(location.hash.replace('#/','')||'');
-  const id='p-'+(['clubs','classes','hub','timetable'].includes(h)?h:'');
-  if(id===cur)return;
-  const go=()=>{
-    $$('.pg').forEach(p=>p.classList.toggle('on',p.id===id));
-    cur=id;
-    $$('#nv a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+(id==='p-'?'':id.slice(2))));
-    scrollTo(0,0);paint();$('#sheet').classList.remove('o');rv();
-  };
-  if(!cur){go();return}
-  const w=$('#wipe');w.className='in';
-  setTimeout(()=>{go();w.className='out';setTimeout(()=>w.className='',460)},470);
-}
-addEventListener('hashchange',route);
-$('#bgb').onclick=()=>$('#sheet').classList.toggle('o');
-
-/* Reveal */
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
-function rv(){$$('.rv:not(.v)').forEach(e=>io.observe(e))}
-
-/* Gallery Drag + Auto Drift */
-const gl=$('#gal');let dn=false,sx=0,sl=0,hov=false;
-gl.onpointerdown=e=>{dn=true;sx=e.clientX;sl=gl.scrollLeft;gl.style.cursor='grabbing'};
-addEventListener('pointerup',()=>{dn=false;gl.style.cursor='grab'});
-gl.onpointermove=e=>{if(dn)gl.scrollLeft=sl-(e.clientX-sx)};
-gl.onmouseenter=()=>hov=true;gl.onmouseleave=()=>hov=false;
-(function d(){if(!hov&&!dn&&matchMedia('(prefers-reduced-motion:no-preference)').matches){gl.scrollLeft+=.7;if(gl.scrollLeft>=gl.scrollWidth/2)gl.scrollLeft=0}requestAnimationFrame(d)})();
-
-/* Timetable */
-const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat'],SL={'Strength':['6:00','8:00','10:00','17:00','18:30','20:00'],'Mobility':['7:00','10:30','17:30','19:30'],'Hybrid 50/50':['6:30','9:00','18:00','20:15']};
-const DUR={'Strength':60,'Mobility':45,'Hybrid 50/50':60};
-let td=Math.max(0,Math.min(5,(new Date().getDay()+6)%7)),tf='All';
-$('#td1').innerHTML=DAYS.map((d,i)=>`<button class="tab" data-d="${i}">${d}</button>`).join('');
-$('#td2').innerHTML=['All','Strength','Mobility','Hybrid 50/50'].map(f=>`<button class="tab" data-f="${f}">${f}</button>`).join('');
-function tt(){
-  $$('#td1 .tab').forEach(t=>t.classList.toggle('on',+t.dataset.d===td));
-  $$('#td2 .tab').forEach(t=>t.classList.toggle('on',t.dataset.f===tf));
-  let rows=[];Object.keys(SL).forEach(c=>{if(tf==='All'||tf===c)SL[c].forEach(t=>rows.push([t,c]))});
-  rows.sort((a,b)=>(parseInt(a[0])<6?parseInt(a[0])+12:parseInt(a[0]))*60+ +a[0].split(':')[1]-((parseInt(b[0])<6?parseInt(b[0])+12:parseInt(b[0]))*60+ +b[0].split(':')[1]));
-  $('#tt').innerHTML=rows.map((r,i)=>{const h=parseInt(r[0]);return`<div class="tr" style="animation-delay:${i*30}ms"><b>${r[0]}${h<12&&h>=5?'am':'pm'}</b><div>${r[1]}<br><small>${DUR[r[1]]} min · both clubs</small></div><a class="btn" href="#" onclick="jn('${r[1]} ${DAYS[td]} ${r[0]}');return false">Book</a></div>`}).join('');
-}
-$$('#td1 .tab').forEach(t=>t.onclick=()=>{td=+t.dataset.d;tt()});
-$$('#td2 .tab').forEach(t=>t.onclick=()=>{tf=t.dataset.f;tt()});tt();
-
-/* Fitness Hub + Audio Interval Timer */
-const WD=[
-  ['Hybrid 50/50','8–10 dual KB gorilla row, 12 goblet reverse lunges, 10 incline dumbbell press. Then AMRAP 12: 20 cal row, 20 medball squats, 20 burpees.'],
-  ['Engine & lower power','4×6 back squat, 3×10 Romanian deadlift. Then EMOM 16: row, KB swings, box step-overs.'],
-  ['Back & metcon','4×10 lat pulldown, 3×10 chest-supported row. Then 4 rounds: 200m sprint, 15 KB deadlifts, 20s ropes.'],
-  ['Upper athletic','3×10 flat dumbbell press, 3×12 single-arm KB row. Then AMRAP 14: snatches, push-ups, sled.'],
-  ['Deadlift grind','4×5 deadlift, 3×10 split squats. Then 3 rounds: wall balls, swings, plank.'],
-  ['Club throwdown','Coach-led technique work, then partner AMRAP 20 on row, swings, lunges and ropes.']
-];
-let wi=td;$('#wd').innerHTML=DAYS.map((d,i)=>`<button class="tab" data-w="${i}">${d}</button>`).join('');
-function wr(){$$('#wd .tab').forEach(t=>t.classList.toggle('on',+t.dataset.w===wi));$('#wt').textContent=WD[wi][0];$('#wb').textContent=WD[wi][1]}
-$$('#wd .tab').forEach(t=>t.onclick=()=>{wi=+t.dataset.w;wr()});wr();
-
-let ts=90,ti=null;const rd=()=>$('#td').textContent=String(ts/60|0).padStart(2,'0')+':'+String(ts%60).padStart(2,'0');
-function st(s){clearInterval(ti);ti=null;ts=s;$('#tsb').textContent='Start';rd();playTone(660,0.08,'sine',0.1)}
-$('#tsb').onclick=()=>{
-  if(ti){clearInterval(ti);ti=null;$('#tsb').textContent='Resume';return}
-  if(!ts)st(90);
-  $('#tsb').textContent='Pause';playTone(880,0.12,'triangle',0.15);
-  ti=setInterval(()=>{
-    ts--;rd();
-    if(ts<=3&&ts>0)playTone(660,0.1,'sine',0.15);
-    if(ts<=0){
-      clearInterval(ti);ti=null;$('#tsb').textContent='Time up';
-      playTone(1046,0.4,'triangle',0.25);
-      navigator.vibrate&&navigator.vibrate(300);
+  function setAudioMode(mode) {
+    audioTempoMode = mode;
+    $('#modeHeavy').classList.toggle('on', mode === 'heavy');
+    $('#modeHiit').classList.toggle('on', mode === 'hiit');
+    if (beatPlaying) {
+      toggleGymAudio();
+      toggleGymAudio();
     }
-  },1000);
-};
+  }
 
-function calc(){
-  const w=+$('#w').value,h=+$('#h').value,g=$('#g').value;$('#wv').textContent=w;$('#hv').textContent=h;
-  let k=w*32,p=w*2,d='Maintenance calories with joint mobility and hybrid training.';
-  if(g==='gain'){k+=320;d='+320 kcal surplus with 4 strength sessions a week.'}
-  if(g==='loss'){k=Math.max(1450,k-400);p=w*2.1;d='−400 kcal with strength plus metabolic finishers.'}
-  $('#bmi').textContent=(w/(h/100)**2).toFixed(1);$('#kc').textContent=Math.round(k).toLocaleString();$('#pr').textContent=Math.round(p)+'g';$('#pd').textContent=d;
-}
-$$('#w,#h,#g').forEach(e=>e.oninput=calc);calc();
+  function toggleGymAudio() {
+    const sndBtn = $('#sndBtn');
+    const sndLabel = $('#sndLabel');
+    const deckBtn = $('#deckBtn');
+    if (beatPlaying) {
+      beatPlaying = false;
+      clearInterval(beatInterval);
+      sndBtn.classList.remove('on');
+      sndLabel.textContent = 'Gym Beat';
+      if (deckBtn) deckBtn.textContent = 'Play Floor Audio';
+      animateWaveBars(false);
+    } else {
+      beatPlaying = true;
+      sndBtn.classList.add('on');
+      sndLabel.textContent = 'Beat Live';
+      if (deckBtn) deckBtn.textContent = 'Pause Floor Audio';
+      beatStep = 0;
+      const ms = audioTempoMode === 'hiit' ? 210 : 235;
+      const tick = () => {
+        if (beatStep % 4 === 0) playSynthTone(audioTempoMode === 'hiit' ? 128 : 108, 0.22, 'sine', 0.28);
+        if (beatStep % 4 === 2) playSynthTone(230, 0.12, 'triangle', 0.13);
+        if (beatStep % 8 === 6) playSynthTone(330, 0.15, 'sawtooth', 0.04);
+        playSynthTone(beatStep % 2 === 0 ? 880 : 1320, 0.04, 'square', 0.025);
+        animateWaveBars(true);
+        beatStep++;
+      };
+      tick();
+      beatInterval = setInterval(tick, ms);
+    }
+  }
+  $('#sndBtn').onclick = toggleGymAudio;
 
-/* Modal */
-function jn(n){$('#mb').classList.add('o');$('#mf').dataset.n=n||'';$('#n').focus();playTone(580,0.09,'sine',0.1)}
-function mc(){$('#mb').classList.remove('o')}
-$('#mb').onclick=e=>{if(e.target===e.currentTarget)mc()};addEventListener('keydown',e=>{if(e.key==='Escape')mc()});
-$('#mf').onsubmit=e=>{
-  e.preventDefault();
-  const m=`Hi Body Engineers! I'd like to join / visit.\nName: ${$('#n').value}\nPhone: ${$('#p').value}\nClub: ${$('#b').value}\nGoal: ${$('#gl').value}${e.target.dataset.n?'\nClass: '+e.target.dataset.n:''}`;
-  open('https://wa.me/917418766621?text='+encodeURIComponent(m),'_blank','noopener');mc();
-};
+  /* 4. Media Library (Responsive Unsplash Photos + Mixkit Gym Videos) */
+  const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=80`;
+  const IMAGES = {
+    a: U('1534438327276-14e5300c3a48'),
+    b: U('1517836357463-d25dfeac3438'),
+    c: U('1571019613454-1cb2f99b2d8b'),
+    d: U('1581009146145-b5ef050c2e1e'),
+    e: U('1599058917212-d750089bc07e'),
+    f: U('1554244933-d876deb6b2ff'),
+    g: U('1552674605-db6ffd4facb5'),
+    h: U('1544367567-0f2fcb009e0b')
+  };
+  const VIDEOS = {
+    ropes: 'https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4',
+    deadlift: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4',
+    kettlebell: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-kettlebell-exercises-in-gym-43482-large.mp4',
+    athlete: 'https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-in-gym-43479-large.mp4'
+  };
 
-route();rv();
+  function paintMedia(root) {
+    (root || document).querySelectorAll('[data-img]').forEach((el) => {
+      el.style.backgroundImage = `url(${IMAGES[el.dataset.img]}), linear-gradient(135deg, #26251d, #121210)`;
+    });
+  }
+
+  /* 5. Clubs & Classes Rendering */
+  const CLUBS = [
+    ['NGGO Colony', 'Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Coimbatore 641017', 'a', 'NGGO+colony'],
+    ['Saravanampatti', '396, Merkku Thottam, Thudiyalur–Saravanampatti Rd, Coimbatore 641035', 'd', 'Saravanampatti']
+  ];
+  const CLASSES = [
+    ['Hybrid 50/50', 'Half progressive strength, half metabolic conditioning. Built for fat loss, stamina and lean muscle.', '60 MIN · ALL LEVELS', 'e', VIDEOS.ropes],
+    ['Strength', 'Barbell and dumbbell compounds with hands-on form coaching for clean muscle gain.', '60 MIN · COACH SUPERVISED', 'b', VIDEOS.deadlift],
+    ['Mobility', 'Thoracic, hip and shoulder work with kettlebell control for pain-free movement.', '45 MIN · BEGINNER TO ATHLETE', 'c', VIDEOS.kettlebell]
+  ];
+
+  $('#homeClubs').innerHTML = CLUBS.map((c) => `
+    <a class="club-card" href="#/clubs">
+      <div class="media-box" data-img="${c[2]}"></div>
+      <div>
+        <h3>${c[0]}</h3>
+        <p>${c[1]}</p>
+        <span class="btn">Explore club</span>
+      </div>
+    </a>
+  `).join('');
+
+  $('#clubsPageGrid').innerHTML = CLUBS.map((c) => `
+    <div class="club-card" style="aspect-ratio:auto;min-height:520px">
+      <div class="media-box" data-img="${c[2]}"></div>
+      <div>
+        <h3>${c[0]}</h3>
+        <p>${c[1]}</p>
+        <p style="color:var(--yellow);font-weight:800">Mon–Sat · 5:30am–12pm &amp; 4:30–9:30pm</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Body+Engineers+Fitclub+${c[3]}+Coimbatore">Directions ↗</a>
+          <button class="btn line" onclick="openJoin()">Schedule a visit</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const renderClassCard = (c) => `
+    <div class="class-card">
+      <div class="media-box" data-img="${c[3]}">
+        <video autoplay muted loop playsinline><source src="${c[4]}" type="video/mp4"></video>
+      </div>
+      <div>
+        <small>${c[2]}</small>
+        <h3 style="margin-top:8px">${c[0]}</h3>
+      </div>
+      <p>${c[1]}</p>
+    </div>
+  `;
+
+  $('#classesPageGrid').innerHTML = CLASSES.map(renderClassCard).join('');
+
+  function filterHomeClasses(idx) {
+    $$('#homeClassTabs .tab').forEach((t, j) => t.classList.toggle('on', idx === j));
+    $('#homeClasses').innerHTML = (idx === 0 ? CLASSES : [CLASSES[idx - 1]]).map(renderClassCard).join('');
+    paintMedia($('#homeClasses'));
+  }
+  $('#homeClassTabs').innerHTML = ['All', ...CLASSES.map((c) => c[0])].map((name, i) => `<button class="tab" onclick="filterHomeClasses(${i})">${name}</button>`).join('');
+  filterHomeClasses(0);
+
+  /* 6. Gallery Strip (Photos + Live Autoplay Videos) */
+  const GALLERY_ITEMS = [
+    { i: 'a', tag: 'Strength Floor' },
+    { i: 'e', tag: 'Battle Ropes', v: VIDEOS.ropes },
+    { i: 'b', tag: 'Heavy Compounds', v: VIDEOS.deadlift },
+    { i: 'c', tag: 'Mobility Turf', v: VIDEOS.kettlebell },
+    { i: 'd', tag: 'Dumbbell Arena' },
+    { i: 'f', tag: 'Transformations' },
+    { i: 'g', tag: 'Athletic Conditioning', v: VIDEOS.athlete },
+    { i: 'h', tag: '1-on-1 Coaching' }
+  ];
+  $('#galleryStrip').innerHTML = GALLERY_ITEMS.concat(GALLERY_ITEMS).map((item) => `
+    <div class="media-box" data-img="${item.i}">
+      ${item.v ? `<video autoplay muted loop playsinline><source src="${item.v}" type="video/mp4"></video>` : ''}
+      <span class="gal-chip">${item.tag}</span>
+    </div>
+  `).join('');
+
+  /* 7. Interactive Amenities Stage */
+  const AMENITIES = [
+    ['Strength floor & racks', 'a', VIDEOS.deadlift, 'Calibrated plates, Olympic power cages, and heavy dumbbell stations built for progressive overload.'],
+    ['Free-weight dumbbell arena', 'd', '', 'Full dumbbell rack and adjustable benches engineered for hypertrophy and unilateral balance.'],
+    ['Mobility turf', 'c', VIDEOS.kettlebell, 'Dedicated turf for thoracic openers, hip capsule work, and kettlebell flow.'],
+    ['Hybrid metcon deck', 'e', VIDEOS.ropes, 'High-output battle ropes, rowing ergs, and sled lanes for metabolic conditioning.'],
+    ['1-on-1 personal coaching', 'h', '', 'Custom workout programming and South Indian macro nutrition synced to your Member Portal.']
+  ];
+  $('#amenitiesList').innerHTML = AMENITIES.map((a, i) => `<li data-idx="${i}" class="${i ? '' : 'on'}">${a[0]}</li>`).join('');
+
+  function selectAmenity(idx) {
+    const item = AMENITIES[idx];
+    const stage = $('#amenityStage');
+    const vid = $('#amenityVideo');
+    stage.dataset.img = item[1];
+    paintMedia(stage.parentNode);
+    $('#amenityTitle').textContent = item[0];
+    $('#amenityDesc').textContent = item[3];
+    if (item[2]) {
+      vid.src = item[2];
+      vid.style.display = 'block';
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+      vid.style.display = 'none';
+    }
+  }
+  $$('#amenitiesList li').forEach((li) => {
+    li.onmouseenter = li.onclick = () => {
+      $$('#amenitiesList li').forEach((x) => x.classList.remove('on'));
+      li.classList.add('on');
+      selectAmenity(+li.dataset.idx);
+    };
+  });
+  selectAmenity(0);
+
+  /* 8. Interactive Anatomy Vector Identification Lab */
+  const MUSCLE_DB = {
+    chest: {
+      side: 'front',
+      badge: 'TARGET: PECTORALS (CHEST)',
+      title: 'Chest & Upper Push',
+      cue: 'Retract shoulder blades into the bench, maintain a 45° elbow tuck, and control a 3-second eccentric lower for maximum chest fiber recruitment.',
+      drills: [['Incline Dumbbell Press', '4 SETS × 8–10 REPS'], ['Flat Barbell Bench', '3 SETS × 8 REPS'], ['Seated Cable Fly', '3 SETS × 15 REPS']]
+    },
+    shoulders: {
+      side: 'front',
+      badge: 'TARGET: DELTOIDS (SHOULDERS)',
+      title: '3D Deltoid Complex',
+      cue: 'Warm up rotator cuffs first, then prioritize strict lateral raise volume and overhead pressing for wide clavicular framing.',
+      drills: [['Seated Overhead Press', '4 SETS × 8–10 REPS'], ['Cable Lateral Raises', '4 SETS × 15 REPS'], ['Reverse Pec-Deck Fly', '3 SETS × 15 REPS']]
+    },
+    arms: {
+      side: 'front',
+      badge: 'TARGET: BICEPS & FOREARMS',
+      title: 'Biceps & Brachialis',
+      cue: 'Pin elbows slightly forward of the torso and avoid momentum swing at the bottom of every curl.',
+      drills: [['Incline Dumbbell Curl', '3 SETS × 10–12 REPS'], ['Rope Hammer Curls', '3 SETS × 12 REPS'], ['Heavy Farmer Carries', '3 SETS × 30 METERS']]
+    },
+    core: {
+      side: 'front',
+      badge: 'TARGET: CORE & OBLIQUES',
+      title: 'Core Bracing & Anti-Rotation',
+      cue: 'Exhale hard to lock ribs down toward pelvis before initiating leg raises or Pallof presses.',
+      drills: [['Weighted Cable Crunch', '4 SETS × 15 REPS'], ['Hanging Leg Raises', '3 SETS × 12 REPS'], ['RKC Hardstyle Plank', '3 SETS × 45 SEC']]
+    },
+    legs: {
+      side: 'front',
+      badge: 'TARGET: QUADRICEPS',
+      title: 'Quads & Knee Resilience',
+      cue: 'Drive knees smoothly over second and third toes with full foot tripod pressure after 5 minutes of ankle mobility.',
+      drills: [['High-Bar Back Squat', '4 SETS × 6–8 REPS'], ['Bulgarian Split Squat', '3 SETS × 10/LEG'], ['Seated Leg Extension', '3 SETS × 15 REPS']]
+    },
+    traps: {
+      side: 'back',
+      badge: 'TARGET: TRAPS & REAR DELTS',
+      title: 'Posture & Rear Deltoids',
+      cue: 'Lead with the elbows and pull toward the forehead on face pulls to reverse rounded desk shoulders.',
+      drills: [['Rope Face Pulls', '4 SETS × 15 REPS'], ['Rear Delt Dumbbell Fly', '3 SETS × 15 REPS'], ['Dumbbell Shrugs', '3 SETS × 12 REPS']]
+    },
+    lats: {
+      side: 'back',
+      badge: 'TARGET: LATISSIMUS DORSI',
+      title: 'Lats & Thoracic Extension',
+      cue: 'Depress shoulders away from ears first, then drive elbows down toward your back pockets.',
+      drills: [['Wide-Grip Lat Pulldown', '4 SETS × 8–10 REPS'], ['Single-Arm DB Row', '3 SETS × 10/SIDE'], ['Straight-Arm Pullover', '3 SETS × 15 REPS']]
+    },
+    triceps: {
+      side: 'back',
+      badge: 'TARGET: TRICEPS BRACHII',
+      title: 'Triceps Lockout Power',
+      cue: 'Keep upper arms locked vertically during overhead extensions to fully stretch the long head.',
+      drills: [['Overhead Rope Extension', '4 SETS × 12 REPS'], ['Close-Grip Bench Press', '3 SETS × 10 REPS'], ['Cable Pressdowns', '3 SETS × 15 REPS']]
+    },
+    glutes: {
+      side: 'back',
+      badge: 'TARGET: GLUTES & HAMSTRINGS',
+      title: 'Posterior Hinge Engine',
+      cue: 'Push hips straight back with a neutral spine until hamstrings reach full tension, then drive hips through.',
+      drills: [['Romanian Deadlift', '4 SETS × 8 REPS'], ['Barbell Hip Thrusts', '3 SETS × 10 REPS'], ['Seated Hamstring Curl', '3 SETS × 12–15 REPS']]
+    }
+  };
+
+  let activeMuscleKey = 'chest';
+
+  function setBodySide(side) {
+    $('#btnFront').classList.toggle('on', side === 'front');
+    $('#btnBack').classList.toggle('on', side === 'back');
+    $('#svgFront').style.display = side === 'front' ? 'block' : 'none';
+    $('#svgBack').style.display = side === 'back' ? 'block' : 'none';
+  }
+
+  function selectMuscleZone(key) {
+    const data = MUSCLE_DB[key];
+    if (!data) return;
+    activeMuscleKey = key;
+    setBodySide(data.side);
+    $$('.m-zone').forEach((z) => z.classList.toggle('on', z.dataset.m === key));
+    $('#mBadge').textContent = data.badge;
+    $('#mTitle').textContent = data.title;
+    $('#mCue').textContent = data.cue;
+    $('#mDrills').innerHTML = data.drills.map((d) => `<div class="drill-card"><b>${d[0]}</b><small>${d[1]}</small></div>`).join('');
+    playSynthTone(540, 0.06, 'sine', 0.06);
+  }
+  $$('.m-zone').forEach((z) => (z.onclick = () => selectMuscleZone(z.dataset.m)));
+  selectMuscleZone('chest');
+
+  /* 9. Member & Owner Portal LocalStorage State */
+  const DEFAULT_MEMBERS = {
+    'BE-101': {
+      id: 'BE-101',
+      name: 'Lakshmi K.P.',
+      branch: 'NGGO Colony',
+      goal: 'Lean Weight Gain (+3 kg) • Next Fee Due: 05 Jan 2027',
+      exercises: [
+        { text: 'Incline Dumbbell Press — 4 × 10 Reps', done: true },
+        { text: 'Lat Pulldown (Wide Grip) — 4 × 10 Reps', done: false },
+        { text: 'Goblet Squats + Ankle Mobility — 3 × 12 Reps', done: false }
+      ],
+      diet: [
+        { time: '06:00 AM • PRE-WORKOUT', food: '1 Banana + 5 Soaked Almonds + Black Coffee' },
+        { time: '08:30 AM • POST-WORKOUT', food: '4 Egg Whites + 3 Idlis with Sambar & Peanut Chutney' },
+        { time: '01:30 PM • LUNCH', food: 'Steamed Rice, 150g Grilled Chicken / Paneer, Dal & Greens' }
+      ]
+    },
+    'BE-102': {
+      id: 'BE-102',
+      name: 'Arjun V.',
+      branch: 'Saravanampatti',
+      goal: 'Athletic Strength & Fat Loss (-6.5 kg)',
+      exercises: [
+        { text: 'Thoracic Mobility Flow — 10 Mins', done: true },
+        { text: 'Barbell Back Squat — 4 × 8 Reps', done: false },
+        { text: 'Kettlebell Swings + Battle Ropes — 5 Rounds', done: false }
+      ],
+      diet: [
+        { time: '08:30 AM • BREAKFAST', food: '4 Whole Egg Omelette + 2 Multigrain Toasts' },
+        { time: '01:30 PM • LUNCH', food: 'Red Rice, 180g Chicken Breast / Fish Curry & Stir-Fried Veggies' },
+        { time: '08:30 PM • DINNER', food: '2 Ragi Dosas + Grilled Paneer & Vegetable Soup' }
+      ]
+    }
+  };
+
+  let membersStore = JSON.parse(localStorage.getItem('be_ultra_members')) || JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+  let currentMemberId = 'BE-101';
+
+  function saveStore() {
+    localStorage.setItem('be_ultra_members', JSON.stringify(membersStore));
+  }
+
+  function syncDrillsToMember() {
+    const data = MUSCLE_DB[activeMuscleKey];
+    if (!data) return;
+    const m = membersStore[currentMemberId];
+    data.drills.forEach((d) => {
+      const label = `${d[0]} — ${d[1]}`;
+      if (!m.exercises.some((x) => x.text === label)) {
+        m.exercises.push({ text: label, done: false });
+      }
+    });
+    saveStore();
+    renderPortalUI();
+    const toast = $('#syncToast');
+    toast.style.display = 'block';
+    setTimeout(() => (toast.style.display = 'none'), 3500);
+  }
+
+  function switchPortalRole(role) {
+    $('#tabMemberView').classList.toggle('on', role === 'member');
+    $('#tabOwnerView').classList.toggle('on', role === 'owner');
+    $('#memberRolePane').style.display = role === 'member' ? 'block' : 'none';
+    $('#ownerRolePane').style.display = role === 'owner' ? 'block' : 'none';
+    if (role === 'owner') loadOwnerEditor();
+  }
+
+  function changeActiveMember(id) {
+    currentMemberId = id;
+    renderPortalUI();
+  }
+
+  function renderPortalUI() {
+    const memSel = $('#memberSwitchSel');
+    const ownSel = $('#ownerMemberSel');
+    if (memSel) memSel.innerHTML = '';
+    if (ownSel) ownSel.innerHTML = '';
+    Object.values(membersStore).forEach((m) => {
+      if (memSel) memSel.add(new Option(`${m.name} (${m.branch})`, m.id, false, m.id === currentMemberId));
+      if (ownSel) ownSel.add(new Option(`${m.name} (${m.branch})`, m.id));
+    });
+
+    const m = membersStore[currentMemberId];
+    if (!m) return;
+    $('#mPortalName').textContent = m.name.toUpperCase();
+    $('#mPortalGoal').textContent = m.goal;
+    const done = m.exercises.filter((x) => x.done).length;
+    const pct = m.exercises.length ? Math.round((done / m.exercises.length) * 100) : 0;
+    $('#mProgressPct').textContent = `${pct}% DONE`;
+
+    $('#mExerciseChecklist').innerHTML = m.exercises.map((ex, i) => `
+      <div class="check-row ${ex.done ? 'done' : ''}">
+        <span style="font-weight:600;font-size:0.92rem">${ex.text}</span>
+        <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleCheck(${i})" style="width:20px;height:20px;accent-color:var(--yellow);cursor:pointer">
+      </div>
+    `).join('');
+
+    $('#mDietCards').innerHTML = m.diet.map((d) => `
+      <div style="background:var(--void);padding:14px;border-radius:14px;margin-bottom:10px;border:1px solid var(--border)">
+        <b class="mono" style="color:var(--yellow);display:block;margin-bottom:4px">${d.time}</b>
+        <p style="font-size:0.9rem;color:#ddd">${d.food}</p>
+      </div>
+    `).join('');
+  }
+
+  function toggleCheck(idx) {
+    membersStore[currentMemberId].exercises[idx].done = !membersStore[currentMemberId].exercises[idx].done;
+    saveStore();
+    renderPortalUI();
+  }
+
+  function loadOwnerEditor() {
+    const id = $('#ownerMemberSel').value || currentMemberId;
+    const m = membersStore[id];
+    if (!m) return;
+    $('#ownerGoalInp').value = m.goal;
+    $('#ownerExArea').value = m.exercises.map((e) => e.text).join('\n');
+    $('#ownerDietArea').value = m.diet.map((d) => `${d.time} | ${d.food}`).join('\n');
+  }
+
+  function saveOwnerChanges() {
+    const id = $('#ownerMemberSel').value;
+    const m = membersStore[id];
+    if (!m) return;
+    m.goal = $('#ownerGoalInp').value.trim();
+    m.exercises = $('#ownerExArea').value.split('\n').map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }));
+    m.diet = $('#ownerDietArea').value.split('\n').map((s) => s.trim()).filter(Boolean).map((line) => {
+      const parts = line.split('|');
+      return { time: (parts[0] || 'MEAL').trim(), food: (parts[1] || line).trim() };
+    });
+    saveStore();
+    currentMemberId = id;
+    renderPortalUI();
+    const msg = $('#ownerSavedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => (msg.style.display = 'none'), 3500);
+  }
+
+  function createNewMember(e) {
+    e.preventDefault();
+    const name = $('#newMemName').value.trim();
+    const branch = $('#newMemBranch').value;
+    const goal = $('#newMemGoal').value.trim();
+    const id = 'BE-' + (100 + Object.keys(membersStore).length + 1);
+    membersStore[id] = {
+      id,
+      name,
+      branch,
+      goal,
+      exercises: [{ text: 'Full Body Mobility Warmup — 10 Mins', done: false }, { text: 'Compound Strength Circuit — 3 × 10', done: false }],
+      diet: [{ time: 'BREAKFAST', food: '3 Egg Whites / Paneer + Idli with Sambar' }, { time: 'LUNCH & DINNER', food: 'Balanced Protein + Complex Carbs + Greens' }]
+    };
+    saveStore();
+    currentMemberId = id;
+    renderPortalUI();
+    loadOwnerEditor();
+    $('#newMemName').value = '';
+    $('#newMemGoal').value = '';
+  }
+
+  function resetDemoStore() {
+    membersStore = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+    saveStore();
+    renderPortalUI();
+    loadOwnerEditor();
+  }
+
+  renderPortalUI();
+
+  /* 10. Router & Scroll Reveal */
+  let activePageId = null;
+  function route() {
+    const hash = location.hash.replace('#/', '') || '';
+    const id = 'p-' + (['clubs', 'classes', 'hub', 'timetable', 'portal'].includes(hash) ? hash : '');
+    if (id === activePageId) return;
+    const applyPage = () => {
+      $$('.pg').forEach((p) => p.classList.toggle('on', p.id === id));
+      activePageId = id;
+      $$('#mainNav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#/' + (id === 'p-' ? '' : id.slice(2))));
+      scrollTo(0, 0);
+      paintMedia();
+      $('#mobileSheet').classList.remove('open');
+      observeReveals();
+    };
+    if (!activePageId) {
+      applyPage();
+      return;
+    }
+    const wipe = $('#wipe');
+    wipe.className = 'in';
+    setTimeout(() => {
+      applyPage();
+      wipe.className = 'out';
+      setTimeout(() => (wipe.className = ''), 440);
+    }, 440);
+  }
+  addEventListener('hashchange', route);
+  $('#burgerBtn').onclick = () => $('#mobileSheet').classList.toggle('open');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('v');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  function observeReveals() {
+    $$('.rv:not(.v)').forEach((el) => io.observe(el));
+  }
+
+  /* 11. Draggable Auto-Scroll Gallery */
+  const gal = $('#galleryStrip');
+  let isDown = false, startX = 0, startScroll = 0, isHover = false;
+  gal.onpointerdown = (e) => { isDown = true; startX = e.clientX; startScroll = gal.scrollLeft; gal.style.cursor = 'grabbing'; };
+  addEventListener('pointerup', () => { isDown = false; gal.style.cursor = 'grab'; });
+  gal.onpointermove = (e) => { if (isDown) gal.scrollLeft = startScroll - (e.clientX - startX); };
+  gal.onmouseenter = () => (isHover = true);
+  gal.onmouseleave = () => (isHover = false);
+  (function drift() {
+    if (!isHover && !isDown && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      gal.scrollLeft += 0.7;
+      if (gal.scrollLeft >= gal.scrollWidth / 2) gal.scrollLeft = 0;
+    }
+    requestAnimationFrame(drift);
+  })();
+
+  /* 12. Timetable */
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const SLOTS = {
+    Strength: ['6:00', '8:00', '10:00', '17:00', '18:30', '20:00'],
+    Mobility: ['7:00', '10:30', '17:30', '19:30'],
+    'Hybrid 50/50': ['6:30', '9:00', '18:00', '20:15']
+  };
+  const DUR = { Strength: 60, Mobility: 45, 'Hybrid 50/50': 60 };
+  let ttDay = Math.max(0, Math.min(5, (new Date().getDay() + 6) % 7));
+  let ttFilter = 'All';
+
+  $('#ttDays').innerHTML = DAYS.map((d, i) => `<button class="tab" data-d="${i}">${d}</button>`).join('');
+  $('#ttFilters').innerHTML = ['All', 'Strength', 'Mobility', 'Hybrid 50/50'].map((f) => `<button class="tab" data-f="${f}">${f}</button>`).join('');
+
+  function renderTimetable() {
+    $$('#ttDays .tab').forEach((t) => t.classList.toggle('on', +t.dataset.d === ttDay));
+    $$('#ttFilters .tab').forEach((t) => t.classList.toggle('on', t.dataset.f === ttFilter));
+    let rows = [];
+    Object.keys(SLOTS).forEach((cls) => {
+      if (ttFilter === 'All' || ttFilter === cls) SLOTS[cls].forEach((time) => rows.push([time, cls]));
+    });
+    rows.sort((a, b) => {
+      const toMin = (s) => {
+        const [h, m] = s.split(':').map(Number);
+        return (h < 6 ? h + 12 : h) * 60 + m;
+      };
+      return toMin(a[0]) - toMin(b[0]);
+    });
+    $('#ttRows').innerHTML = rows.map((r) => {
+      const h = parseInt(r[0], 10);
+      return `<div class="tt-row"><b>${r[0]}${h < 12 && h >= 5 ? 'am' : 'pm'}</b><div><strong>${r[1]}</strong><br><small>${DUR[r[1]]} min · both clubs</small></div><button class="btn" onclick="openJoin('${r[1]} ${DAYS[ttDay]} ${r[0]}')">Book</button></div>`;
+    }).join('');
+  }
+  $$('#ttDays .tab').forEach((t) => (t.onclick = () => { ttDay = +t.dataset.d; renderTimetable(); }));
+  $$('#ttFilters .tab').forEach((t) => (t.onclick = () => { ttFilter = t.dataset.f; renderTimetable(); }));
+  renderTimetable();
+
+  /* 13. Fitness Hub (WOD + Audio Timer + Macro Calculator) */
+  const WODS = [
+    ['Hybrid 50/50', '8–10 dual KB gorilla row, 12 goblet reverse lunges, 10 incline dumbbell press. Then AMRAP 12: 20 cal row, 20 medball squats, 20 burpees.'],
+    ['Engine & lower power', '4×6 back squat, 3×10 Romanian deadlift. Then EMOM 16: row, KB swings, box step-overs.'],
+    ['Back & metcon', '4×10 lat pulldown, 3×10 chest-supported row. Then 4 rounds: 200m sprint, 15 KB deadlifts, 20s ropes.'],
+    ['Upper athletic', '3×10 flat dumbbell press, 3×12 single-arm KB row. Then AMRAP 14: snatches, push-ups, sled.'],
+    ['Deadlift grind', '4×5 deadlift, 3×10 split squats. Then 3 rounds: wall balls, swings, plank.'],
+    ['Club throwdown', 'Coach-led technique work, then partner AMRAP 20 on row, swings, lunges and ropes.']
+  ];
+  let wodIdx = ttDay;
+  $('#wodDayTabs').innerHTML = DAYS.map((d, i) => `<button class="tab" data-w="${i}">${d}</button>`).join('');
+  function renderWod() {
+    $$('#wodDayTabs .tab').forEach((t) => t.classList.toggle('on', +t.dataset.w === wodIdx));
+    $('#wodTitle').textContent = WODS[wodIdx][0];
+    $('#wodBody').textContent = WODS[wodIdx][1];
+  }
+  $$('#wodDayTabs .tab').forEach((t) => (t.onclick = () => { wodIdx = +t.dataset.w; renderWod(); }));
+  renderWod();
+
+  let timerSec = 90, timerIv = null;
+  const drawTimer = () => ($('#timerDisplay').textContent = String((timerSec / 60) | 0).padStart(2, '0') + ':' + String(timerSec % 60).padStart(2, '0'));
+  function setTimer(s) {
+    clearInterval(timerIv);
+    timerIv = null;
+    timerSec = s;
+    $('#timerStartBtn').textContent = 'Start Timer';
+    drawTimer();
+    playSynthTone(660, 0.08, 'sine', 0.1);
+  }
+  $('#timerStartBtn').onclick = () => {
+    if (timerIv) {
+      clearInterval(timerIv);
+      timerIv = null;
+      $('#timerStartBtn').textContent = 'Resume';
+      return;
+    }
+    if (!timerSec) setTimer(90);
+    $('#timerStartBtn').textContent = 'Pause';
+    playSynthTone(880, 0.12, 'triangle', 0.15);
+    timerIv = setInterval(() => {
+      timerSec--;
+      drawTimer();
+      if (timerSec <= 3 && timerSec > 0) playSynthTone(660, 0.1, 'sine', 0.16);
+      if (timerSec <= 0) {
+        clearInterval(timerIv);
+        timerIv = null;
+        $('#timerStartBtn').textContent = 'Time Up!';
+        playSynthTone(1046, 0.45, 'triangle', 0.25);
+        if (navigator.vibrate) navigator.vibrate(300);
+      }
+    }, 1000);
+  };
+
+  function updateMacros() {
+    const w = +$('#wRange').value;
+    const h = +$('#hRange').value;
+    const g = $('#goalSel').value;
+    $('#wVal').textContent = w;
+    $('#hVal').textContent = h;
+    let kcal = w * 32;
+    let pro = w * 2;
+    let note = 'Maintenance calories with joint mobility and hybrid training.';
+    if (g === 'gain') {
+      kcal += 320;
+      note = '+320 kcal surplus with 4 strength sessions a week.';
+    } else if (g === 'loss') {
+      kcal = Math.max(1450, kcal - 400);
+      pro = w * 2.1;
+      note = '−400 kcal deficit with strength plus metabolic finishers.';
+    }
+    $('#bmiVal').textContent = (w / (h / 100) ** 2).toFixed(1);
+    $('#kcalVal').textContent = Math.round(kcal).toLocaleString();
+    $('#proVal').textContent = Math.round(pro) + 'g';
+    $('#planNote').textContent = note;
+  }
+  $$('#wRange,#hRange,#goalSel').forEach((el) => (el.oninput = updateMacros));
+  updateMacros();
+
+  /* 14. Modal & WhatsApp Dispatch */
+  function openJoin(note) {
+    $('#joinModal').classList.add('open');
+    $('#joinForm').dataset.note = note || '';
+    $('#jName').focus();
+    playSynthTone(580, 0.09, 'sine', 0.1);
+  }
+  function closeJoin() {
+    $('#joinModal').classList.remove('open');
+  }
+  $('#joinModal').onclick = (e) => { if (e.target === e.currentTarget) closeJoin(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeJoin(); });
+  $('#joinForm').onsubmit = (e) => {
+    e.preventDefault();
+    const msg = `Hi Body Engineers! I'd like to join / visit.\nName: ${$('#jName').value}\nPhone: ${$('#jPhone').value}\nClub: ${$('#jBranch').value}\nGoal: ${$('#jGoal').value}${e.target.dataset.note ? '\nClass: ' + e.target.dataset.note : ''}`;
+    open('https://wa.me/917418766621?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    closeJoin();
+  };
+
+  route();
+  observeReveals();
 </script>
 </body>
 </html>
