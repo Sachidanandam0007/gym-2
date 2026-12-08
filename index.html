@@ -51,7 +51,7 @@
       color: var(--bg-void);
     }
 
-    /* ================= PLAIN YELLOW START LOADING PAGE ================= */
+    /* ================= 0. PLAIN YELLOW START LOADING SCREEN ================= */
     #be-preloader {
       position: fixed;
       inset: 0;
@@ -173,7 +173,6 @@
       transition: width 0.18s ease;
     }
 
-    /* Subtle Editorial Grain Overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
@@ -197,19 +196,7 @@
       text-transform: uppercase;
     }
 
-    /* ================= TOP SCROLL PROGRESS ================= */
-    .scroll-progress {
-      position: fixed;
-      top: 68px;
-      left: 0;
-      height: 2.5px;
-      width: 0%;
-      background: var(--yellow);
-      z-index: 210;
-      transition: width 0.08s linear;
-    }
-
-    /* ================= FIXED TOP NAVIGATION BAR ================= */
+    /* ================= 1. TOP NAVIGATION BAR ================= */
     .navbar {
       position: fixed;
       top: 0;
@@ -409,7 +396,7 @@
       transform: translateY(0);
     }
 
-    /* ================= PERSISTENT BOTTOM FLOATING CTA BAR ================= */
+    /* ================= PERSISTENT BOTTOM CENTER CTA ================= */
     .sticky-cta-bar {
       position: fixed;
       bottom: 20px;
@@ -439,7 +426,7 @@
       transform: translateY(-3px);
     }
 
-    /* ================= CLEAN CINEMATIC HERO ================= */
+    /* ================= 2. FULL-BLEED LOOPING VIDEO HERO ================= */
     .hero {
       position: relative;
       height: calc(100vh - 68px);
@@ -453,31 +440,14 @@
       background: var(--bg-void);
     }
 
-    .hero-bg-img {
+    .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.44) contrast(1.18);
-      animation: kenBurns 18s ease-in-out infinite alternate;
+      filter: brightness(0.45) contrast(1.18);
       z-index: 1;
-    }
-
-    @keyframes kenBurns {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
-    }
-
-    .hero-grid-lines {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 96px 96px;
-      z-index: 2;
-      pointer-events: none;
     }
 
     .hero-overlay {
@@ -486,12 +456,12 @@
       background:
         radial-gradient(circle at center, rgba(8, 8, 8, 0.14) 0%, rgba(8, 8, 8, 0.88) 100%),
         linear-gradient(180deg, rgba(8, 8, 8, 0.65) 0%, rgba(8, 8, 8, 0.15) 50%, rgba(8, 8, 8, 0.98) 100%);
-      z-index: 3;
+      z-index: 2;
     }
 
     .hero-content {
       position: relative;
-      z-index: 4;
+      z-index: 3;
       text-align: center;
       padding: 0 20px;
       max-width: 1240px;
@@ -528,40 +498,7 @@
       color: var(--yellow);
     }
 
-    /* ================= DUAL KINETIC MARQUEE STRIP ================= */
-    .marquee-strip {
-      background: #0d0d0c;
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 14px 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      gap: 32px;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .marquee-track span {
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      color: var(--yellow);
-      letter-spacing: 0.04em;
-    }
-
-    .marquee-track span.outline-txt {
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(247, 194, 0, 0.7);
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ================= FULL-BLEED YELLOW MANIFESTO WITH INLINE PHOTO PILLS ================= */
+    /* ================= 3. FULL-BLEED YELLOW MANIFESTO WITH INLINE VIDEO PILLS ================= */
     .manifesto-section {
       background: var(--yellow);
       color: var(--bg-void);
@@ -586,8 +523,8 @@
     .inline-media-pill {
       display: inline-block;
       vertical-align: middle;
-      width: clamp(76px, 9vw, 138px);
-      height: clamp(42px, 5vw, 72px);
+      width: clamp(78px, 9.2vw, 142px);
+      height: clamp(44px, 5.2vw, 76px);
       border-radius: 6px;
       overflow: hidden;
       margin: 0 6px;
@@ -597,6 +534,7 @@
       background: #141414;
     }
 
+    .inline-media-pill video,
     .inline-media-pill img {
       width: 100%;
       height: 100%;
@@ -604,7 +542,7 @@
       display: block;
     }
 
-    /* ================= SPLIT KINETIC STATEMENT + OVERLAPPING MEDIA FRAME ================= */
+    /* ================= 4. SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO FRAME ================= */
     .split-mark-section {
       background: var(--bg-void);
       padding: clamp(72px, 9.5vw, 125px) clamp(20px, 5vw, 64px);
@@ -629,10 +567,10 @@
     }
 
     .split-video-frame {
-      width: min(720px, 90%);
+      width: min(740px, 92%);
       aspect-ratio: 16 / 10;
       margin: -24px auto;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       position: relative;
       z-index: 2;
@@ -641,11 +579,11 @@
       background: #141414;
     }
 
-    .split-video-frame img {
+    .split-video-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.1) brightness(0.84);
+      filter: contrast(1.08) brightness(0.86);
       display: block;
     }
 
@@ -660,12 +598,11 @@
       z-index: 3;
     }
 
-    /* ================= PRECISION ANATOMICAL VECTOR MUSCLE MAP ================= */
-    .anatomy-section {
-      background: var(--bg-dark);
-      padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 64px);
+    /* ================= 5. OUR WORKOUTS STICKY VIDEO PREVIEW + ACCORDION ================= */
+    .workouts-section {
+      background: var(--bg-void);
+      padding: clamp(68px, 8.5vw, 115px) clamp(20px, 5vw, 64px);
       border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
     }
 
     .section-container {
@@ -680,6 +617,123 @@
       text-transform: uppercase;
       line-height: 0.94;
       margin-bottom: clamp(24px, 4vw, 44px);
+    }
+
+    .workouts-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: start;
+    }
+
+    .workout-preview-card {
+      position: sticky;
+      top: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .workout-preview-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .workout-preview-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(8, 8, 8, 0.9);
+      border: 1px solid var(--border-yellow);
+      padding: 12px 16px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .workout-preview-caption span {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      color: var(--yellow);
+    }
+
+    .workout-item {
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 24px 26px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-radius: 4px;
+    }
+
+    .workout-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .workout-item-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.7vw, 2.4rem);
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+
+    .workout-item-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.32s ease;
+      font-size: 0.98rem;
+    }
+
+    .workout-item.active {
+      background: var(--yellow);
+      color: var(--bg-void);
+      border-bottom-color: transparent;
+      margin: 6px 0;
+    }
+
+    .workout-item.active .workout-item-title {
+      color: var(--bg-void);
+    }
+
+    .workout-item.active .workout-item-body {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 12px;
+      color: var(--bg-void);
+      font-weight: 500;
+    }
+
+    .workout-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .workout-tag {
+      background: var(--bg-void);
+      color: var(--yellow);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* ================= 6. PRECISION ANATOMICAL VECTOR MUSCLE MAP ================= */
+    .anatomy-section {
+      background: var(--bg-dark);
+      padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 64px);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .anatomy-workspace {
@@ -697,7 +751,7 @@
         #111110;
       background-size: 100% 100%, 26px 26px, 26px 26px, 100% 100%;
       border: 1.5px solid var(--border-yellow);
-      border-radius: 14px;
+      border-radius: 10px;
       padding: 24px;
       position: relative;
       display: flex;
@@ -709,7 +763,7 @@
       display: inline-flex;
       background: #1a1a18;
       border: 1px solid var(--border-hairline);
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 4px;
       gap: 4px;
       margin-bottom: 14px;
@@ -719,7 +773,7 @@
     .view-switch-btn {
       padding: 8px 18px;
       border: none;
-      border-radius: 4px;
+      border-radius: 3px;
       font-family: var(--font-display);
       font-size: 0.74rem;
       text-transform: uppercase;
@@ -821,7 +875,7 @@
       padding: 12px 14px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 7px;
+      border-radius: 5px;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -861,7 +915,7 @@
     .muscle-detail-card {
       background: var(--bg-surface);
       border: 1.5px solid var(--border-yellow);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
     }
 
@@ -877,7 +931,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s ease;
     }
 
     .muscle-detail-badge {
@@ -889,7 +942,7 @@
       font-family: var(--font-display);
       font-size: 0.7rem;
       padding: 5px 12px;
-      border-radius: 4px;
+      border-radius: 3px;
       text-transform: uppercase;
     }
 
@@ -915,7 +968,7 @@
     .exercise-drill-list li {
       background: #1c1c1a;
       padding: 10px 14px;
-      border-radius: 6px;
+      border-radius: 5px;
       border-left: 3px solid var(--yellow);
       font-size: 0.9rem;
       display: flex;
@@ -924,288 +977,10 @@
       gap: 10px;
     }
 
-    /* ================= OUR WORKOUTS ACCORDION + PREVIEW ================= */
-    .workouts-section {
-      background: var(--bg-void);
-      padding: clamp(68px, 8.5vw, 115px) clamp(20px, 5vw, 64px);
-    }
-
-    .workouts-grid {
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: clamp(24px, 4vw, 52px);
-      align-items: start;
-    }
-
-    .workout-preview-card {
-      position: sticky;
-      top: 92px;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .workout-preview-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .workout-preview-caption {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      background: rgba(8, 8, 8, 0.9);
-      border: 1px solid var(--border-yellow);
-      padding: 12px 16px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .workout-preview-caption span {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      color: var(--yellow);
-    }
-
-    .workout-item {
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 24px 26px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      border-radius: 6px;
-    }
-
-    .workout-item-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .workout-item-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.7vw, 2.4rem);
-      color: var(--yellow);
-      text-transform: uppercase;
-    }
-
-    .workout-item-body {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: all 0.32s ease;
-      font-size: 0.98rem;
-    }
-
-    .workout-item.active {
-      background: var(--yellow);
-      color: var(--bg-void);
-      border-bottom-color: transparent;
-      margin: 6px 0;
-    }
-
-    .workout-item.active .workout-item-title {
-      color: var(--bg-void);
-    }
-
-    .workout-item.active .workout-item-body {
-      max-height: 220px;
-      opacity: 1;
-      margin-top: 12px;
-      color: var(--bg-void);
-      font-weight: 500;
-    }
-
-    .workout-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .workout-tag {
-      background: var(--bg-void);
-      color: var(--yellow);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 3px;
-    }
-
-    /* ================= INTERACTIVE BODY & MACRO CALCULATOR ================= */
-    .calc-section {
-      background: #111110;
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .calc-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 28px;
-    }
-
-    .calc-result-card {
-      background: var(--yellow);
-      color: var(--bg-void);
-      border-radius: 12px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .calc-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .calc-stat-box {
-      background: var(--bg-void);
-      color: var(--text-light);
-      padding: 14px 12px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .calc-stat-box strong {
-      display: block;
-      font-family: var(--font-display);
-      color: var(--yellow);
-      font-size: 1.35rem;
-    }
-
-    .calc-stat-box span {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-
-    /* ================= INTERACTIVE FACILITY & TRANSFORMATION PORTFOLIO ================= */
-    .portfolio-section {
-      background: var(--bg-void);
-      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .portfolio-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .filter-pill {
-      padding: 10px 20px;
-      border-radius: 4px;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      background: var(--bg-surface);
-      color: var(--text-light);
-      border: 1px solid var(--border-hairline);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-pill.active, .filter-pill:hover {
-      background: var(--yellow);
-      color: var(--bg-void);
-      border-color: var(--yellow);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .portfolio-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.28s ease, border-color 0.28s ease;
-    }
-
-    .portfolio-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--yellow);
-    }
-
-    .portfolio-card-img {
-      aspect-ratio: 16 / 11;
-      overflow: hidden;
-      position: relative;
-      background: #1a1a18;
-    }
-
-    .portfolio-card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .portfolio-card:hover .portfolio-card-img img {
-      transform: scale(1.06);
-    }
-
-    .portfolio-tag-chip {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(8, 8, 8, 0.9);
-      border: 1px solid var(--border-yellow);
-      color: var(--yellow);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 3px;
-    }
-
-    .portfolio-card-info {
-      padding: 20px;
-    }
-
-    .portfolio-card-info h4 {
-      font-family: var(--font-display);
-      color: var(--yellow);
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .portfolio-card-info p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* ================= OUR CLUBS RADAR MAP ================= */
+    /* ================= 7. OUR CLUBS RADAR MAP ================= */
     .clubs-section {
-      background: var(--bg-dark);
+      background: var(--bg-void);
       padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
-      border-top: 1px solid var(--border-hairline);
     }
 
     .radar-map-wrapper {
@@ -1214,7 +989,7 @@
       min-height: 460px;
       background: #0e0e0d;
       border: 1px solid var(--border-hairline);
-      border-radius: 14px;
+      border-radius: 10px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -1261,7 +1036,7 @@
       background: rgba(8, 8, 8, 0.96);
       border: 1px solid var(--yellow);
       padding: 12px 16px;
-      border-radius: 6px;
+      border-radius: 4px;
       white-space: nowrap;
     }
 
@@ -1287,7 +1062,7 @@
       gap: 20px;
     }
 
-    /* ================= FULL-BLEED YELLOW FAQS ================= */
+    /* ================= 8. FULL-BLEED YELLOW FAQS ================= */
     .faq-section {
       background: var(--yellow);
       color: var(--bg-void);
@@ -1344,7 +1119,7 @@
       padding-bottom: 20px;
     }
 
-    /* ================= CLUB CULTURE COLLAGE ================= */
+    /* ================= 9. CLUB CULTURE COLLAGE ================= */
     .culture-section {
       background: var(--bg-void);
       padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 64px);
@@ -1366,11 +1141,12 @@
       align-items: center;
     }
 
-    .collage-img-1 { grid-column: 1 / 5; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
-    .collage-img-2 { grid-column: 5 / 8; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; }
-    .collage-img-3 { grid-column: 8 / 13; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden; }
+    .collage-img-1 { grid-column: 1 / 5; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; }
+    .collage-img-2 { grid-column: 5 / 8; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; }
+    .collage-img-3 { grid-column: 8 / 13; aspect-ratio: 16 / 11; border-radius: 8px; overflow: hidden; }
 
-    .culture-collage img {
+    .culture-collage img,
+    .culture-collage video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1424,7 +1200,7 @@
 
     .wod-pill {
       padding: 11px 26px;
-      border-radius: 6px;
+      border-radius: 4px;
       font-family: var(--font-display);
       font-size: 0.85rem;
       cursor: pointer;
@@ -1473,27 +1249,6 @@
       line-height: 1.6;
     }
 
-    .wod-timer-box {
-      max-width: 1180px;
-      margin: 0 auto 64px;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-yellow);
-      border-radius: 10px;
-      padding: 24px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .timer-readout {
-      font-family: var(--font-mono);
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      font-weight: 700;
-      color: var(--yellow);
-    }
-
     /* ================= CLUB DETAIL PAGE (#page-club) ================= */
     .club-hero-banner {
       position: relative;
@@ -1506,7 +1261,7 @@
       overflow: hidden;
     }
 
-    .club-hero-banner img {
+    .club-hero-banner video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1531,7 +1286,7 @@
       background: var(--yellow);
       color: var(--bg-void);
       padding: 32px 26px;
-      border-radius: 8px;
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1559,7 +1314,7 @@
     .pricing-toggle-wrap {
       display: inline-flex;
       border: 1.5px solid var(--yellow);
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
     }
 
@@ -1589,13 +1344,7 @@
       background: var(--bg-surface);
       padding: 36px 26px;
       text-align: center;
-      border-radius: 8px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .plan-card:hover {
-      border-color: var(--yellow);
-      transform: translateY(-4px);
+      border-radius: 6px;
     }
 
     .plan-card .plan-name {
@@ -1634,7 +1383,7 @@
 
     .review-photo {
       aspect-ratio: 4 / 4.4;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -1656,7 +1405,7 @@
       margin: 30px auto;
       background: var(--bg-surface);
       border: 2px solid var(--yellow);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 36px;
     }
 
@@ -1669,7 +1418,7 @@
       background: var(--yellow);
       color: var(--bg-void);
       padding: 24px 30px;
-      border-radius: 10px;
+      border-radius: 8px;
       margin-bottom: 28px;
     }
 
@@ -1682,7 +1431,7 @@
     .dash-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 24px;
     }
 
@@ -1701,7 +1450,7 @@
       gap: 12px;
       padding: 12px 14px;
       background: #1d1d1b;
-      border-radius: 6px;
+      border-radius: 5px;
       margin-bottom: 10px;
       border-left: 3px solid var(--yellow);
     }
@@ -1714,7 +1463,7 @@
 
     .diet-meal-card {
       background: #1d1d1b;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 14px 16px;
       margin-bottom: 12px;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1739,7 +1488,7 @@
     .macro-box {
       background: #181816;
       border: 1px solid var(--border-yellow);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 14px;
       text-align: center;
     }
@@ -1774,7 +1523,7 @@
       padding: 11px 13px;
       background: #1c1c1a;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 5px;
+      border-radius: 4px;
       color: var(--text-light);
       font-family: var(--font-body);
       font-size: 0.92rem;
@@ -1795,7 +1544,7 @@
       text-transform: uppercase;
       padding: 13px 20px;
       border: none;
-      border-radius: 5px;
+      border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1817,7 +1566,7 @@
       text-transform: uppercase;
       padding: 11px 18px;
       border: 1.5px solid var(--yellow);
-      border-radius: 5px;
+      border-radius: 4px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -1866,7 +1615,7 @@
       gap: 20px;
     }
 
-    /* ================= LIGHTBOX, TRIAL MODAL & AI CONCIERGE ================= */
+    /* ================= TRIAL MODAL & AI CONCIERGE ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1884,7 +1633,7 @@
     .modal-box {
       background: #121211;
       border: 2px solid var(--yellow);
-      border-radius: 10px;
+      border-radius: 8px;
       width: 100%;
       max-width: 500px;
       padding: 28px;
@@ -1936,7 +1685,7 @@
       width: min(370px, calc(100vw - 32px));
       background: #121211;
       border: 1.5px solid var(--yellow);
-      border-radius: 12px;
+      border-radius: 10px;
       z-index: 260;
       display: none;
       flex-direction: column;
@@ -1967,7 +1716,7 @@
 
     .ai-msg {
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 6px;
       max-width: 86%;
     }
 
@@ -1979,10 +1728,8 @@
     .ai-input-row button { background: var(--yellow); color: var(--bg-void); border: none; padding: 0 16px; font-family: var(--font-display); font-size: 0.78rem; cursor: pointer; }
 
     @media (max-width: 980px) {
-      .anatomy-workspace,
       .workouts-grid,
-      .calc-grid,
-      .portfolio-grid,
+      .anatomy-workspace,
       .radar-map-wrapper,
       .faq-layout,
       .footer-top-grid,
@@ -2014,10 +1761,9 @@
   </style>
 </head>
 <body>
-  <!-- ================= PLAIN YELLOW START LOADING PAGE WITH VECTOR MOTION ================= -->
+  <!-- ================= 0. PLAIN YELLOW START LOADING SCREEN WITH VECTOR MOTION ================= -->
   <div id="be-preloader" aria-label="Loading Body Engineers Fitclub">
     <div class="be-loader-core">
-      <!-- Animated Vector Motion Illustration (Lifting Barbell + Hex Gear) -->
       <svg class="be-vector-stage" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
           class="be-arc-path"
@@ -2045,7 +1791,6 @@
         <line class="be-ground-line" x1="65" y1="146" x2="195" y2="146" stroke="#080808" stroke-width="4" stroke-linecap="round" />
       </svg>
 
-      <!-- Body Engineers Logo Lockup -->
       <div class="be-logo-badge">BE</div>
       <div class="be-brand-title">BODY ENGINEERS</div>
       <div class="be-brand-sub">ENGINEERED STRENGTH • FITCLUB</div>
@@ -2058,11 +1803,9 @@
 
   <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- ================= FIXED TOP NAVIGATION BAR ================= -->
+  <!-- ================= 1. TOP NAVIGATION BAR ================= -->
   <header class="navbar">
     <div class="nav-left">
-      <button class="nav-link active-nav" id="navHome" onclick="navigateTo('home')">HOME</button>
-      <button class="nav-link" id="navWorkouts" onclick="navigateTo('workouts')">WORKOUTS</button>
       <div class="clubs-dropdown-wrapper">
         <button class="nav-link" id="clubsMenuBtn">CLUBS ▾</button>
         <div class="clubs-dropdown" id="clubsDropdown">
@@ -2070,6 +1813,8 @@
           <button onclick="openClubPage('saravanampatti')">SARAVANAMPATTI <span>↗</span></button>
         </div>
       </div>
+      <button class="nav-link" id="navWorkouts" onclick="navigateTo('workouts')">WORKOUTS</button>
+      <button class="nav-link active-nav hide-sm" id="navHome" onclick="navigateTo('home')">ANATOMY LAB</button>
     </div>
 
     <div class="nav-brand" onclick="navigateTo('home')">BODY ENGINEERS</div>
@@ -2079,26 +1824,33 @@
       <button class="portal-pill-btn hide-sm" id="navOwnerBtn" onclick="navigateTo('owner')">OWNER LOGIN</button>
       <button class="lang-btn hide-sm" id="langToggle">தமிழ்</button>
       <a href="https://wa.me/917418766621?text=Hi%20Body%20Engineers%20Fitclub%2C%20I%20want%20to%20book%20a%20trial%20session!" target="_blank" rel="noopener" class="wa-icon-btn" aria-label="WhatsApp">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
       </a>
     </div>
   </header>
 
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- ================= PERSISTENT BOTTOM FLOATING CTA ================= -->
+  <!-- ================= PERSISTENT BOTTOM CENTER CTA ================= -->
   <div class="sticky-cta-bar">
-    <button class="sticky-cta-btn" onclick="openTrialModal()" data-i18n="cta_trial">BOOK YOUR TRIAL CLASS</button>
+    <button class="sticky-cta-btn" onclick="openTrialModal()" data-i18n="cta_trial">BOOK YOUR TRIAL</button>
   </div>
 
   <!-- =========================================================================
        PAGE 1: HOME (#page-home)
   ========================================================================= -->
   <main id="page-home" class="page-view active-page">
-    <!-- CLEAN CINEMATIC HERO (NO 5.0 RATING OR LOCATION DETAILS) -->
+    <!-- 2. FULL-BLEED LOOPING VIDEO HERO -->
     <section class="hero">
-      <img class="hero-bg-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85" alt="Body Engineers Fitclub Training Floor" />
-      <div class="hero-grid-lines"></div>
+      <video
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85"
+      >
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4" type="video/mp4" />
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-in-gym-43479-large.mp4" type="video/mp4" />
+      </video>
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
@@ -2116,55 +1868,125 @@
       </div>
     </section>
 
-    <!-- KINETIC MARQUEE STRIP -->
-    <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track">
-        <span>STRENGTH &amp; HYPERTROPHY</span>
-        <span class="outline-txt">SPOTLESS HYGIENE</span>
-        <span>MOBILITY &amp; POSTURE LAB</span>
-        <span class="outline-txt">1-ON-1 PERSONAL COACHING</span>
-        <span>NGGO COLONY • SARAVANAMPATTI</span>
-        <span class="outline-txt">5.0★ COIMBATORE FITCLUB</span>
-        <span>STRENGTH &amp; HYPERTROPHY</span>
-        <span class="outline-txt">SPOTLESS HYGIENE</span>
-        <span>MOBILITY &amp; POSTURE LAB</span>
-        <span class="outline-txt">1-ON-1 PERSONAL COACHING</span>
-        <span>NGGO COLONY • SARAVANAMPATTI</span>
-        <span class="outline-txt">5.0★ COIMBATORE FITCLUB</span>
-      </div>
-    </div>
-
-    <!-- FULL-BLEED YELLOW MANIFESTO WITH INLINE GYM PHOTO PILLS -->
+    <!-- 3. FULL-BLEED YELLOW MANIFESTO WITH INLINE AUTOPLAY VIDEO PILLS -->
     <section class="manifesto-section reveal">
       <div class="manifesto-inner">
         <h2 class="manifesto-text">
           PERSONALIZED COACHING
           <span class="inline-media-pill">
-            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Strength Training" />
+            <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4" type="video/mp4" />
+            </video>
           </span>
           COACHES THAT ADAPT TO YOUR NEEDS
           <span class="inline-media-pill">
-            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80" alt="Mobility Coaching" />
+            <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-doing-kettlebell-exercises-in-gym-43482-large.mp4" type="video/mp4" />
+            </video>
           </span>
-          DIFFERENT WORKOUTS, ONE 5.0★ CLUB.
+          DIFFERENT WORKOUTS, ONE CLUB.
         </h2>
       </div>
     </section>
 
-    <!-- SPLIT KINETIC STATEMENT + OVERLAPPING MEDIA FRAME -->
+    <!-- 4. SPLIT KINETIC STATEMENT + OVERLAPPING VIDEO FRAME -->
     <section class="split-mark-section reveal">
       <div class="split-mark-container">
         <div class="split-top">FOLLOW<br>THE MARK</div>
         <div class="split-video-frame">
-          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85" alt="Body Engineers Strength Session" />
+          <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-in-gym-43479-large.mp4" type="video/mp4" />
+          </video>
         </div>
         <div class="split-bottom">LEAVE<br>YOURS</div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         PRECISION ANATOMICAL VECTOR MUSCLE IDENTIFICATION SYSTEM (SVG)
-    ===================================================================== -->
+    <!-- 5. OUR WORKOUTS STICKY VIDEO PREVIEW + ACCORDION -->
+    <section class="workouts-section reveal">
+      <div class="section-container">
+        <h2 class="section-mega-title">OUR WORKOUTS</h2>
+        <div class="workouts-grid">
+          <div class="workout-preview-card">
+            <video
+              id="workoutPreviewVideo"
+              autoplay
+              loop
+              muted
+              playsinline
+              poster="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85"
+            >
+              <source id="workoutPreviewSource" src="https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4" type="video/mp4" />
+            </video>
+            <div class="workout-preview-caption">
+              <span id="workoutPreviewLabel">HYBRID [50/50]</span>
+              <small id="workoutPreviewMeta">60' • ALL LEVELS</small>
+            </div>
+          </div>
+
+          <div class="workout-accordion">
+            <div class="workout-item active" onmouseenter="activateWorkout(0)" onclick="activateWorkout(0)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">HYBRID [50/50]</h3>
+                <span class="display-font">01</span>
+              </div>
+              <div class="workout-item-body">
+                50% strength and 50% metabolic conditioning in one coached hour—engineered for fat loss, stamina, and lean athletic muscle.
+                <div class="workout-tags">
+                  <span class="workout-tag">STRENGTH + CARDIO</span>
+                  <span class="workout-tag">60 MINS</span>
+                  <span class="workout-tag">ALL LEVELS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onmouseenter="activateWorkout(1)" onclick="activateWorkout(1)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">STRENGTH</h3>
+                <span class="display-font">02</span>
+              </div>
+              <div class="workout-item-body">
+                Compound barbell and dumbbell training with hands-on form coaching for clean weight gain, hypertrophy, and structural power.
+                <div class="workout-tags">
+                  <span class="workout-tag">HYPERTROPHY</span>
+                  <span class="workout-tag">PROGRESSIVE OVERLOAD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onmouseenter="activateWorkout(2)" onclick="activateWorkout(2)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">MOBILITY</h3>
+                <span class="display-font">03</span>
+              </div>
+              <div class="workout-item-body">
+                Dedicated thoracic, hip, and shoulder mobility drills paired with kettlebell control for pain-free joint longevity.
+                <div class="workout-tags">
+                  <span class="workout-tag">JOINT HEALTH</span>
+                  <span class="workout-tag">POSTURE RESET</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="workout-item" onmouseenter="activateWorkout(3)" onclick="activateWorkout(3)">
+              <div class="workout-item-header">
+                <h3 class="workout-item-title">PERSONAL TRAINING</h3>
+                <span class="display-font">04</span>
+              </div>
+              <div class="workout-item-body">
+                1-on-1 custom workout program + South Indian macro diet chart managed live inside your Member Portal with weekly check-ins.
+                <div class="workout-tags">
+                  <span class="workout-tag">CUSTOM PROGRAM</span>
+                  <span class="workout-tag">DIET PLAN INCLUDED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRECISION ANATOMICAL VECTOR MUSCLE MAP -->
     <section class="anatomy-section reveal" id="anatomy-lab">
       <div class="section-container">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;">
@@ -2173,12 +1995,11 @@
             <h2 class="section-mega-title" style="margin-bottom:0;margin-top:6px;">TARGET MUSCLE<br>VECTOR MAP</h2>
           </div>
           <p style="color:var(--text-muted);max-width:440px;font-size:0.95rem;">
-            Hover or tap any anatomical muscle group on the anterior or posterior vector diagram to inspect form cues, prescribed sets/reps, and sync drills to your Member Portal.
+            Tap any anatomical muscle group on the anterior or posterior vector diagram to inspect form cues, prescribed sets/reps, and sync drills to your Member Portal.
           </p>
         </div>
 
         <div class="anatomy-workspace">
-          <!-- Left: Crisp Interactive Front & Back Vector Anatomy Diagram -->
           <div class="vector-stage-card">
             <div class="view-switch-bar">
               <button class="view-switch-btn active" id="btnViewFront" onclick="setAnatomySide('front')">ANTERIOR (FRONT)</button>
@@ -2189,23 +2010,15 @@
               <!-- FRONT VIEW ANATOMICAL SVG -->
               <svg id="svgFront" class="anatomy-svg" viewBox="0 0 320 530" xmlns="http://www.w3.org/2000/svg">
                 <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
-
-                <!-- SHOULDERS (DELTOIDS) -->
                 <path class="muscle-path" data-muscle="shoulders" d="M98,112 C78,117 70,135 74,158 C85,155 95,144 99,128 Z" />
                 <path class="muscle-path" data-muscle="shoulders" d="M222,112 C242,117 250,135 246,158 C235,155 225,144 221,128 Z" />
-
-                <!-- CHEST (PECTORALS) -->
                 <path class="muscle-path active-muscle" data-muscle="chest" d="M103,118 Q131,113 157,124 L157,165 Q126,172 101,155 Z" />
                 <path class="muscle-path active-muscle" data-muscle="chest" d="M217,118 Q189,113 163,124 L163,165 Q194,172 219,155 Z" />
                 <path class="fiber-striation" d="M108,132 Q132,128 153,136 M106,146 Q131,143 153,150 M212,132 Q188,128 167,136 M214,146 Q189,143 167,150" />
-
-                <!-- ARMS (BICEPS & FOREARMS) -->
                 <path class="muscle-path" data-muscle="arms" d="M74,162 C65,184 66,208 76,224 L90,218 C95,196 95,176 90,158 Z" />
                 <path class="muscle-path" data-muscle="arms" d="M246,162 C255,184 254,208 244,224 L230,218 C225,196 225,176 230,158 Z" />
                 <path class="muscle-path" data-muscle="arms" d="M73,228 C66,252 65,276 70,295 L82,293 C88,272 89,248 87,225 Z" />
                 <path class="muscle-path" data-muscle="arms" d="M247,228 C254,252 255,276 250,295 L238,293 C232,272 231,248 233,225 Z" />
-
-                <!-- CORE & ABS (RECTUS ABDOMINIS + OBLIQUES) -->
                 <path class="muscle-path" data-muscle="core" d="M135,172 L157,172 L157,196 L136,196 Z" />
                 <path class="muscle-path" data-muscle="core" d="M163,172 L185,172 L184,196 L163,196 Z" />
                 <path class="muscle-path" data-muscle="core" d="M136,200 L157,200 L157,224 L137,224 Z" />
@@ -2214,16 +2027,11 @@
                 <path class="muscle-path" data-muscle="core" d="M163,228 L182,228 L180,262 L163,262 Z" />
                 <path class="muscle-path" data-muscle="core" d="M105,166 L131,175 L134,254 L112,244 Z" />
                 <path class="muscle-path" data-muscle="core" d="M215,166 L189,175 L186,254 L208,244 Z" />
-
-                <!-- QUADRICEPS -->
                 <path class="muscle-path" data-muscle="quads" d="M111,270 Q133,266 154,282 L148,382 Q128,388 112,376 Q103,324 111,270 Z" />
                 <path class="muscle-path" data-muscle="quads" d="M209,270 Q187,266 166,282 L172,382 Q192,388 208,376 Q217,324 209,270 Z" />
                 <path class="fiber-striation" d="M126,282 L123,372 M139,286 L137,374 M194,282 L197,372 M181,286 L183,374" />
-
-                <!-- CALVES -->
                 <path class="muscle-path" data-muscle="calves" d="M113,402 Q129,396 144,404 L139,486 L118,486 Q109,444 113,402 Z" />
                 <path class="muscle-path" data-muscle="calves" d="M207,402 Q191,396 176,404 L181,486 L202,486 Q211,444 207,402 Z" />
-
                 <circle id="frontTargetDot" class="svg-callout-dot" cx="192" cy="142" r="5.5" />
                 <polyline id="frontTargetLine" class="svg-callout-line" points="192,142 265,112 308,112" />
               </svg>
@@ -2231,30 +2039,19 @@
               <!-- BACK VIEW ANATOMICAL SVG -->
               <svg id="svgBack" class="anatomy-svg" viewBox="0 0 320 530" style="display:none;" xmlns="http://www.w3.org/2000/svg">
                 <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
-
-                <!-- TRAPS & REAR DELTS -->
                 <path class="muscle-path" data-muscle="traps" d="M160,92 L198,114 L184,166 L160,182 L136,166 L122,114 Z" />
                 <path class="muscle-path" data-muscle="traps" d="M98,112 C78,117 70,135 74,156 L95,146 L116,116 Z" />
                 <path class="muscle-path" data-muscle="traps" d="M222,112 C242,117 250,135 246,156 L225,146 L204,116 Z" />
-
-                <!-- LATS & UPPER BACK -->
                 <path class="muscle-path" data-muscle="lats" d="M102,148 L133,170 L155,232 L123,228 Q104,188 102,148 Z" />
                 <path class="muscle-path" data-muscle="lats" d="M218,148 L187,170 L165,232 L197,228 Q216,188 218,148 Z" />
-
-                <!-- TRICEPS -->
                 <path class="muscle-path" data-muscle="triceps" d="M74,160 C65,182 66,208 76,224 L91,218 C95,196 94,174 89,156 Z" />
                 <path class="muscle-path" data-muscle="triceps" d="M246,160 C255,182 254,208 244,224 L229,218 C225,196 226,174 231,156 Z" />
-
-                <!-- GLUTES & HAMSTRINGS -->
                 <path class="muscle-path" data-muscle="glutes" d="M111,254 Q136,248 158,262 L156,308 Q130,314 110,298 Z" />
                 <path class="muscle-path" data-muscle="glutes" d="M209,254 Q184,248 162,262 L164,308 Q190,314 210,298 Z" />
                 <path class="muscle-path" data-muscle="glutes" d="M112,314 L153,314 L147,384 L114,382 Z" />
                 <path class="muscle-path" data-muscle="glutes" d="M208,314 L167,314 L173,384 L206,382 Z" />
-
-                <!-- CALVES (GASTROCNEMIUS) -->
                 <path class="muscle-path" data-muscle="calves" d="M112,402 Q130,395 145,404 L140,486 L118,486 Q108,442 112,402 Z" />
                 <path class="muscle-path" data-muscle="calves" d="M208,402 Q190,395 175,404 L180,486 L202,486 Q212,442 208,402 Z" />
-
                 <circle id="backTargetDot" class="svg-callout-dot" cx="195" cy="188" r="5.5" />
                 <polyline id="backTargetLine" class="svg-callout-line" points="195,188 265,158 308,158" />
               </svg>
@@ -2263,7 +2060,6 @@
             <div class="hover-anatomy-badge" id="anatomyHoverLabel">SELECTED: PECTORALS (CHEST) — ANTERIOR</div>
           </div>
 
-          <!-- Right: 10 Muscle Selector Pills + Detailed Protocol Card -->
           <div>
             <div class="muscle-pill-grid">
               <button class="muscle-select-pill active" data-target="chest" onclick="selectMuscle('chest')">
@@ -2329,231 +2125,11 @@
       </div>
     </section>
 
-    <!-- OUR WORKOUTS INTERACTIVE ACCORDION + PHOTO PREVIEW -->
-    <section class="workouts-section reveal">
-      <div class="section-container">
-        <h2 class="section-mega-title">OUR WORKOUTS</h2>
-        <div class="workouts-grid">
-          <div class="workout-preview-card">
-            <img id="workoutPreviewImg" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85" alt="Body Engineers Workout" />
-            <div class="workout-preview-caption">
-              <span id="workoutPreviewLabel">HYBRID [50/50]</span>
-              <small id="workoutPreviewMeta">60 MIN • ALL LEVELS</small>
-            </div>
-          </div>
-
-          <div class="workout-accordion">
-            <div class="workout-item active" onclick="activateWorkout(0)">
-              <div class="workout-item-header">
-                <h3 class="workout-item-title">HYBRID [50/50]</h3>
-                <span class="display-font">01</span>
-              </div>
-              <div class="workout-item-body">
-                50% progressive strength and 50% metabolic conditioning in one coached hour—engineered for fat loss, stamina, and lean athletic muscle.
-                <div class="workout-tags">
-                  <span class="workout-tag">Strength + Cardio</span>
-                  <span class="workout-tag">60 Mins</span>
-                  <span class="workout-tag">All Levels</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="workout-item" onclick="activateWorkout(1)">
-              <div class="workout-item-header">
-                <h3 class="workout-item-title">STRENGTH &amp; HYPERTROPHY</h3>
-                <span class="display-font">02</span>
-              </div>
-              <div class="workout-item-body">
-                Compound barbell and dumbbell training with hands-on form coaching from NGGO Colony's trainers for clean weight gain and structural power.
-                <div class="workout-tags">
-                  <span class="workout-tag">Muscle Gain</span>
-                  <span class="workout-tag">Progressive Overload</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="workout-item" onclick="activateWorkout(2)">
-              <div class="workout-item-header">
-                <h3 class="workout-item-title">MOBILITY &amp; FUNCTIONAL</h3>
-                <span class="display-font">03</span>
-              </div>
-              <div class="workout-item-body">
-                Dedicated thoracic, hip, and shoulder mobility drills paired with kettlebell control—praised across our 5.0★ reviews for pain-free movement.
-                <div class="workout-tags">
-                  <span class="workout-tag">Joint Health</span>
-                  <span class="workout-tag">Injury Prevention</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="workout-item" onclick="activateWorkout(3)">
-              <div class="workout-item-header">
-                <h3 class="workout-item-title">1-ON-1 PERSONAL TRAINING</h3>
-                <span class="display-font">04</span>
-              </div>
-              <div class="workout-item-body">
-                Custom workout program + Indian macro diet chart managed directly inside your Member Portal with weekly progress check-ins.
-                <div class="workout-tags">
-                  <span class="workout-tag">Custom Program</span>
-                  <span class="workout-tag">Diet Plan Included</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE SMART MACRO & PROGRAM RECOMMENDER -->
-    <section class="calc-section reveal">
-      <div class="section-container">
-        <span class="mono-tag" style="color:var(--yellow);">INSTANT FITNESS TELEMETRY</span>
-        <h2 class="section-mega-title" style="margin-top:6px;">SMART MACRO &amp;<br>PLAN CONFIGURATOR</h2>
-
-        <div class="calc-grid">
-          <div class="calc-card">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="form-group">
-                <label>Weight (kg)</label>
-                <input type="number" id="calcWeight" value="68" min="35" max="180" oninput="calculateFitnessPlan()" />
-              </div>
-              <div class="form-group">
-                <label>Height (cm)</label>
-                <input type="number" id="calcHeight" value="172" min="130" max="220" oninput="calculateFitnessPlan()" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Primary Transformation Goal</label>
-              <select id="calcGoal" onchange="calculateFitnessPlan()">
-                <option value="gain">Lean Muscle &amp; Weight Gain (+300 kcal Surplus)</option>
-                <option value="loss">Fat Loss &amp; Conditioning (-400 kcal Deficit)</option>
-                <option value="recomp">Body Recomp &amp; Joint Mobility (Maintenance)</option>
-              </select>
-            </div>
-
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Preferred Coimbatore Branch</label>
-              <select id="calcBranch" onchange="calculateFitnessPlan()">
-                <option value="NGGO Colony">NGGO Colony (Mettupalayam Main Rd)</option>
-                <option value="Saravanampatti">Saravanampatti (Thudiyalur Rd)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="calc-result-card">
-            <div>
-              <span class="mono-tag" style="font-weight:700;">RECOMMENDED BLUEPRINT</span>
-              <h3 class="display-font" id="calcPlanTitle" style="font-size:1.95rem;margin-top:6px;">STRENGTH + HYPERTROPHY TRACK</h3>
-              <p id="calcPlanDesc" style="font-weight:600;font-size:0.94rem;margin-top:6px;">
-                4x/week progressive overload at NGGO Colony paired with high-protein South Indian meals.
-              </p>
-
-              <div class="calc-stats-row">
-                <div class="calc-stat-box"><strong id="calcBmiVal">23.0</strong><span>BMI SCORE</span></div>
-                <div class="calc-stat-box"><strong id="calcCalVal">2,480</strong><span>DAILY KCAL</span></div>
-                <div class="calc-stat-box"><strong id="calcProVal">136g</strong><span>PROTEIN/DAY</span></div>
-              </div>
-            </div>
-
-            <button class="btn-primary-yellow" style="background:var(--bg-void);color:var(--yellow);width:100%;" onclick="openTrialModal()">
-              CLAIM FREE TRIAL FOR THIS PLAN ↗
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE CLUB PORTFOLIO & TRANSFORMATIONS SHOWCASE -->
-    <section class="portfolio-section reveal" id="portfolio">
-      <div class="section-container">
-        <h2 class="section-mega-title" style="margin-bottom:16px;">CLUB PORTFOLIO &amp;<br>TRANSFORMATIONS</h2>
-        <p style="color:var(--text-muted);margin-bottom:24px;max-width:650px;">
-          Explore our spotless training zones, calibrated strength equipment, mobility turf, and real member milestones across Coimbatore.
-        </p>
-
-        <div class="portfolio-filter-bar">
-          <button class="filter-pill active" onclick="filterPortfolio('all', this)">ALL HIGHLIGHTS</button>
-          <button class="filter-pill" onclick="filterPortfolio('facility', this)">FACILITY &amp; HYGIENE</button>
-          <button class="filter-pill" onclick="filterPortfolio('coaching', this)">MOBILITY &amp; COACHING</button>
-          <button class="filter-pill" onclick="filterPortfolio('results', this)">MEMBER RESULTS</button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid">
-          <div class="portfolio-card" data-cat="facility" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85', 'NGGO COLONY FLAGSHIP FLOOR', 'Sanitized daily with commercial biomechanics, calibrated plates, and spacious lifting racks.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="NGGO Colony Flagship Floor" />
-              <span class="portfolio-tag-chip">FACILITY • NGGO COLONY</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>FLAGSHIP STRENGTH FLOOR</h4>
-              <p>Spotless hygiene, brand-new biomechanics, and zero overcrowding across morning &amp; evening shifts.</p>
-            </div>
-          </div>
-
-          <div class="portfolio-card" data-cat="coaching" onclick="openLightbox('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=85', 'MOBILITY & JOINT LONGEVITY ZONE', 'Dedicated functional turf for thoracic mobility, core stability, and injury-free lifting.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Mobility Coaching" />
-              <span class="portfolio-tag-chip">COACHING • MOBILITY</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>MOBILITY &amp; FORM LAB</h4>
-              <p>Hands-on coach supervision ensuring beginners and lifters move pain-free from Day 1.</p>
-            </div>
-          </div>
-
-          <div class="portfolio-card" data-cat="results" onclick="openLightbox('https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=1400&q=85', 'LAKSHMI K.P. — 12-WEEK WEIGHT GAIN', 'Gained +3 kg of lean muscle in 3 months with structured progressive overload and Indian macro nutrition.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1554244933-d876deb6b2ff?auto=format&fit=crop&w=900&q=80" alt="Member Transformation" />
-              <span class="portfolio-tag-chip">RESULT • +3 KG LEAN GAIN</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>LAKSHMI K.P. • 3-MONTH MILESTONE</h4>
-              <p>"Great atmosphere and very supportive trainers. Worked out here for 3 months and gained 3 kg."</p>
-            </div>
-          </div>
-
-          <div class="portfolio-card" data-cat="facility" onclick="openLightbox('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1400&q=85', 'FREE-WEIGHT & DUMBBELL ARENA', 'Full heavy dumbbell rack and Olympic lifting stations at Mayura Complex, NGGO Colony.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80" alt="Free Weight Arena" />
-              <span class="portfolio-tag-chip">EQUIPMENT • FREE WEIGHTS</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>HEAVY DUMBBELL &amp; RACK ZONE</h4>
-              <p>Precision-balanced dumbbells and power cages built for serious strength progression.</p>
-            </div>
-          </div>
-
-          <div class="portfolio-card" data-cat="coaching" onclick="openLightbox('https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1400&q=85', 'HYBRID METCON & CONDITIONING', 'High-energy battle ropes, sleds, and kettlebell circuits for rapid fat loss and stamina.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80" alt="Hybrid Conditioning" />
-              <span class="portfolio-tag-chip">COACHING • HYBRID 50/50</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>METCON &amp; ENDURANCE DECK</h4>
-              <p>Coached metabolic finishers that torch calories while preserving hard-earned muscle.</p>
-            </div>
-          </div>
-
-          <div class="portfolio-card" data-cat="results" onclick="openLightbox('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=85', 'ARJUN V. — SARAVANAMPATTI ATHLETE', 'Dropped 6.5 kg body fat while increasing deadlift & squat numbers through 1-on-1 coaching.')">
-            <div class="portfolio-card-img">
-              <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80" alt="Arjun V Result" />
-              <span class="portfolio-tag-chip">RESULT • -6.5 KG FAT LOSS</span>
-            </div>
-            <div class="portfolio-card-info">
-              <h4>ARJUN V. • HYBRID RECOMP</h4>
-              <p>Combined evening strength sessions with custom South Indian macro tracking in our Member Portal.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OUR CLUBS COIMBATORE INTERACTIVE MAP -->
+    <!-- 7. OUR CLUBS COIMBATORE INTERACTIVE MAP -->
     <section class="clubs-section reveal" id="clubs">
       <div class="section-container">
         <h2 class="section-mega-title" style="margin-bottom:8px;">OUR CLUBS<br>COIMBATORE</h2>
-        <p class="display-font" style="color:var(--yellow);font-size:1.25rem;margin-bottom:32px;">JOIN ONE, TRAIN AT BOTH.</p>
+        <p class="display-font" style="color:var(--yellow);font-size:1.35rem;margin-bottom:32px;">JOIN ONE, TRAIN AT BOTH.</p>
 
         <div class="radar-map-wrapper">
           <div class="map-canvas">
@@ -2585,7 +2161,7 @@
 
           <div class="branch-detail-panel">
             <div>
-              <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">5.0★ RATED CLUB</span>
+              <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;">COIMBATORE CLUB</span>
               <h3 class="display-font" id="mapBranchTitle" style="color:var(--yellow);font-size:1.85rem;margin-top:12px;">NGGO COLONY</h3>
               <p id="mapBranchAddr" style="color:var(--text-light);font-size:0.94rem;margin:12px 0;">
                 Mayura Complex, NGGO Colony Gate, Mettupalayam Main Road, Vadamadurai / Kurudampalayam, Coimbatore – 641017
@@ -2603,7 +2179,7 @@
       </div>
     </section>
 
-    <!-- FULL-BLEED YELLOW FAQS -->
+    <!-- 8. FULL-BLEED YELLOW FAQS -->
     <section class="faq-section reveal">
       <div class="faq-layout">
         <div><h2 class="faq-title">FAQS</h2></div>
@@ -2623,16 +2199,16 @@
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                <span>WHAT ARE THE TIMINGS AT NGGO COLONY &amp; SARAVANAMPATTI?</span><span>+</span>
+                <span>CAN I TRAIN AT BOTH NGGO COLONY AND SARAVANAMPATTI?</span><span>+</span>
               </button>
-              <div class="faq-answer">Monday–Saturday: 5:30 AM – 12:00 PM (Morning) &amp; 4:30 PM – 9:30 PM (Evening). Closed Sundays for deep sanitization.</div>
+              <div class="faq-answer">Yes—join one club and access both Coimbatore branches Monday–Saturday from 5:30 AM – 12:00 PM and 4:30 PM – 9:30 PM.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CLUB CULTURE COLLAGE -->
+    <!-- 9. CLUB CULTURE COLLAGE -->
     <section class="culture-section reveal">
       <div class="section-container">
         <h2 class="culture-statement">
@@ -2640,7 +2216,11 @@
         </h2>
         <div class="culture-collage">
           <div class="collage-img-1"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Gym Floor" /></div>
-          <div class="collage-img-2"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Strength Training" /></div>
+          <div class="collage-img-2">
+            <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div class="collage-img-3"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=80" alt="Mobility Coaching" /></div>
         </div>
       </div>
@@ -2648,7 +2228,7 @@
   </main>
 
   <!-- =========================================================================
-       PAGE 2: WORKOUTS OF THE WEEK + INTERACTIVE WOD TIMER (#page-workouts)
+       PAGE 2: WORKOUTS OF THE WEEK (#page-workouts)
   ========================================================================= -->
   <section id="page-workouts" class="page-view">
     <div class="wod-page-header">
@@ -2679,19 +2259,6 @@
           </div>
         </div>
       </div>
-
-      <div class="wod-timer-box">
-        <div>
-          <span class="mono-tag" style="color:var(--yellow);">FLOOR INTERVAL &amp; REST TIMER</span>
-          <div class="timer-readout" id="wodTimerDisplay">01:30</div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn-outline-yellow" onclick="setWodTimer(20)">20S TABATA</button>
-          <button class="btn-outline-yellow" onclick="setWodTimer(60)">60S EMOM</button>
-          <button class="btn-outline-yellow" onclick="setWodTimer(90)">90S HYPERTROPHY REST</button>
-          <button class="btn-primary-yellow" id="timerStartBtn" onclick="toggleWodTimer()">START TIMER</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2700,16 +2267,17 @@
   ========================================================================= -->
   <section id="page-club" class="page-view">
     <div class="club-hero-banner">
-      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" alt="Body Engineers Club Banner" />
+      <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4" type="video/mp4" />
+      </video>
       <div class="content">
-        <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.75rem;padding:5px 14px;border-radius:999px;">★ 5.0 RATED COIMBATORE</span>
-        <h1 class="hero-title" id="clubPageHeroTitle" style="margin-top:14px;">NGGO COLONY</h1>
+        <h1 class="hero-title" id="clubPageHeroTitle">NGGO COLONY</h1>
       </div>
     </div>
 
-    <div class="manifesto-section" style="padding:48px clamp(20px,5vw,64px);">
+    <div class="manifesto-section" style="padding:52px clamp(20px,5vw,64px);">
       <div class="manifesto-inner">
-        <h2 class="manifesto-text" style="font-size:clamp(1.6rem,4vw,3.4rem);">
+        <h2 class="manifesto-text" style="font-size:clamp(1.6rem,4.2vw,3.6rem);">
           STRENGTH <span class="inline-media-pill"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&q=80" alt="" /></span>
           HYBRID AND SPECIFIC MOBILITY. <span class="inline-media-pill"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80" alt="" /></span>
           TWO ZONES, ONE CLUB.
@@ -2795,7 +2363,7 @@
   <section id="page-member" class="page-view">
     <div class="portal-shell">
       <div id="memberLoginView" class="login-card-center">
-        <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">MEMBER PORTAL</span>
+        <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;">MEMBER PORTAL</span>
         <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">ATHLETE SIGN IN</h2>
         <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
           Access your personalized workout split, daily Indian macro diet chart, and membership renewal pass.
@@ -2819,7 +2387,7 @@
           <div>
             <small style="font-weight:700;text-transform:uppercase;">ACTIVE MEMBER PASS • <span id="mDashBranch">NGGO COLONY</span></small>
             <h2 class="display-font" style="font-size:2.1rem;" id="mDashName">LAKSHMI K.P.</h2>
-            <p style="font-weight:600;font-size:0.92rem;" id="mDashGoal">Goal: Lean Weight Gain (+3 kg Achieved) • Next Fee Due: 05 Jan 2027</p>
+            <p style="font-weight:600;font-size:0.92rem;" id="mDashGoal">Goal: Lean Weight Gain (+3 kg Achieved)</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn-outline-yellow" style="border-color:#080808;color:#080808;" onclick="navigateTo('owner')">SWITCH TO OWNER VIEW</button>
@@ -2833,7 +2401,7 @@
           <div class="dash-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
               <h3 style="margin-bottom:0;">MY WORKOUT PROGRAM</h3>
-              <span id="workoutProgressBadge" style="background:var(--yellow);color:#080808;font-weight:700;font-size:0.75rem;padding:4px 10px;border-radius:999px;">0% DONE</span>
+              <span id="workoutProgressBadge" style="background:var(--yellow);color:#080808;font-weight:700;font-size:0.75rem;padding:4px 10px;">0% DONE</span>
             </div>
             <p id="mDashCoachNote" style="color:var(--text-muted);font-size:0.86rem;margin-bottom:16px;"></p>
             <div id="mDashExercisesList"></div>
@@ -2857,7 +2425,7 @@
   <section id="page-owner" class="page-view">
     <div class="portal-shell">
       <div id="ownerLoginView" class="login-card-center">
-        <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;border-radius:3px;">OWNER &amp; HEAD COACH STUDIO</span>
+        <span style="background:var(--yellow);color:var(--bg-void);font-family:var(--font-display);font-size:0.72rem;padding:4px 10px;">OWNER &amp; HEAD COACH STUDIO</span>
         <h2 class="display-font" style="color:var(--yellow);font-size:2rem;margin:12px 0 8px;">OWNER LOGIN</h2>
         <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
           Manage NGGO Colony &amp; Saravanampatti members, assign custom workout &amp; diet plans, and track trial leads.
@@ -2960,7 +2528,7 @@
             <div class="dash-panel">
               <h3>RECENT WEBSITE TRIAL BOOKINGS</h3>
               <div id="ownerTrialLeadsList" style="font-size:0.88rem;color:var(--text-muted);">
-                No new trial bookings yet. Submit the "Book Your Trial Class" form to see leads appear here in real time!
+                No new trial bookings yet. Submit the "Book Your Trial" form to see leads appear here in real time!
               </div>
             </div>
           </div>
@@ -2969,7 +2537,7 @@
     </div>
   </section>
 
-  <!-- ================= SHARED FOOTER WITH RETRO PHONE ARTWORK ================= -->
+  <!-- ================= 10. RETRO TELEPHONE FOOTER ================= -->
   <footer class="footer-section">
     <div class="footer-top-grid">
       <div>
@@ -3004,16 +2572,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ================= PORTFOLIO LIGHTBOX MODAL ================= -->
-  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) this.classList.remove('open')">
-    <div class="modal-box" style="max-width:740px;padding:18px;">
-      <button class="modal-close" onclick="document.getElementById('lightboxModal').classList.remove('open')" style="background:#080808;z-index:10;">×</button>
-      <img id="lightboxImg" src="" alt="Club Showcase" style="width:100%;max-height:62vh;object-fit:cover;border-radius:6px;margin-bottom:14px;" />
-      <h3 class="display-font" id="lightboxTitle" style="color:var(--yellow);font-size:1.45rem;margin-bottom:6px;"></h3>
-      <p id="lightboxDesc" style="color:var(--text-muted);font-size:0.92rem;"></p>
-    </div>
-  </div>
 
   <!-- ================= TRIAL BOOKING MODAL ================= -->
   <div class="modal-backdrop" id="trialModal" onclick="if(event.target===this) closeTrialModal()">
@@ -3058,10 +2616,10 @@
       <button onclick="document.getElementById('aiDrawer').classList.remove('open')" style="background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;">×</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">Vanakkam! Ask about NGGO Colony or Saravanampatti timings, fees, personal training, or log into the Member/Owner portal!</div>
+      <div class="ai-msg bot">Vanakkam! Ask about NGGO Colony or Saravanampatti timings, workouts, or log into the Member/Owner portal!</div>
     </div>
     <div class="ai-input-row">
-      <input type="text" id="aiInput" placeholder="Ask about timings, fees, diet..." onkeydown="if(event.key==='Enter') sendAiChat()" />
+      <input type="text" id="aiInput" placeholder="Ask about timings, workouts, diet..." onkeydown="if(event.key==='Enter') sendAiChat()" />
       <button onclick="sendAiChat()">SEND</button>
     </div>
   </div>
@@ -3093,15 +2651,8 @@
     })();
 
     /* =========================================================================
-       1. SCROLL PROGRESS & REVEAL OBSERVER
+       1. SCROLL REVEAL OBSERVER & MULTI-PAGE ROUTER
     ========================================================================= */
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('scrollProgress').style.width = `${pct}%`;
-    });
-
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -3110,9 +2661,6 @@
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    /* =========================================================================
-       2. MULTI-PAGE ROUTER
-    ========================================================================= */
     function navigateTo(pageKey) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
       document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-nav'));
@@ -3125,6 +2673,58 @@
 
       document.getElementById('clubsDropdown').classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       2. HERO KINETIC ROLLER & WORKOUT VIDEO ACCORDION
+    ========================================================================= */
+    let rollerIdx = 0;
+    setInterval(() => {
+      rollerIdx = (rollerIdx + 1) % 4;
+      document.getElementById('kineticTrack').style.transform = `translateY(-${rollerIdx * 1.02}em)`;
+    }, 2100);
+
+    document.getElementById('clubsMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('clubsDropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', () => document.getElementById('clubsDropdown').classList.remove('open'));
+
+    const workoutMedia = [
+      {
+        label: 'HYBRID [50/50]',
+        meta: '60\' • ALL LEVELS',
+        video: 'https://assets.mixkit.co/videos/preview/mixkit-man-exercising-with-heavy-ropes-in-a-gym-43476-large.mp4'
+      },
+      {
+        label: 'STRENGTH',
+        meta: '60\' • PROGRESSIVE',
+        video: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-deadlifts-in-a-gym-43473-large.mp4'
+      },
+      {
+        label: 'MOBILITY',
+        meta: '45\' • JOINT HEALTH',
+        video: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-kettlebell-exercises-in-gym-43482-large.mp4'
+      },
+      {
+        label: 'PERSONAL TRAINING',
+        meta: 'CUSTOM PROGRAM & DIET',
+        video: 'https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-heavy-ropes-in-gym-43479-large.mp4'
+      }
+    ];
+
+    let activeWorkoutIdx = 0;
+    function activateWorkout(idx) {
+      if (activeWorkoutIdx === idx) return;
+      activeWorkoutIdx = idx;
+      document.querySelectorAll('.workout-item').forEach((item, i) => item.classList.toggle('active', i === idx));
+      const vid = document.getElementById('workoutPreviewVideo');
+      const src = document.getElementById('workoutPreviewSource');
+      src.src = workoutMedia[idx].video;
+      vid.load();
+      vid.play().catch(() => {});
+      document.getElementById('workoutPreviewLabel').textContent = workoutMedia[idx].label;
+      document.getElementById('workoutPreviewMeta').textContent = workoutMedia[idx].meta;
     }
 
     /* =========================================================================
@@ -3296,7 +2896,6 @@
       const data = muscleDatabase[muscleKey];
       if (!data) return;
       currentSelectedMuscle = muscleKey;
-
       setAnatomySide(data.side);
 
       document.querySelectorAll('.muscle-path').forEach(p => {
@@ -3358,86 +2957,8 @@
     }
 
     /* =========================================================================
-       4. SMART MACRO & PLAN CONFIGURATOR
+       4. CLUB RADAR MAP & WORKOUTS OF THE WEEK
     ========================================================================= */
-    function calculateFitnessPlan() {
-      const w = parseFloat(document.getElementById('calcWeight').value) || 68;
-      const hCm = parseFloat(document.getElementById('calcHeight').value) || 172;
-      const goal = document.getElementById('calcGoal').value;
-      const branch = document.getElementById('calcBranch').value;
-
-      const hM = hCm / 100;
-      const bmi = (w / (hM * hM)).toFixed(1);
-      const maintenance = Math.round(w * 32);
-
-      let cals = maintenance;
-      let protein = Math.round(w * 2.0);
-      let title = 'HYBRID [50/50] + MOBILITY';
-      let desc = `Balanced strength & conditioning at ${branch} with joint mobility and South Indian macro guidance.`;
-
-      if (goal === 'gain') {
-        cals = maintenance + 320;
-        protein = Math.round(w * 2.0);
-        title = 'STRENGTH & HYPERTROPHY TRACK';
-        desc = `4x/week progressive overload at ${branch} paired with a +320 kcal surplus for clean lean weight gain.`;
-      } else if (goal === 'loss') {
-        cals = Math.max(1450, maintenance - 400);
-        protein = Math.round(w * 2.1);
-        title = 'HYBRID FAT-LOSS & METCON';
-        desc = `Strength + metabolic finishers at ${branch} with high protein (${protein}g) to drop fat while keeping muscle.`;
-      }
-
-      document.getElementById('calcBmiVal').textContent = bmi;
-      document.getElementById('calcCalVal').textContent = cals.toLocaleString();
-      document.getElementById('calcProVal').textContent = `${protein}g`;
-      document.getElementById('calcPlanTitle').textContent = title;
-      document.getElementById('calcPlanDesc').textContent = desc;
-    }
-
-    /* =========================================================================
-       5. HERO KINETIC ROLLER, WORKOUTS ACCORDION, PORTFOLIO & MAP
-    ========================================================================= */
-    let rollerIdx = 0;
-    setInterval(() => {
-      rollerIdx = (rollerIdx + 1) % 4;
-      document.getElementById('kineticTrack').style.transform = `translateY(-${rollerIdx * 1.02}em)`;
-    }, 2100);
-
-    document.getElementById('clubsMenuBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('clubsDropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', () => document.getElementById('clubsDropdown').classList.remove('open'));
-
-    const workoutMedia = [
-      { label: 'HYBRID [50/50]', meta: '60 MIN • ALL LEVELS', img: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85' },
-      { label: 'STRENGTH & HYPERTROPHY', meta: '60 MIN • PROGRESSIVE', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85' },
-      { label: 'MOBILITY & FUNCTIONAL', meta: '45 MIN • JOINT HEALTH', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85' },
-      { label: '1-ON-1 PERSONAL TRAINING', meta: 'CUSTOM PROGRAM & DIET', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85' }
-    ];
-
-    function activateWorkout(idx) {
-      document.querySelectorAll('.workout-item').forEach((item, i) => item.classList.toggle('active', i === idx));
-      document.getElementById('workoutPreviewImg').src = workoutMedia[idx].img;
-      document.getElementById('workoutPreviewLabel').textContent = workoutMedia[idx].label;
-      document.getElementById('workoutPreviewMeta').textContent = workoutMedia[idx].meta;
-    }
-
-    function filterPortfolio(category, btnEl) {
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btnEl.classList.add('active');
-      document.querySelectorAll('.portfolio-card').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
-      });
-    }
-
-    function openLightbox(imgSrc, title, desc) {
-      document.getElementById('lightboxImg').src = imgSrc;
-      document.getElementById('lightboxTitle').textContent = title;
-      document.getElementById('lightboxDesc').textContent = desc;
-      document.getElementById('lightboxModal').classList.add('open');
-    }
-
     function previewMapBranch(key) {
       const isNggo = key === 'nggo';
       document.getElementById('mapBranchTitle').textContent = isNggo ? 'NGGO COLONY' : 'SARAVANAMPATTI';
@@ -3450,9 +2971,6 @@
         : 'https://www.google.com/maps/search/?api=1&query=Body+Engineers+Fitclub+Saravanampatti+Coimbatore';
     }
 
-    /* =========================================================================
-       6. WORKOUTS OF THE WEEK + INTERACTIVE FLOOR TIMER
-    ========================================================================= */
     const daysList = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     let currentDayIdx = 0;
     let currentTrack = 'hybrid';
@@ -3512,46 +3030,8 @@
       updateWodUI();
     }
 
-    let timerSeconds = 90;
-    let timerInterval = null;
-
-    function renderTimer() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('wodTimerDisplay').textContent = `${m}:${s}`;
-    }
-
-    function setWodTimer(secs) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerSeconds = secs;
-      document.getElementById('timerStartBtn').textContent = 'START TIMER';
-      renderTimer();
-    }
-
-    function toggleWodTimer() {
-      const btn = document.getElementById('timerStartBtn');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        btn.textContent = 'RESUME TIMER';
-      } else {
-        btn.textContent = 'PAUSE';
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            renderTimer();
-          } else {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            btn.textContent = 'TIME UP! RESET';
-          }
-        }, 1000);
-      }
-    }
-
     /* =========================================================================
-       7. CLUB DETAIL PAGE & PRICING TOGGLE
+       5. CLUB DETAIL PAGE & PRICING TOGGLE
     ========================================================================= */
     function openClubPage(branchKey) {
       const isNggo = branchKey === 'nggo';
@@ -3614,7 +3094,7 @@
     }
 
     /* =========================================================================
-       8. SHARED MEMBER & OWNER DATA STORE (LOCALSTORAGE + LIVE SYNC)
+       6. MEMBER & OWNER PORTALS (LOCALSTORAGE SYNC)
     ========================================================================= */
     const defaultMembersData = {
       'BE-101': {
@@ -3849,7 +3329,7 @@
     }
 
     /* =========================================================================
-       9. TRIAL MODAL, AI CONCIERGE & BILINGUAL TOGGLE
+       7. TRIAL MODAL, AI CONCIERGE & BILINGUAL TOGGLE
     ========================================================================= */
     function openTrialModal() {
       document.getElementById('trialModal').classList.add('open');
@@ -3869,7 +3349,7 @@
       const leadsDiv = document.getElementById('ownerTrialLeadsList');
       if (leadsDiv) {
         leadsDiv.innerHTML = trialLeads.map(l => `
-          <div style="padding:10px;background:#1c1c1a;border-left:3px solid var(--yellow);border-radius:5px;margin-bottom:8px;color:var(--text-light);">
+          <div style="padding:10px;background:#1c1c1a;border-left:3px solid var(--yellow);margin-bottom:8px;color:var(--text-light);">
             <strong>${l.name}</strong> (${l.phone})<br>
             <small style="color:var(--yellow);">${l.branch} • ${l.goal}</small>
           </div>
@@ -3905,7 +3385,7 @@
     document.getElementById('langToggle').addEventListener('click', function() {
       isTamil = !isTamil;
       this.textContent = isTamil ? 'EN' : 'தமிழ்';
-      document.querySelector('[data-i18n="cta_trial"]').textContent = isTamil ? 'இலவச ட்ரையல் பதிவு செய்க' : 'BOOK YOUR TRIAL CLASS';
+      document.querySelector('[data-i18n="cta_trial"]').textContent = isTamil ? 'இலவச ட்ரையல் பதிவு செய்க' : 'BOOK YOUR TRIAL';
     });
   </script>
 </body>
