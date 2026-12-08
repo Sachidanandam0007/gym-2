@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BODY ENGINEERS FITCLUB — NGGO Colony & Saravanampatti | Coimbatore</title>
-  <meta name="description" content="5.0★ Rated Fitness Club in NGGO Colony & Saravanampatti, Coimbatore. Precision Anatomical Muscle Vector Lab, Strength, Mobility, Member Program & Diet Portal." />
+  <title>BODY ENGINEERS FITCLUB — Precision Anatomical Muscle Vector Lab &amp; Portal</title>
+  <meta name="description" content="Body Engineers Fitclub. Precision Anatomical Muscle Vector Lab, Strength, Mobility, Member Program & Diet Portal." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,129 @@
       color: var(--bg-void);
     }
 
-    /* Subtle Awwwards Editorial Grain Overlay */
+    /* ================= PLAIN YELLOW START LOADING PAGE ================= */
+    #be-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: var(--yellow);
+      color: var(--bg-void);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #be-preloader.be-exit {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .be-loader-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .be-vector-stage {
+      width: 240px;
+      height: auto;
+      margin-bottom: 14px;
+      overflow: visible;
+    }
+
+    .be-barbell-group {
+      transform-origin: 130px 90px;
+      animation: beLiftMotion 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .be-hex-core {
+      transform-origin: 130px 90px;
+      animation: beHexPulse 1.3s ease-in-out infinite;
+    }
+
+    .be-arc-path {
+      stroke-dashoffset: 60;
+      animation: beDashFlow 2s linear infinite;
+    }
+
+    .be-ground-line {
+      transform-origin: 130px 146px;
+      animation: beShadowScale 1.3s ease-in-out infinite;
+    }
+
+    @keyframes beLiftMotion {
+      0%, 100% { transform: translateY(8px) scale(0.98); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+
+    @keyframes beHexPulse {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(60deg); }
+    }
+
+    @keyframes beDashFlow {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes beShadowScale {
+      0%, 100% { transform: scaleX(1); opacity: 0.9; }
+      50% { transform: scaleX(0.65); opacity: 0.35; }
+    }
+
+    .be-logo-badge {
+      display: inline-block;
+      background: var(--bg-void);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .be-brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      letter-spacing: -0.02em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--bg-void);
+    }
+
+    .be-brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      margin-top: 8px;
+      color: var(--bg-void);
+      opacity: 0.85;
+    }
+
+    .be-progress-track {
+      width: 190px;
+      height: 4px;
+      background: rgba(8, 8, 8, 0.2);
+      border-radius: 999px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .be-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--bg-void);
+      border-radius: 999px;
+      transition: width 0.18s ease;
+    }
+
+    /* Subtle Editorial Grain Overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
@@ -317,11 +439,11 @@
       transform: translateY(-3px);
     }
 
-    /* ================= CINEMATIC HERO WITH KEN BURNS & LIVE SHIFT TELEMETRY ================= */
+    /* ================= CLEAN CINEMATIC HERO ================= */
     .hero {
       position: relative;
       height: calc(100vh - 68px);
-      min-height: 620px;
+      min-height: 600px;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -375,37 +497,12 @@
       max-width: 1240px;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(11, 11, 11, 0.85);
-      border: 1px solid var(--border-yellow);
-      color: var(--yellow);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 7px 16px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-    }
-
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.65rem, 7.9vw, 7rem);
+      font-size: clamp(2.8rem, 8.4vw, 7.6rem);
       color: var(--yellow);
       text-transform: uppercase;
-      line-height: 0.91;
+      line-height: 0.92;
       letter-spacing: -0.03em;
       text-shadow: 0 14px 48px rgba(0, 0, 0, 0.8);
     }
@@ -415,7 +512,7 @@
       height: 1.02em;
       overflow: hidden;
       position: relative;
-      margin: 4px 0;
+      margin: 6px 0 0;
     }
 
     .kinetic-track {
@@ -429,26 +526,6 @@
       height: 1.02em;
       line-height: 1.02em;
       color: var(--yellow);
-    }
-
-    .hero-telemetry-bar {
-      margin-top: 28px;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      background: rgba(12, 12, 11, 0.84);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      padding: 11px 22px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-    }
-
-    .hero-telemetry-bar strong {
-      color: var(--yellow);
-      font-family: var(--font-mono);
     }
 
     /* ================= DUAL KINETIC MARQUEE STRIP ================= */
@@ -733,7 +810,6 @@
       text-align: center;
     }
 
-    /* Right Column: Muscle Selector Pills + Detailed Biomechanics & Photo Card */
     .muscle-pill-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1397,7 +1473,6 @@
       line-height: 1.6;
     }
 
-    /* Interactive WOD Interval Timer Widget */
     .wod-timer-box {
       max-width: 1180px;
       margin: 0 auto 64px;
@@ -1682,7 +1757,6 @@
       text-transform: uppercase;
     }
 
-    /* Form Controls */
     .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
@@ -1940,6 +2014,48 @@
   </style>
 </head>
 <body>
+  <!-- ================= PLAIN YELLOW START LOADING PAGE WITH VECTOR MOTION ================= -->
+  <div id="be-preloader" aria-label="Loading Body Engineers Fitclub">
+    <div class="be-loader-core">
+      <!-- Animated Vector Motion Illustration (Lifting Barbell + Hex Gear) -->
+      <svg class="be-vector-stage" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          class="be-arc-path"
+          d="M45 125 C 45 55, 215 55, 215 125"
+          stroke="#080808"
+          stroke-width="3"
+          stroke-dasharray="6 6"
+          stroke-linecap="round"
+        />
+        <g class="be-barbell-group">
+          <rect x="32" y="86" width="196" height="8" rx="4" fill="#080808" />
+          <rect x="44" y="66" width="10" height="48" rx="3" fill="#080808" />
+          <rect x="58" y="56" width="14" height="68" rx="4" fill="#080808" />
+          <rect x="188" y="56" width="14" height="68" rx="4" fill="#080808" />
+          <rect x="206" y="66" width="10" height="48" rx="3" fill="#080808" />
+          <polygon
+            class="be-hex-core"
+            points="130,68 149,79 149,101 130,112 111,101 111,79"
+            fill="#f7c200"
+            stroke="#080808"
+            stroke-width="5"
+          />
+          <circle cx="130" cy="90" r="6" fill="#080808" />
+        </g>
+        <line class="be-ground-line" x1="65" y1="146" x2="195" y2="146" stroke="#080808" stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <!-- Body Engineers Logo Lockup -->
+      <div class="be-logo-badge">BE</div>
+      <div class="be-brand-title">BODY ENGINEERS</div>
+      <div class="be-brand-sub">ENGINEERED STRENGTH • FITCLUB</div>
+
+      <div class="be-progress-track">
+        <div class="be-progress-fill" id="be-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- ================= FIXED TOP NAVIGATION BAR ================= -->
@@ -1979,17 +2095,13 @@
        PAGE 1: HOME (#page-home)
   ========================================================================= -->
   <main id="page-home" class="page-view active-page">
-    <!-- CINEMATIC HERO -->
+    <!-- CLEAN CINEMATIC HERO (NO 5.0 RATING OR LOCATION DETAILS) -->
     <section class="hero">
       <img class="hero-bg-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85" alt="Body Engineers Fitclub Training Floor" />
       <div class="hero-grid-lines"></div>
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
-        <div class="hero-badge">
-          <span class="live-dot"></span>
-          <span id="liveShiftIndicator">COIMBATORE • 5.0★ GOOGLE RATED (73+ REVIEWS)</span>
-        </div>
         <h1 class="hero-title">
           <span>BODY ENGINEERS</span>
           <span class="kinetic-roller">
@@ -2000,15 +2112,7 @@
               <span>FITCLUB</span>
             </span>
           </span>
-          <span data-i18n="hero_loc">NGGO COLONY</span>
         </h1>
-        <div class="hero-telemetry-bar">
-          <span><strong>5.0★</strong> Verified Rating</span>
-          <span>•</span>
-          <span><strong>05:30–12:00</strong> &amp; <strong>16:30–21:30</strong> Mon–Sat</span>
-          <span>•</span>
-          <span><strong>2</strong> Clubs (NGGO Colony &amp; Saravanampatti)</span>
-        </div>
       </div>
     </section>
 
@@ -2084,7 +2188,6 @@
             <div class="anatomy-svg-wrap">
               <!-- FRONT VIEW ANATOMICAL SVG -->
               <svg id="svgFront" class="anatomy-svg" viewBox="0 0 320 530" xmlns="http://www.w3.org/2000/svg">
-                <!-- Base Human Silhouette -->
                 <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
 
                 <!-- SHOULDERS (DELTOIDS) -->
@@ -2121,14 +2224,12 @@
                 <path class="muscle-path" data-muscle="calves" d="M113,402 Q129,396 144,404 L139,486 L118,486 Q109,444 113,402 Z" />
                 <path class="muscle-path" data-muscle="calves" d="M207,402 Q191,396 176,404 L181,486 L202,486 Q211,444 207,402 Z" />
 
-                <!-- Dynamic Pointer Indicator -->
                 <circle id="frontTargetDot" class="svg-callout-dot" cx="192" cy="142" r="5.5" />
                 <polyline id="frontTargetLine" class="svg-callout-line" points="192,142 265,112 308,112" />
               </svg>
 
               <!-- BACK VIEW ANATOMICAL SVG -->
               <svg id="svgBack" class="anatomy-svg" viewBox="0 0 320 530" style="display:none;" xmlns="http://www.w3.org/2000/svg">
-                <!-- Base Posterior Silhouette -->
                 <path class="body-silhouette" d="M160,24 C176,24 186,36 186,52 C186,67 177,78 169,82 L173,96 L224,110 C244,116 254,136 250,164 L244,226 L252,296 L236,300 L226,232 L218,176 L212,256 L220,378 L212,494 L182,494 L174,382 L160,292 L146,382 L138,494 L108,494 L100,378 L108,256 L102,176 L94,232 L84,300 L68,296 L76,226 L70,164 C66,136 76,116 96,110 L147,96 L151,82 C143,78 134,67 134,52 C134,36 144,24 160,24 Z" />
 
                 <!-- TRAPS & REAR DELTS -->
@@ -2579,7 +2680,6 @@
         </div>
       </div>
 
-      <!-- Built-In Floor Rest & Interval Timer -->
       <div class="wod-timer-box">
         <div>
           <span class="mono-tag" style="color:var(--yellow);">FLOOR INTERVAL &amp; REST TIMER</span>
@@ -2968,24 +3068,33 @@
 
   <script>
     /* =========================================================================
-       1. LIVE COIMBATORE FLOOR STATUS & SCROLL TELEMETRY
+       0. PLAIN YELLOW START LOADING ANIMATION CONTROLLER
     ========================================================================= */
-    (function updateLiveGymStatus() {
-      const now = new Date();
-      const day = now.getDay(); // 0 = Sunday
-      const mins = now.getHours() * 60 + now.getMinutes();
-      const isMorningOpen = day !== 0 && mins >= (5 * 60 + 30) && mins <= (12 * 60);
-      const isEveningOpen = day !== 0 && mins >= (16 * 60 + 30) && mins <= (21 * 60 + 30);
-      const badge = document.getElementById('liveShiftIndicator');
-      if (isMorningOpen || isEveningOpen) {
-        badge.textContent = 'FLOOR OPEN NOW • 5.0★ GOOGLE RATED (73+ REVIEWS)';
-      } else if (day === 0) {
-        badge.textContent = 'SUNDAY RECOVERY • BOOK MONDAY TRIAL • 5.0★ RATED';
-      } else {
-        badge.textContent = 'NEXT SHIFT 4:30 PM / 5:30 AM • 5.0★ GOOGLE RATED';
-      }
+    (function initStartLoader() {
+      const preloader = document.getElementById('be-preloader');
+      const fill = document.getElementById('be-progress-fill');
+      if (!preloader || !fill) return;
+      let progress = 0;
+
+      const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 15;
+        if (progress >= 100) {
+          progress = 100;
+          fill.style.width = '100%';
+          clearInterval(timer);
+          setTimeout(() => {
+            preloader.classList.add('be-exit');
+            setTimeout(() => preloader.remove(), 800);
+          }, 320);
+        } else {
+          fill.style.width = progress + '%';
+        }
+      }, 160);
     })();
 
+    /* =========================================================================
+       1. SCROLL PROGRESS & REVEAL OBSERVER
+    ========================================================================= */
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -3403,7 +3512,6 @@
       updateWodUI();
     }
 
-    // Floor Interval Timer Logic
     let timerSeconds = 90;
     let timerInterval = null;
 
@@ -3781,7 +3889,7 @@
       const box = document.getElementById('aiMessages');
       box.innerHTML += `<div class="ai-msg user">${q}</div>`;
       const low = q.toLowerCase();
-      let ans = "We have 5.0★ rated clubs at NGGO Colony (Mettupalayam Main Rd) and Saravanampatti (Thudiyalur Rd). Open Mon–Sat 5:30 AM–12:00 PM & 4:30 PM–9:30 PM!";
+      let ans = "We have clubs at NGGO Colony (Mettupalayam Main Rd) and Saravanampatti (Thudiyalur Rd). Open Mon–Sat 5:30 AM–12:00 PM & 4:30 PM–9:30 PM!";
       if (low.includes('diet') || low.includes('program') || low.includes('login')) {
         ans = "Click MEMBER LOGIN at the top right to access your personalized workout split and South Indian macro diet chart updated by our coaches!";
       } else if (low.includes('sunday')) {
@@ -3798,9 +3906,7 @@
       isTamil = !isTamil;
       this.textContent = isTamil ? 'EN' : 'தமிழ்';
       document.querySelector('[data-i18n="cta_trial"]').textContent = isTamil ? 'இலவச ட்ரையல் பதிவு செய்க' : 'BOOK YOUR TRIAL CLASS';
-      document.querySelector('[data-i18n="hero_loc"]').textContent = isTamil ? 'NGGO காலனி • கோவை' : 'NGGO COLONY';
     });
   </script>
 </body>
 </html>
-Drafting complete single-file fitness club web architecture
