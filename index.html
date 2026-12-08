@@ -218,7 +218,7 @@ input,select{width:100%;padding:14px;border-radius:14px;border:0;background:#252
 
 <!-- HOME -->
 <main class="pg" id="p-">
-  <!-- CLEAN HERO (No rating or location details) -->
+  <!-- CLEAN HERO -->
   <section class="hero">
     <div class="bgm ph" data-i="a"></div>
     <video id="hv" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85">
@@ -469,34 +469,51 @@ input,select{width:100%;padding:14px;border-radius:14px;border:0;background:#252
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* 1. Plain Yellow Start Loading Screen */
-(function(){
-  let p=0,f=$('#ldf'),l=$('#loader');
+function dismissLoader(){
+  const l=$('#loader'),f=$('#ldf');
+  if(!l||l.dataset.done)return;
+  l.dataset.done='1';
+  let p=0;
   const iv=setInterval(()=>{
-    p+=Math.floor(Math.random()*22)+16;
+    p+=25;
+    if(f)f.style.width=Math.min(p,100)+'%';
     if(p>=100){
-      p=100;f.style.width='100%';clearInterval(iv);
-      setTimeout(()=>{l.classList.add('gone');setTimeout(()=>l.remove(),850)},280);
-    }else f.style.width=p+'%';
-  },150);
-})();
+      clearInterval(iv);
+      setTimeout(()=>{
+        l.classList.add('gone');
+        setTimeout(()=>l.remove(),900);
+      },220);
+    }
+  },120);
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',dismissLoader);
+}else{
+  dismissLoader();
+}
+setTimeout(dismissLoader,1200);
 
 /* 2. Magnetic Studio Cursor */
 const curEl=$('#cur');
-addEventListener('pointermove',e=>{curEl.style.left=e.clientX+'px';curEl.style.top=e.clientY+'px'});
-document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.club,.cd,.mz,#amu li'))curEl.classList.add('big');else curEl.classList.remove('big')});
+if(curEl){
+  addEventListener('pointermove',e=>{curEl.style.left=e.clientX+'px';curEl.style.top=e.clientY+'px'});
+  document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.club,.cd,.mz,#amu li'))curEl.classList.add('big');else curEl.classList.remove('big')});
+}
 
 /* 3. Web Audio API Gym Beat & Reactive Visualizer */
 let audioCtx=null,beatOn=false,beatTimer=null,step=0,audioMode='heavy';
 function playTone(freq,dur,type='sine',vol=0.14){
-  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')audioCtx.resume();
-  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
-  if(freq<=130)o.frequency.exponentialRampToValueAtTime(36,audioCtx.currentTime+dur);
-  g.gain.setValueAtTime(vol,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
-  o.connect(g);g.connect(audioCtx.destination);
-  o.start();o.stop(audioCtx.currentTime+dur);
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    if(freq<=130)o.frequency.exponentialRampToValueAtTime(36,audioCtx.currentTime+dur);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
 }
 function pulseWaves(active){
   $$('#djWaves span').forEach(bar=>{
